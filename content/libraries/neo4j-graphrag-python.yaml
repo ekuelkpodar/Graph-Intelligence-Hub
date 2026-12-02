@@ -1,0 +1,15 @@
+---
+id: neo4j-graphrag-python
+type: Library
+name: Neo4j GraphRAG for Python
+summary: Neo4j's Python package for building knowledge graphs from text and running vector, hybrid and Text2Cypher retrievers against Neo4j.
+topics: [ graph-ai ]
+attributes: { category: graphrag, languages: [ Python ], license: Apache 2.0, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: hybrid-vector-graph-retrieval }
+  - { type: IMPLEMENTS, target: text2cypher }
+  - { type: INTEGRATES_WITH, target: neo4j }
+  - { type: MAINTAINED_BY, target: neo4j-inc }
+links: { repo: "https://github.com/neo4j/neo4j-graphrag-python" }
+sources:
+  - { url: "https://github.com/neo4j/neo4j-graphrag-python" }

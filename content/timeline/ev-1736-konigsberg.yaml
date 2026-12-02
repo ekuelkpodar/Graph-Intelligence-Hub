@@ -1,0 +1,12 @@
+---
+id: ev-1736-konigsberg
+type: TimelineEvent
+name: Euler solves the Königsberg bridges problem
+summary: Euler proves no walk crosses all seven bridges exactly once, founding graph theory.
+topics: [ network-science ]
+attributes: { date: "1736" }
+relations:
+  - { type: RELATED_TO, target: euler-1736 }
+  - { type: RELATED_TO, target: leonhard-euler }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg" }

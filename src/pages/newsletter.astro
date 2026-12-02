@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Newsletter" description="Occasional updates on what changed in the graph technology ecosystem." searchable={false}>
+  <div class="max-w-xl">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Newsletter</h1>
+    <p class="mt-3 leading-7 text-slate-600 dark:text-slate-400">
+      Occasional updates: new and archived technology, standards milestones, and additions to the hub. No tracking pixels; unsubscribe anytime.
+    </p>
+    <form id="nl" action="/api/newsletter" method="post" class="mt-6 space-y-3">
+      <label for="email" class="block text-sm font-medium">Email address</label>
+      <input id="email" name="email" type="email" required autocomplete="email" class="w-full rounded-md border border-slate-300 bg-transparent px-3 py-2 dark:border-slate-700" />
+      <div class="hidden" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900">Subscribe</button>
+      <p id="nl-status" role="status" class="text-sm"></p>
+    </form>
+    <p class="mt-6 text-xs text-slate-500">We store your email and signup time only, to send this newsletter. Confirmation emails (double opt-in) are coming soon.</p>
+  </div>
+  <script is:inline>
+    (() => {
+      const status = document.getElementById('nl-status');
+      const p = new URLSearchParams(location.search).get('status');
+      if (p === 'ok') status.textContent = 'Thanks, you are on the list.';
+      if (p === 'error') status.textContent = 'Something went wrong. Please try again.';
+      document.getElementById('nl').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const form = ev.currentTarget;
+        status.textContent = 'Subscribing…';
+        try {
+          const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+          const data = await res.json();
+          status.textContent = res.ok ? 'Thanks, you are on the list.' : data.error || 'Something went wrong.';
+          if (res.ok) form.reset();
+        } catch {
+          status.textContent = 'Network error. Please try again.';
+        }
+      });
+    })();
+  </script>
+</Base>

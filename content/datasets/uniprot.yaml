@@ -1,0 +1,14 @@
+---
+id: uniprot
+type: Dataset
+name: UniProt
+summary: Comprehensive protein sequence and function resource, published in RDF with a public SPARQL endpoint.
+attributes:
+  domain: Proteins / life sciences
+  formats: [ RDF, FASTA, XML, TSV ]
+  license: CC BY 4.0
+  access: [ dump, sparql, api ]
+  update_frequency: Every 8 weeks (verify)
+links: { website: "https://www.uniprot.org/", sparql: "https://sparql.uniprot.org/" }
+sources:
+  - { url: "https://www.uniprot.org/help/license" }

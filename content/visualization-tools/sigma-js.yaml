@@ -1,0 +1,11 @@
+---
+id: sigma-js
+type: VisualizationTool
+name: Sigma.js
+summary: WebGL JavaScript library for rendering large graphs in the browser, built on Graphology.
+attributes: { kind: library, languages: [ JavaScript, TypeScript ], license: MIT, license_type: open-source, rendering: WebGL }
+relations:
+  - { type: INTEGRATES_WITH, target: graphology }
+links: { website: "https://www.sigmajs.org/" }
+sources:
+  - { url: "https://www.sigmajs.org/" }

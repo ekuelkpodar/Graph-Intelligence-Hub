@@ -1,0 +1,8 @@
+---
+id: energy-utilities
+type: Industry
+name: Energy & utilities
+summary: Grid topology, asset networks and sensor observation graphs for operations and planning.
+attributes: { sector: industrial }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Smart_grid" }

@@ -1,0 +1,11 @@
+---
+id: owlapi
+type: OntologyTool
+name: OWL API
+summary: Java API for creating, manipulating and serializing OWL ontologies, with a common interface to reasoners; used by Protégé.
+relations:
+  - { type: IMPLEMENTS, target: owl-2 }
+attributes: { kind: library, license: LGPL / Apache 2.0, license_type: open-source }
+links: { repo: "https://github.com/owlcs/owlapi" }
+sources:
+  - { url: "https://github.com/owlcs/owlapi" }

@@ -1,0 +1,12 @@
+---
+id: knowledge-graph
+type: Concept
+name: Knowledge graph
+summary: A graph of real-world entities and typed relationships, usually with an explicit schema or ontology, used to integrate data and support reasoning and search.
+topics: [ knowledge-graphs ]
+relations:
+  - { type: PREREQUISITE_OF, target: entity-resolution }
+  - { type: PREREQUISITE_OF, target: graphrag }
+  - { type: PREREQUISITE_OF, target: kg-embedding }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Knowledge_graph" }

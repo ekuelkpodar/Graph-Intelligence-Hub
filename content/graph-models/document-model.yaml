@@ -1,0 +1,7 @@
+---
+id: document-model
+type: GraphModel
+name: Document model
+summary: JSON-like document storage. Listed here because several multi-model databases combine documents with graph traversal in one engine.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Document-oriented_database" }

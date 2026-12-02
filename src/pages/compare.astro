@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Compare from '../components/islands/Compare.tsx';
+import { hub } from '../lib/hub';
+import { dbRows } from '../lib/directory';
+---
+
+<Base title="Compare graph databases" description="Side-by-side comparison of up to four graph databases with shareable URLs." searchable={false}>
+  <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Compare graph databases</h1>
+  <p class="mt-3 max-w-3xl text-slate-600 dark:text-slate-400">
+    Values come from each database's profile. "Unknown" means the hub has no sourced answer yet. The URL is shareable, e.g.
+    <a class="link" href="/compare?ids=neo4j,memgraph">/compare?ids=neo4j,memgraph</a>.
+  </p>
+  <div class="mt-6">
+    <Compare client:load rows={dbRows(hub)} />
+  </div>
+  <noscript><p class="mt-4">The comparison table needs JavaScript. Every value is also on each database's page.</p></noscript>
+</Base>

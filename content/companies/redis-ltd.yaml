@@ -1,0 +1,8 @@
+---
+id: redis-ltd
+type: Company
+name: Redis
+summary: Company behind the Redis in-memory data store and the former RedisGraph module.
+links: { website: "https://redis.io/" }
+sources:
+  - { url: "https://redis.io/" }

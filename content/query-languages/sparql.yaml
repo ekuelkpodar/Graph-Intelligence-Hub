@@ -1,0 +1,18 @@
+---
+id: sparql
+type: QueryLanguage
+name: SPARQL 1.1
+summary: W3C query language and protocol for RDF, with graph pattern matching, property paths, aggregation, federation and an update language.
+topics: [ knowledge-graphs ]
+attributes:
+  year: 2013
+  status: W3C Recommendation
+  paradigm: triple-pattern
+  sample: |
+    SELECT ?db WHERE { ?db a :GraphDatabase ; :supportsQuery :sparql . }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+  - { type: SUCCEEDED_BY, target: sparql-1-2, note: "in progress" }
+links: { website: "https://www.w3.org/TR/sparql11-query/" }
+sources:
+  - { url: "https://www.w3.org/TR/sparql11-query/" }

@@ -1,0 +1,11 @@
+---
+id: ev-2012-wikidata
+type: TimelineEvent
+name: Wikidata launched
+summary: The Wikimedia Foundation launches Wikidata, a collaboratively edited knowledge base.
+topics: [ knowledge-graphs ]
+attributes: { date: "2012-10" }
+relations:
+  - { type: RELATED_TO, target: wikidata }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Wikidata" }

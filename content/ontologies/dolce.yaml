@@ -1,0 +1,8 @@
+---
+id: dolce
+type: Ontology
+name: DOLCE
+summary: Descriptive Ontology for Linguistic and Cognitive Engineering, an upper ontology oriented to natural-language and cognitive categories (ISO/IEC 21838-3).
+attributes: { domain: Upper ontology, formats: [ OWL ], layer: upper }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Upper_ontology" }

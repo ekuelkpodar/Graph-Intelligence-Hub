@@ -1,0 +1,10 @@
+---
+id: centrality
+type: Concept
+name: Centrality
+summary: Family of measures that score how important a node is — by degree, shortest-path position (betweenness, closeness) or recursive influence (eigenvector, PageRank).
+topics: [ network-science ]
+relations:
+  - { type: PREREQUISITE_OF, target: betweenness-centrality }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Centrality" }

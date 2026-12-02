@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { hub } from '../lib/hub';
+import { attrs } from '../lib/model';
+const topics = hub.ofType('Topic').sort((a, b) => attrs(a).order - attrs(b).order);
+---
+
+<Base title="Menu" searchable={false} noindex>
+  <h1 class="text-2xl font-bold">Menu</h1>
+  <form action="/search" role="search" class="mt-4"><label for="mq" class="sr-only">Search</label><input id="mq" name="q" type="search" placeholder="Search…" class="w-full rounded-md border border-slate-300 bg-transparent px-3 py-2 dark:border-slate-700" /></form>
+  <ul class="mt-6 space-y-2 text-lg">
+    {topics.map((t) => <li><a class="link" href={hub.route(t.id)}>{t.name}</a></li>)}
+    <li><a class="link" href="/timeline">History timeline</a></li>
+    <li><a class="link" href="/learn">Learning paths</a></li>
+    <li><a class="link" href="/explore">Explore the graph</a></li>
+    <li><a class="link" href="/methodology">Methodology</a></li>
+  </ul>
+</Base>

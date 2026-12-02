@@ -1,0 +1,26 @@
+---
+id: gcn
+type: Algorithm
+name: Graph Convolutional Network (GCN)
+summary: Neural network layer that updates each node from a degree-normalised average of its neighbours' features, trained end-to-end for semi-supervised node classification.
+topics: [ graph-ai ]
+relations:
+  - { type: BELONGS_TO, target: graph-representation-learning }
+  - { type: INTRODUCED_BY, target: kipf-welling-2017 }
+  - { type: PREREQUISITE_OF, target: graphsage }
+  - { type: APPLIED_TO, target: drug-repurposing }
+attributes:
+  definition_tex: 'H^{(l+1)}=\sigma\!\big(\tilde D^{-1/2}\tilde A\,\tilde D^{-1/2}H^{(l)}W^{(l)}\big),\quad \tilde A=A+I'
+  intuition: Each layer smooths features over one hop of neighbours, then applies a learned linear map and nonlinearity; k layers see k hops.
+  time_complexity: O(E · d) per layer (sparse)
+  space_complexity: O(V · d + E)
+  python: |
+    import torch.nn.functional as F
+    from torch_geometric.nn import GCNConv
+    class GCN(torch.nn.Module):
+        def __init__(self, i, h, o):
+            super().__init__(); self.c1 = GCNConv(i, h); self.c2 = GCNConv(h, o)
+        def forward(self, x, ei):
+            return self.c2(F.relu(self.c1(x, ei)), ei)
+sources:
+  - { url: "https://arxiv.org/abs/1609.02907" }

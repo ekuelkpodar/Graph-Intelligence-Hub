@@ -1,0 +1,10 @@
+---
+id: governance
+type: Topic
+name: Governance, security & privacy
+summary: Access control on graphs, personal data in knowledge graphs, erasure requests across linked data, ontology versioning, data contracts, provenance and AI lineage.
+attributes: { kind: layer, order: 11 }
+lenses:
+  frontier: Proving deletion across derived graph artefacts (embeddings, summaries) and lineage for AI answers grounded in graphs.
+sources:
+  - { url: "https://www.w3.org/TR/prov-o/" }

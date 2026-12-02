@@ -1,0 +1,11 @@
+---
+id: n-triples
+type: Standard
+name: N-Triples
+summary: Line-based RDF serialization with one triple per line, convenient for streaming, bulk loading and splitting very large dumps.
+attributes: { year: 2014, status: W3C Recommendation, kind: serialization }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+links: { website: "https://www.w3.org/TR/n-triples/" }
+sources:
+  - { url: "https://www.w3.org/TR/n-triples/" }

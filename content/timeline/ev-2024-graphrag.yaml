@@ -1,0 +1,13 @@
+---
+id: ev-2024-graphrag
+type: TimelineEvent
+name: Microsoft GraphRAG
+summary: Microsoft Research publishes the GraphRAG paper and open-sources its implementation.
+topics: [ graph-ai ]
+attributes: { date: "2024" }
+relations:
+  - { type: RELATED_TO, target: edge-2024-graphrag }
+  - { type: RELATED_TO, target: microsoft-graphrag }
+sources:
+  - { url: "https://arxiv.org/abs/2404.16130" }
+  - { url: "https://github.com/microsoft/graphrag" }

@@ -1,0 +1,25 @@
+---
+id: stardog
+type: GraphDatabase
+name: Stardog
+summary: Enterprise knowledge-graph platform on RDF with SPARQL, OWL and rule reasoning, data virtualization over external sources, and an LLM assistant.
+topics: [ knowledge-graphs ]
+attributes:
+  license: Proprietary
+  license_type: proprietary
+  deployment: [ server, managed ]
+  reasoning: yes
+  vector_search: unknown
+  full_text: yes
+  acid: yes
+  horizontal_scaling: partial
+  mcp_server: unknown
+relations:
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_QUERY, target: sparql }
+  - { type: SUPPORTS_QUERY, target: graphql }
+  - { type: CONFORMS_TO, target: shacl }
+  - { type: MAINTAINED_BY, target: stardog-union }
+links: { website: "https://www.stardog.com/", docs: "https://docs.stardog.com/" }
+sources:
+  - { url: "https://docs.stardog.com/" }

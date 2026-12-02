@@ -1,0 +1,11 @@
+---
+id: message-passing
+type: Concept
+name: Message passing
+summary: 'The common pattern of graph neural networks: each layer, nodes aggregate transformed features from their neighbours and update their own representation.'
+topics: [ graph-ai ]
+relations:
+  - { type: PREREQUISITE_OF, target: gcn }
+  - { type: PREREQUISITE_OF, target: graphsage }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Graph_neural_network" }

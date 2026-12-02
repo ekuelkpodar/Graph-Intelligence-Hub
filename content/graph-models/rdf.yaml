@@ -1,0 +1,12 @@
+---
+id: rdf
+type: GraphModel
+name: RDF graph
+aliases: [ triple model ]
+summary: The W3C graph model of subject–predicate–object triples identified by IRIs, designed for data exchange on the web and the basis of SPARQL, RDFS, OWL and SHACL.
+topics: [ knowledge-graphs, standards ]
+relations:
+  - { type: PREREQUISITE_OF, target: sparql }
+  - { type: PREREQUISITE_OF, target: owl-2 }
+sources:
+  - { url: "https://www.w3.org/TR/rdf11-concepts/" }

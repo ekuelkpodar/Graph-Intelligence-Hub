@@ -1,0 +1,26 @@
+---
+id: personalized-pagerank
+type: Algorithm
+name: Personalized PageRank
+summary: PageRank whose teleport step returns to a chosen set of seed nodes, scoring relevance to those seeds; used for recommendation, local clustering and biomedical prioritisation.
+topics: [ graph-ai, knowledge-graphs ]
+relations:
+  - { type: BELONGS_TO, target: centrality-algorithms }
+  - { type: APPLIED_TO, target: drug-repurposing }
+  - { type: APPLIED_TO, target: recommendation }
+attributes:
+  definition_tex: '\pi = (1-\alpha)\,e_S + \alpha\,\pi P'
+  intuition: Random walks that keep restarting from your seeds; nodes they visit often are "close" to the seeds in a network sense.
+  time_complexity: O(k (V + E)) by power iteration; local push methods are sublinear
+  space_complexity: O(V)
+  python: |
+    import networkx as nx
+    seeds = {'disease:X': 1.0}
+    scores = nx.pagerank(G, alpha=0.85, personalization=seeds)
+  cypher: |
+    MATCH (d:Disease {name: 'X'})
+    CALL gds.pageRank.stream('kg', {sourceNodes: [d]})
+    YIELD nodeId, score RETURN gds.util.asNode(nodeId).name, score
+    ORDER BY score DESC LIMIT 20
+sources:
+  - { url: "https://en.wikipedia.org/wiki/PageRank" }

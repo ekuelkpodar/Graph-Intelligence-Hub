@@ -1,0 +1,35 @@
+---
+id: dijkstra
+type: Algorithm
+name: Dijkstra's shortest path
+summary: Computes shortest paths from a source in graphs with non-negative edge weights by repeatedly settling the closest unsettled node.
+relations:
+  - { type: BELONGS_TO, target: shortest-paths }
+  - { type: INTRODUCED_BY, target: dijkstra-1959 }
+  - { type: PREREQUISITE_OF, target: a-star }
+attributes:
+  definition_tex: 'd(v)=\min_{u:(u,v)\in E}\big(d(u)+w(u,v)\big),\qquad w\ge 0'
+  intuition: Expand a frontier outward in order of distance; once the nearest frontier node is taken from the priority queue, its distance can never improve.
+  pseudocode: |
+    Dijkstra(G, w, s):
+      dist[v] = ∞ for all v; dist[s] = 0
+      PQ = {(0, s)}
+      while PQ not empty:
+        (d, u) = PQ.pop_min()
+        if d > dist[u]: continue
+        for (v, w_uv) in out_edges(u):
+          if dist[u] + w_uv < dist[v]:
+            dist[v] = dist[u] + w_uv; prev[v] = u; PQ.push((dist[v], v))
+  time_complexity: O((V + E) log V) with a binary heap
+  space_complexity: O(V)
+  python: |
+    import networkx as nx
+    path = nx.dijkstra_path(G, 'A', 'F', weight='weight')
+    length = nx.dijkstra_path_length(G, 'A', 'F', weight='weight')
+  cypher: |
+    MATCH (s:Place {name: 'A'}), (t:Place {name: 'F'})
+    CALL gds.shortestPath.dijkstra.stream('roads', {
+      sourceNode: s, targetNode: t, relationshipWeightProperty: 'cost'})
+    YIELD totalCost, nodeIds RETURN totalCost, nodeIds
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm" }

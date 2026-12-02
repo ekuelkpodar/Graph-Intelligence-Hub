@@ -1,0 +1,11 @@
+---
+id: pgql
+type: QueryLanguage
+name: PGQL
+summary: Property Graph Query Language from Oracle, SQL-like with graph pattern matching; an input to SQL/PGQ and ISO GQL.
+attributes: { status: Vendor language (Oracle), paradigm: sql-extension }
+relations:
+  - { type: MAINTAINED_BY, target: oracle }
+links: { website: "https://pgql-lang.org/" }
+sources:
+  - { url: "https://pgql-lang.org/" }

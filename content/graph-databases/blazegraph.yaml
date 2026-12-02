@@ -1,0 +1,24 @@
+---
+id: blazegraph
+type: GraphDatabase
+name: Blazegraph
+summary: Open-source RDF database with SPARQL long used behind the Wikidata Query Service. Development has largely stopped and Wikimedia has evaluated replacements.
+lifecycle: deprecated
+lifecycle_note: No active upstream development; treat as legacy. Verify current status before adoption.
+attributes:
+  license: GPLv2
+  license_type: open-source
+  deployment: [ embedded, server ]
+  reasoning: partial
+  vector_search: no
+  full_text: yes
+  acid: yes
+  horizontal_scaling: no
+  mcp_server: no
+  implementation_language: Java
+relations:
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_QUERY, target: sparql }
+links: { repo: "https://github.com/blazegraph/database" }
+sources:
+  - { url: "https://github.com/blazegraph/database" }

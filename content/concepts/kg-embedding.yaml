@@ -1,0 +1,8 @@
+---
+id: kg-embedding
+type: Concept
+name: Knowledge graph embedding
+summary: Learning vectors for entities and relations so that true triples score highly (e.g. TransE), used for link prediction and knowledge-graph completion.
+topics: [ knowledge-graphs, graph-ai ]
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Knowledge_graph_embedding" }

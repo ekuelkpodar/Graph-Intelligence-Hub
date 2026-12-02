@@ -1,0 +1,10 @@
+---
+id: cytoscape-desktop
+type: VisualizationTool
+name: Cytoscape (desktop)
+summary: Open-source desktop platform for visualizing molecular interaction networks and integrating them with attribute data; extensible via apps.
+topics: [ network-science ]
+attributes: { kind: desktop, languages: [ Java ], license: LGPL, license_type: open-source }
+links: { website: "https://cytoscape.org/" }
+sources:
+  - { url: "https://cytoscape.org/" }

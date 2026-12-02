@@ -1,0 +1,12 @@
+---
+id: chebi
+type: Ontology
+name: ChEBI
+summary: Chemical Entities of Biological Interest, an ontology and database of small molecules with roles and structural classification.
+relations:
+  - { type: DESCRIBES, target: healthcare-life-sciences }
+  - { type: MAINTAINED_BY, target: obo-foundry }
+attributes: { domain: Chemistry, license: CC BY 4.0, formats: [ OWL, OBO, SDF ], obo_foundry: true }
+links: { website: "https://www.ebi.ac.uk/chebi/" }
+sources:
+  - { url: "https://www.ebi.ac.uk/chebi/" }

@@ -1,0 +1,15 @@
+---
+id: ra-graphrag-azure
+type: ReferenceArchitecture
+name: GraphRAG on Azure
+summary: Running the open-source Microsoft GraphRAG pipeline with Azure OpenAI models, Blob Storage for documents and index artefacts, and Azure AI Search for vectors.
+topics: [ graph-ai ]
+attributes:
+  provider: azure
+  components: [ Azure Blob Storage, Azure OpenAI, Microsoft GraphRAG (container), Azure AI Search ]
+  flow: [ Upload documents, Run GraphRAG indexing with Azure OpenAI, Persist parquet index + community reports, Serve local/global search API ]
+relations:
+  - { type: IMPLEMENTS, target: graphrag-global-local }
+  - { type: INTEGRATES_WITH, target: microsoft-graphrag }
+sources:
+  - { url: "https://microsoft.github.io/graphrag/" }

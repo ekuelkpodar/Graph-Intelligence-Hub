@@ -1,0 +1,8 @@
+---
+id: neo4j-inc
+type: Company
+name: Neo4j, Inc.
+summary: Company behind the Neo4j graph database, AuraDB, Graph Data Science and the Cypher language.
+links: { website: "https://neo4j.com/" }
+sources:
+  - { url: "https://neo4j.com/company/" }

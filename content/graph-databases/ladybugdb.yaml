@@ -1,0 +1,21 @@
+---
+id: ladybugdb
+type: GraphDatabase
+name: LadybugDB
+summary: Embedded property-graph database with Cypher, continuing the Kùzu codebase after Kùzu was archived. Check maturity before production use.
+lifecycle: preview
+attributes:
+  license: MIT (verify)
+  license_type: open-source
+  deployment: [ embedded ]
+  reasoning: no
+  vector_search: unknown
+  acid: unknown
+  horizontal_scaling: no
+  mcp_server: unknown
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: cypher }
+  - { type: FORK_OF, target: kuzu, note: "verify" }
+sources:
+  - { url: "https://github.com/LadybugDB/ladybug" }

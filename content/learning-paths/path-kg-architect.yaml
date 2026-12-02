@@ -1,0 +1,18 @@
+---
+id: path-kg-architect
+type: LearningPath
+name: Knowledge graph architect
+summary: Design an enterprise knowledge graph end to end — schema, ingestion, entity resolution, validation, serving and governance.
+attributes:
+  audience: Data and enterprise architects
+  outcome: A reference design for an enterprise KG with quality gates.
+  steps:
+    - { entity: knowledge-graph, exercise: "Write 10 competency questions the KG must answer." }
+    - { entity: owl-2, exercise: "Draft the schema; decide what needs OWL vs plain RDFS." }
+    - { entity: r2rml, exercise: "Map two relational tables to RDF." }
+    - { entity: entity-resolution, exercise: "Deduplicate a customer table with Splink." }
+    - { entity: shacl, exercise: "Add SHACL checks to CI." }
+    - { entity: prov-o, exercise: "Record provenance for one ingestion run." }
+    - { entity: dcat, exercise: "Describe the KG's datasets in a DCAT catalog." }
+sources:
+  - { url: "https://www.w3.org/TR/shacl/" }

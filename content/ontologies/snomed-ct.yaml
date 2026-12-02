@@ -1,0 +1,11 @@
+---
+id: snomed-ct
+type: Ontology
+name: SNOMED CT
+summary: Comprehensive clinical terminology with description-logic definitions. Use requires a licence (free in member countries); the hub links but does not redistribute it.
+relations:
+  - { type: DESCRIBES, target: healthcare-life-sciences }
+attributes: { domain: Clinical terminology, license: SNOMED International licence (restricted), formats: [ RF2, OWL ], layer: domain }
+links: { website: "https://www.snomed.org/" }
+sources:
+  - { url: "https://www.snomed.org/" }

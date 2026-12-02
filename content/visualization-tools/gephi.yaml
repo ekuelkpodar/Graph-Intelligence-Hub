@@ -1,0 +1,10 @@
+---
+id: gephi
+type: VisualizationTool
+name: Gephi
+summary: Open-source desktop application for exploring, laying out and analysing networks, with ForceAtlas2 and statistics plugins.
+topics: [ network-science ]
+attributes: { kind: desktop, languages: [ Java ], license: GPL-3.0 / CDDL, license_type: open-source }
+links: { website: "https://gephi.org/" }
+sources:
+  - { url: "https://gephi.org/" }

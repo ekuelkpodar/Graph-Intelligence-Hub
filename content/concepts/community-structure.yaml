@@ -1,0 +1,11 @@
+---
+id: community-structure
+type: Concept
+name: Community structure and modularity
+summary: Many networks contain groups of nodes densely linked internally and sparsely between groups. Modularity scores how much a partition exceeds random expectation.
+topics: [ network-science ]
+relations:
+  - { type: PREREQUISITE_OF, target: louvain }
+  - { type: PREREQUISITE_OF, target: label-propagation }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Community_structure" }

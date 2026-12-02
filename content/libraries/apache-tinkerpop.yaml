@@ -1,0 +1,13 @@
+---
+id: apache-tinkerpop
+type: Library
+name: Apache TinkerPop
+summary: Graph computing framework defining the Gremlin language, a reference server and drivers; any TinkerPop-enabled database can run Gremlin traversals.
+topics: [ graph-databases, standards ]
+attributes: { category: database-client, languages: [ Java, Python, JavaScript, .NET, Go ], license: Apache 2.0, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: gremlin }
+  - { type: MAINTAINED_BY, target: apache-software-foundation }
+links: { website: "https://tinkerpop.apache.org/" }
+sources:
+  - { url: "https://tinkerpop.apache.org/" }

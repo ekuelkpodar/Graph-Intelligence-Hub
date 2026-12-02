@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME } from '../../site.config';
+---
+
+<Base title="About" description={`What ${SITE_NAME} is and who it is for.`}>
+  <article class="max-w-3xl leading-7">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">About</h1>
+    <p class="mt-4">
+      {SITE_NAME} is a single, interlinked reference for graph technology: cloud graph services, graph databases, ontologies, knowledge
+      graphs, network science and graph AI. It is built as a knowledge graph itself, so you can follow relationships (which databases conform to ISO GQL,
+      which algorithms are used for drug repurposing) rather than reading isolated directory entries.
+    </p>
+    <h2 class="section-title">Who it is for</h2>
+    <ul class="list-disc space-y-1 pl-6">
+      <li><strong>Learners</strong>: concept pages and prerequisite-ordered <a class="link" href="/learn">learning paths</a>.</li>
+      <li><strong>Engineers</strong>: the <a class="link" href="/graph-databases#directory">database directory</a> and <a class="link" href="/compare">comparison</a>.</li>
+      <li><strong>Architects</strong>: the <a class="link" href="/clouds#matrix">cross-cloud matrix</a> and reference architectures.</li>
+      <li><strong>Researchers</strong>: papers, datasets and the Frontier lens on every topic.</li>
+      <li><strong>AI agents</strong>: <a class="link" href="/llms.txt">llms.txt</a>, JSON-LD/Turtle dumps and a read-only JSON API.</li>
+    </ul>
+    <p class="mt-6">Read the <a class="link" href="/methodology">methodology</a> for how content is sourced and verified.</p>
+  </article>
+</Base>

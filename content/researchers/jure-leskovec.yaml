@@ -1,0 +1,12 @@
+---
+id: jure-leskovec
+type: Researcher
+name: Jure Leskovec
+summary: Computer scientist working on graph machine learning and large networks; co-author of node2vec and GraphSAGE and lead of SNAP.
+attributes: { field: Graph machine learning }
+relations:
+  - { type: AUTHORED, target: grover-leskovec-2016 }
+  - { type: AUTHORED, target: hamilton-2017 }
+  - { type: AFFILIATED_WITH, target: stanford-university }
+sources:
+  - { url: "https://cs.stanford.edu/people/jure/" }

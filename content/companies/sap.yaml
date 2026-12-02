@@ -1,0 +1,8 @@
+---
+id: sap
+type: Company
+name: SAP
+summary: Maintains the graph engine in SAP HANA.
+links: { website: "https://www.sap.com/" }
+sources:
+  - { url: "https://www.sap.com/" }

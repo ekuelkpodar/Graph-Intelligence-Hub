@@ -1,0 +1,16 @@
+---
+id: ra-graphrag-aws
+type: ReferenceArchitecture
+name: GraphRAG on AWS
+summary: Managed GraphRAG using Amazon Bedrock Knowledge Bases with Neptune Analytics as the graph store, combining vector and graph retrieval for document QA.
+topics: [ graph-ai ]
+attributes:
+  provider: aws
+  components: [ Amazon S3 (documents), Amazon Bedrock Knowledge Bases, Amazon Neptune Analytics, Bedrock foundation models ]
+  flow: [ Ingest documents from S3, Chunk + embed + extract entities, Store vectors and graph in Neptune Analytics, Retrieve with vector + graph expansion, Generate cited answer ]
+relations:
+  - { type: IMPLEMENTS, target: hybrid-vector-graph-retrieval }
+  - { type: INTEGRATES_WITH, target: amazon-bedrock-knowledge-bases }
+  - { type: INTEGRATES_WITH, target: amazon-neptune }
+sources:
+  - { url: "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html" }

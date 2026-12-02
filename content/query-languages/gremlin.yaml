@@ -1,0 +1,16 @@
+---
+id: gremlin
+type: QueryLanguage
+name: Gremlin
+summary: Graph traversal language and virtual machine of Apache TinkerPop, expressing queries as chains of steps that work across many TinkerPop-enabled databases.
+topics: [ graph-databases ]
+attributes:
+  status: Apache TinkerPop project
+  paradigm: traversal
+  sample: |
+    g.V().has('person','name','Ada').out('knows').values('name')
+relations:
+  - { type: MAINTAINED_BY, target: apache-software-foundation }
+links: { website: "https://tinkerpop.apache.org/gremlin.html" }
+sources:
+  - { url: "https://tinkerpop.apache.org/" }

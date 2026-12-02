@@ -1,0 +1,24 @@
+---
+id: leiden
+type: Algorithm
+name: Leiden community detection
+summary: Refinement of Louvain that guarantees well-connected communities and converges to better partitions; used for community summaries in Microsoft GraphRAG.
+topics: [ graph-ai ]
+relations:
+  - { type: BELONGS_TO, target: community-detection }
+  - { type: INTRODUCED_BY, target: traag-2019 }
+  - { type: PREREQUISITE_OF, target: graphrag-global-local }
+attributes:
+  definition_tex: 'Q=\frac{1}{2m}\sum_{ij}\Big(A_{ij}-\gamma\frac{k_ik_j}{2m}\Big)\delta(c_i,c_j)'
+  intuition: Like Louvain, but adds a refinement phase that may split communities so every community stays internally connected.
+  time_complexity: Near-linear in E in practice
+  space_complexity: O(V + E)
+  python: |
+    import igraph as ig
+    g = ig.Graph.Famous('Zachary')
+    part = g.community_leiden(objective_function='modularity')
+  cypher: |
+    CALL gds.leiden.stream('myGraph')
+    YIELD nodeId, communityId RETURN communityId, count(*) AS size
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Leiden_algorithm" }

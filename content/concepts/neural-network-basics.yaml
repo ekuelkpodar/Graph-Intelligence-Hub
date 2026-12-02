@@ -1,0 +1,11 @@
+---
+id: neural-network-basics
+type: Concept
+name: Neural network basics
+summary: Layers of weighted sums and nonlinearities trained by gradient descent and backpropagation; needed before graph neural networks.
+topics: [ graph-ai ]
+relations:
+  - { type: PREREQUISITE_OF, target: message-passing }
+  - { type: PREREQUISITE_OF, target: node-embedding }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)" }

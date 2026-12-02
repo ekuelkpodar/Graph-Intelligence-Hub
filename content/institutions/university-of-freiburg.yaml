@@ -1,0 +1,8 @@
+---
+id: university-of-freiburg
+type: Institution
+name: University of Freiburg
+summary: German university whose Algorithms and Data Structures group develops the QLever SPARQL engine.
+links: { website: "https://www.uni-freiburg.de/" }
+sources:
+  - { url: "https://ad.informatik.uni-freiburg.de/" }

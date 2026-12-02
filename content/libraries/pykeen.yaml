@@ -1,0 +1,14 @@
+---
+id: pykeen
+type: Library
+name: PyKEEN
+summary: Python library for training and evaluating knowledge-graph embedding models (TransE, RotatE, ComplEx and many more) with reproducible pipelines.
+topics: [ knowledge-graphs, graph-ai ]
+attributes: { category: kg-embedding, languages: [ Python ], license: MIT, license_type: open-source }
+relations:
+  - { type: RELATED_TO, target: kg-embedding }
+  - { type: BENCHMARKED_ON, target: fb15k-237 }
+  - { type: BENCHMARKED_ON, target: wn18rr }
+links: { repo: "https://github.com/pykeen/pykeen" }
+sources:
+  - { url: "https://pykeen.readthedocs.io/" }

@@ -1,0 +1,13 @@
+---
+id: opencitations
+type: Dataset
+name: OpenCitations
+summary: Open citation data (who cites whom) published as RDF and CSV with SPARQL and REST access.
+attributes:
+  domain: Scholarly citations
+  formats: [ CSV, RDF ]
+  license: CC0
+  access: [ dump, sparql, api ]
+links: { website: "https://opencitations.net/" }
+sources:
+  - { url: "https://opencitations.net/" }

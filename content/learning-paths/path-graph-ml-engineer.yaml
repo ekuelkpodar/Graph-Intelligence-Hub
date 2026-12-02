@@ -1,0 +1,18 @@
+---
+id: path-graph-ml-engineer
+type: LearningPath
+name: Graph ML engineer
+summary: From linear-algebra views of graphs through embeddings to graph neural networks and benchmarks.
+attributes:
+  audience: ML engineers
+  outcome: Train and evaluate a GNN on a standard benchmark.
+  steps:
+    - { entity: adjacency-matrix, exercise: "Build A and D for a small graph by hand." }
+    - { entity: random-walk, exercise: "Simulate random walks and estimate visit frequencies." }
+    - { entity: node2vec, exercise: "Train node2vec on Cora and visualise embeddings." }
+    - { entity: message-passing, exercise: "Implement one message-passing layer in NumPy." }
+    - { entity: gcn, exercise: "Train a 2-layer GCN on Cora with PyG." }
+    - { entity: graphsage, exercise: "Train GraphSAGE with neighbour sampling on an OGB dataset." }
+    - { entity: ogb, exercise: "Submit-style evaluation with the official OGB evaluator." }
+sources:
+  - { url: "https://pytorch-geometric.readthedocs.io/" }

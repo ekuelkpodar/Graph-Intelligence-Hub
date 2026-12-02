@@ -1,0 +1,24 @@
+---
+id: arcadedb
+type: GraphDatabase
+name: ArcadeDB
+summary: Open-source multi-model database (graph, document, key–value, time series) supporting SQL, Cypher, Gremlin and other query languages, started by OrientDB's original author.
+attributes:
+  license: Apache 2.0
+  license_type: open-source
+  deployment: [ embedded, server, distributed ]
+  reasoning: no
+  vector_search: yes
+  full_text: yes
+  acid: yes
+  horizontal_scaling: partial
+  mcp_server: unknown
+  implementation_language: Java
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_MODEL, target: document-model }
+  - { type: SUPPORTS_QUERY, target: opencypher }
+  - { type: SUPPORTS_QUERY, target: gremlin }
+links: { website: "https://arcadedb.com/", repo: "https://github.com/ArcadeData/arcadedb" }
+sources:
+  - { url: "https://github.com/ArcadeData/arcadedb" }

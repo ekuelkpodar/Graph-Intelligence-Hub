@@ -1,0 +1,11 @@
+---
+id: schema-org
+type: Ontology
+name: Schema.org
+summary: Shared web vocabulary for structured data in pages (via JSON-LD, Microdata, RDFa), maintained by a community with support from major search engines.
+relations:
+  - { type: DESCRIBES, target: retail-ecommerce }
+attributes: { domain: Web content, license: CC BY-SA 3.0, formats: [ JSON-LD, RDF ], layer: vocabulary }
+links: { website: "https://schema.org/" }
+sources:
+  - { url: "https://schema.org/docs/about.html" }

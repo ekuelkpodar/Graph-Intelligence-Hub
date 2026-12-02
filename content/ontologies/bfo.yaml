@@ -1,0 +1,9 @@
+---
+id: bfo
+type: Ontology
+name: Basic Formal Ontology (BFO)
+summary: Small upper ontology (ISO/IEC 21838-2) distinguishing continuants and occurrents; the top-level ontology of the OBO Foundry.
+attributes: { domain: Upper ontology, license: CC BY 4.0, formats: [ OWL ], layer: upper, obo_foundry: true }
+links: { website: "https://basic-formal-ontology.org/" }
+sources:
+  - { url: "https://basic-formal-ontology.org/" }

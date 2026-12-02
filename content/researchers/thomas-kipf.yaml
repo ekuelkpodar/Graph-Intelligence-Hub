@@ -1,0 +1,10 @@
+---
+id: thomas-kipf
+type: Researcher
+name: Thomas Kipf
+summary: Machine-learning researcher who co-introduced the graph convolutional network (GCN).
+attributes: { field: Machine learning }
+relations:
+  - { type: AUTHORED, target: kipf-welling-2017 }
+sources:
+  - { url: "https://arxiv.org/abs/1609.02907" }

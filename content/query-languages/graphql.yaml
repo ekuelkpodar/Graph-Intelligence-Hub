@@ -1,0 +1,11 @@
+---
+id: graphql
+type: QueryLanguage
+name: GraphQL
+summary: API query language for requesting exactly the fields a client needs from a typed schema. Despite the name, it is not a graph database language and is unrelated to ISO GQL.
+attributes: { status: GraphQL Foundation specification, paradigm: api-query }
+relations:
+  - { type: PUBLISHED_BY, target: graphql-foundation }
+links: { website: "https://spec.graphql.org/" }
+sources:
+  - { url: "https://spec.graphql.org/" }

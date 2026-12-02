@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import HubDiagram from '../components/HubDiagram.astro';
+import EntityCard from '../components/EntityCard.astro';
+import { hub } from '../lib/hub';
+import { allCompetencyQuestions } from '../lib/queries';
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from '../../site.config';
+import { changelog } from '../data/changelog';
+
+const stat = (label: string, n: number, href: string) => ({ label, n, href });
+const stats = [
+  stat('Graph databases', hub.ofType('GraphDatabase').length, '/graph-databases#directory'),
+  stat('Standards & query languages', hub.ofType('Standard', 'QueryLanguage').length, '/standards#catalog'),
+  stat('Algorithms', hub.ofType('Algorithm').length, '/algorithms'),
+  stat('Datasets & benchmarks', hub.ofType('Dataset', 'Benchmark').length, '/datasets'),
+  stat('Ontologies', hub.ofType('Ontology').length, '/ontologies/registry'),
+  stat('Typed relationships', hub.data.edges.length, '/explore'),
+];
+const questions = allCompetencyQuestions(hub);
+const archived = hub.entities.filter((e) => e.lifecycle === 'archived' || e.lifecycle === 'deprecated');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_TAGLINE,
+  potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/search?q={query}`, 'query-input': 'required name=query' },
+};
+---
+
+<Base jsonLd={jsonLd}>
+  <section class="grid items-center gap-8 lg:grid-cols-[1fr_1.2fr]">
+    <div>
+      <h1 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+        The graph technology ecosystem, as a graph.
+      </h1>
+      <p class="mt-5 text-lg leading-8 text-slate-600 dark:text-slate-400">
+        {SITE_TAGLINE} Every page is an entity, every link a typed relationship, and every fact cites a source.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/graph-databases#directory" class="rounded-lg bg-slate-900 px-4 py-2 text-white no-underline hover:bg-slate-700 dark:bg-white dark:text-slate-900">Browse graph databases</a>
+        <a href="/learn" class="rounded-lg border border-slate-300 px-4 py-2 no-underline hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-900">Follow a learning path</a>
+      </div>
+    </div>
+    <HubDiagram />
+  </section>
+
+  <section class="mt-12">
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      {
+        stats.map((s) => (
+          <li>
+            <a href={s.href} class="card block no-underline hover:border-slate-400">
+              <span class="block text-2xl font-bold text-slate-900 dark:text-white">{s.n}</span>
+              <span class="text-sm text-slate-600 dark:text-slate-400">{s.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-2xl font-semibold">Questions the graph can answer</h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Each is a typed query over the hub, tested on every build.</p>
+    <ol class="mt-4 grid gap-3 md:grid-cols-2">
+      {
+        questions.map((q, i) => (
+          <li>
+            <a href={`/explore#${q.id}`} class="card block no-underline hover:border-slate-400">
+              <span class="text-slate-400">Q{i + 1}.</span> {q.question}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-2xl font-semibold">Lifecycle watch</h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Archived and deprecated technology, kept visible with successors where known.</p>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{archived.map((e) => <li><EntityCard id={e.id} /></li>)}</ul>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-2xl font-semibold">What's new</h2>
+    <ul class="mt-4 space-y-3">
+      {changelog.slice(0, 3).map((c) => (<li class="card"><p class="text-xs text-slate-500">{c.date}</p><p class="font-medium">{c.title}</p><p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{c.body}</p></li>))}
+    </ul>
+    <p class="mt-3 text-sm"><a class="link" href="/changelog">Full changelog</a> · <a class="link" href="/rss.xml">RSS</a></p>
+  </section>
+</Base>

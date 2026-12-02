@@ -1,0 +1,23 @@
+---
+id: allegrograph
+type: GraphDatabase
+name: AllegroGraph
+summary: Commercial RDF and knowledge-graph database from Franz Inc. with SPARQL, RDFS++ reasoning, Prolog rules and features for vector and LLM integration.
+topics: [ knowledge-graphs ]
+attributes:
+  license: Proprietary (free tier available)
+  license_type: free-proprietary
+  deployment: [ server, managed ]
+  reasoning: yes
+  vector_search: yes
+  full_text: yes
+  acid: yes
+  horizontal_scaling: partial
+  mcp_server: unknown
+relations:
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_QUERY, target: sparql }
+  - { type: MAINTAINED_BY, target: franz-inc }
+links: { website: "https://allegrograph.com/" }
+sources:
+  - { url: "https://allegrograph.com/" }

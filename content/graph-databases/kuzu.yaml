@@ -1,0 +1,25 @@
+---
+id: kuzu
+type: GraphDatabase
+name: Kùzu
+summary: Embedded, columnar property-graph database with Cypher, designed for analytical queries inside applications. The project was archived in October 2025.
+lifecycle: archived
+lifecycle_note: Repository archived October 2025. Community forks (e.g. LadybugDB) continue development.
+attributes:
+  license: MIT
+  license_type: open-source
+  deployment: [ embedded ]
+  reasoning: no
+  vector_search: yes
+  full_text: yes
+  acid: yes
+  horizontal_scaling: no
+  mcp_server: unknown
+  implementation_language: C++
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: cypher }
+  - { type: MAINTAINED_BY, target: kuzu-inc }
+links: { repo: "https://github.com/kuzudb/kuzu" }
+sources:
+  - { url: "https://github.com/kuzudb/kuzu" }

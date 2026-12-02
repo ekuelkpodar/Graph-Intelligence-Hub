@@ -1,0 +1,10 @@
+---
+id: node-embedding
+type: Concept
+name: Node embedding
+summary: Mapping each node to a low-dimensional vector that preserves graph structure, so standard ML can be applied to nodes and links.
+topics: [ graph-ai ]
+relations:
+  - { type: PREREQUISITE_OF, target: graphsage }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Graph_embedding" }

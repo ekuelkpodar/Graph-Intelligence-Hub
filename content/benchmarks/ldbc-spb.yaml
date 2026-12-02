@@ -1,0 +1,10 @@
+---
+id: ldbc-spb
+type: Benchmark
+name: LDBC Semantic Publishing Benchmark (SPB)
+summary: RDF benchmark modelled on a media organisation's semantic publishing, testing SPARQL query and update performance with reasoning.
+relations:
+  - { type: PUBLISHED_BY, target: ldbc }
+attributes: { kind: rdf, results_url: "https://ldbcouncil.org/benchmarks/spb/" }
+sources:
+  - { url: "https://ldbcouncil.org/benchmarks/spb/" }

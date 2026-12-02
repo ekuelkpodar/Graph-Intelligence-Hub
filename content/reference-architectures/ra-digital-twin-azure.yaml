@@ -1,0 +1,17 @@
+---
+id: ra-digital-twin-azure
+type: ReferenceArchitecture
+name: Building digital twin on Azure with industry ontologies
+summary: Model buildings with RealEstateCore or Brick-derived DTDL in Azure Digital Twins, stream IoT telemetry into the twin graph, and query spatial and equipment relationships.
+topics: [ ontologies ]
+attributes:
+  provider: azure
+  components: [ Azure IoT Hub, Azure Digital Twins, DTDL ontology (RealEstateCore), Azure Functions, Azure Data Explorer ]
+  flow: [ Load DTDL ontology, Create twins and relationships, Route telemetry via Functions, Query twin graph, Historise to Data Explorer ]
+relations:
+  - { type: USES_ONTOLOGY, target: realestatecore }
+  - { type: USES_ONTOLOGY, target: brick, note: "via conversion to DTDL; verify tooling" }
+  - { type: INTEGRATES_WITH, target: azure-digital-twins }
+  - { type: APPLIED_TO, target: smart-buildings }
+sources:
+  - { url: "https://learn.microsoft.com/en-us/azure/digital-twins/concepts-ontologies" }

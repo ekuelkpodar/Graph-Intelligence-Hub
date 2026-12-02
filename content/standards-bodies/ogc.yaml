@@ -1,0 +1,8 @@
+---
+id: ogc
+type: StandardsBody
+name: Open Geospatial Consortium (OGC)
+summary: Standards organization for geospatial data, publisher of GeoSPARQL and co-publisher of the SOSA/SSN ontology.
+links: { website: "https://www.ogc.org/" }
+sources:
+  - { url: "https://www.ogc.org/" }

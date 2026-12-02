@@ -1,0 +1,12 @@
+---
+id: sparql-1-2
+type: QueryLanguage
+name: SPARQL 1.2
+summary: Revision of SPARQL aligned with RDF 1.2, adding support for triple terms and other updates.
+lifecycle: preview
+attributes: { status: In progress at W3C (check current maturity), paradigm: triple-pattern }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+links: { website: "https://www.w3.org/TR/sparql12-query/" }
+sources:
+  - { url: "https://www.w3.org/TR/sparql12-query/" }

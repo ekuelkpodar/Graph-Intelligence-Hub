@@ -1,0 +1,10 @@
+---
+id: brin-page-1998
+type: Paper
+name: The anatomy of a large-scale hypertextual Web search engine
+summary: The paper describing the Google prototype and the PageRank ranking method.
+topics: [ network-science ]
+attributes: { year: 1998, authors: [ Sergey Brin, Lawrence Page ], venue: Computer Networks and ISDN Systems, doi: 10.1016/S0169-7552(98)00110-X }
+links: { paper: "https://doi.org/10.1016/S0169-7552(98)00110-X" }
+sources:
+  - { url: "https://doi.org/10.1016/S0169-7552(98)00110-X" }

@@ -1,0 +1,17 @@
+---
+id: azure-digital-twins
+type: CloudService
+name: Azure Digital Twins
+summary: Platform for modelling environments as a twin graph using DTDL models, with a SQL-like query language, event routing and published industry ontologies such as RealEstateCore.
+topics: [ ontologies ]
+attributes:
+  graph_models: [ Twin graph (DTDL) ]
+  ontology_support: DTDL models; industry ontologies converted to DTDL
+  pricing_model: Usage-based (operations, messages, queries)
+  deployment: [ console, cli, terraform ]
+relations:
+  - { type: USES_ONTOLOGY, target: realestatecore }
+  - { type: ENABLES, target: digital-twin }
+links: { docs: "https://learn.microsoft.com/en-us/azure/digital-twins/" }
+sources:
+  - { url: "https://learn.microsoft.com/en-us/azure/digital-twins/concepts-ontologies" }

@@ -1,0 +1,6 @@
+id: traversal-and-search
+type: AlgorithmFamily
+name: Traversal & search
+summary: Systematic ways to visit nodes — breadth-first, depth-first and their variants — on which most other graph algorithms are built.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Graph_traversal" }

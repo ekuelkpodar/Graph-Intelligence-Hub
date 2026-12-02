@@ -1,0 +1,25 @@
+---
+id: janusgraph
+type: GraphDatabase
+name: JanusGraph
+summary: Open-source distributed graph database under the Linux Foundation, layered on pluggable storage (Cassandra, HBase, ScyllaDB) and index backends, queried with Gremlin.
+attributes:
+  license: Apache 2.0
+  license_type: open-source
+  deployment: [ server, distributed ]
+  reasoning: no
+  vector_search: unknown
+  full_text: yes
+  acid: partial
+  horizontal_scaling: yes
+  mcp_server: unknown
+  implementation_language: Java
+  limitations: [ Full-text and geo search require an external index backend such as Elasticsearch or Solr ]
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: gremlin }
+  - { type: IMPLEMENTS, target: gremlin }
+  - { type: MAINTAINED_BY, target: linux-foundation }
+links: { website: "https://janusgraph.org/", docs: "https://docs.janusgraph.org/", repo: "https://github.com/JanusGraph/janusgraph" }
+sources:
+  - { url: "https://janusgraph.org/" }

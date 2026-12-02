@@ -1,0 +1,26 @@
+---
+id: virtuoso
+type: GraphDatabase
+name: OpenLink Virtuoso
+summary: Hybrid relational/RDF server with SPARQL and SQL, available as an open-source edition and a commercial edition; it powers large public endpoints such as DBpedia's.
+topics: [ knowledge-graphs ]
+attributes:
+  license: GPLv2 (Open Source Edition) / commercial
+  license_type: open-core
+  deployment: [ server, distributed ]
+  cloud_availability: [ aws ]
+  reasoning: partial
+  vector_search: unknown
+  full_text: yes
+  acid: yes
+  horizontal_scaling: partial
+  mcp_server: unknown
+  implementation_language: C
+relations:
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_MODEL, target: relational-model }
+  - { type: SUPPORTS_QUERY, target: sparql }
+  - { type: MAINTAINED_BY, target: openlink-software }
+links: { website: "https://virtuoso.openlinksw.com/", repo: "https://github.com/openlink/virtuoso-opensource" }
+sources:
+  - { url: "https://github.com/openlink/virtuoso-opensource" }

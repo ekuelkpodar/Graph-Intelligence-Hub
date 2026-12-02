@@ -1,0 +1,9 @@
+---
+id: erdos-renyi-1959
+type: Paper
+name: On random graphs I
+summary: Erdős and Rényi's paper launching the study of random graphs, the baseline model of network science.
+topics: [ network-science ]
+attributes: { year: 1959, authors: [ Paul Erdős, Alfréd Rényi ], venue: Publicationes Mathematicae Debrecen }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model" }

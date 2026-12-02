@@ -1,0 +1,8 @@
+---
+id: stardog-union
+type: Company
+name: Stardog Union
+summary: Company developing the Stardog enterprise knowledge-graph platform.
+links: { website: "https://www.stardog.com/" }
+sources:
+  - { url: "https://www.stardog.com/" }

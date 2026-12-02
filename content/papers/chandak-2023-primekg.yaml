@@ -1,0 +1,12 @@
+---
+id: chandak-2023-primekg
+type: Paper
+name: Building a knowledge graph to enable precision medicine
+summary: Introduced PrimeKG, a multimodal biomedical knowledge graph integrating diseases, drugs, genes and phenotypes for precision medicine and drug repurposing.
+topics: [ knowledge-graphs ]
+relations:
+  - { type: APPLIED_TO, target: drug-repurposing }
+attributes: { year: 2023, authors: [ Payal Chandak, Kexin Huang, Marinka Zitnik ], venue: Scientific Data, doi: 10.1038/s41597-023-01960-3 }
+links: { paper: "https://doi.org/10.1038/s41597-023-01960-3" }
+sources:
+  - { url: "https://doi.org/10.1038/s41597-023-01960-3" }

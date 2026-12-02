@@ -1,0 +1,10 @@
+---
+id: grover-leskovec-2016
+type: Paper
+name: "node2vec: Scalable Feature Learning for Networks"
+summary: Introduced node2vec, biased random-walk embeddings for nodes.
+topics: [ graph-ai ]
+attributes: { year: 2016, authors: [ Aditya Grover, Jure Leskovec ], venue: KDD 2016, arxiv: "1607.00653" }
+links: { paper: "https://arxiv.org/abs/1607.00653" }
+sources:
+  - { url: "https://arxiv.org/abs/1607.00653" }

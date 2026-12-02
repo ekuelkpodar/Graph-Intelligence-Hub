@@ -1,0 +1,10 @@
+---
+id: benchmarks
+type: Topic
+name: Benchmarks
+summary: Audited and community benchmarks for graph systems (LDBC) and graph ML (OGB). The hub links official results and never restates numbers without a source.
+attributes: { kind: layer, order: 10 }
+lenses:
+  frontier: Benchmarks for GraphRAG and LLM-over-KG question answering that measure faithfulness, not only accuracy.
+sources:
+  - { url: "https://ldbcouncil.org/" }

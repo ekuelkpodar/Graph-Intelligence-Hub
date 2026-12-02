@@ -1,0 +1,16 @@
+---
+id: graphrag-global-local
+type: Pattern
+name: GraphRAG with community summaries (global/local search)
+summary: Extract an entity graph from documents, cluster it hierarchically, pre-summarise communities, then answer global questions over summaries and local ones over entity neighbourhoods.
+topics: [ graph-ai ]
+attributes:
+  category: graphrag
+  problem: Vector RAG cannot answer corpus-wide "what are the main themes" questions.
+  solution: LLM entity/relation extraction → Leiden communities → community reports → map-reduce over reports (global) or entity-centred retrieval (local).
+  tradeoffs: Indexing is LLM-intensive and costly; summaries can go stale as documents change.
+relations:
+  - { type: INTRODUCED_BY, target: edge-2024-graphrag }
+sources:
+  - { url: "https://arxiv.org/abs/2404.16130" }
+  - { url: "https://microsoft.github.io/graphrag/" }

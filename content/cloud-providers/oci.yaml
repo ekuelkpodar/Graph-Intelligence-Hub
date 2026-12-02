@@ -1,0 +1,12 @@
+---
+id: oci
+type: CloudProvider
+name: Oracle Cloud Infrastructure
+summary: Oracle's cloud. Oracle Database includes property graphs (SQL/PGQ, PGQL) and RDF graphs, exposed in Autonomous Database through Graph Studio.
+attributes: { category: hyperscaler, short: OCI }
+relations:
+  - { type: PROVIDES, target: oracle-graph }
+  - { type: PROVIDES, target: oracle-graph-studio }
+links: { website: "https://www.oracle.com/cloud/" }
+sources:
+  - { url: "https://www.oracle.com/database/graph/" }

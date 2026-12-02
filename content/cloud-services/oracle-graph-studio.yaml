@@ -1,0 +1,15 @@
+---
+id: oracle-graph-studio
+type: CloudService
+name: Oracle Graph Studio
+summary: Browser-based tool in Oracle Autonomous Database for creating property and RDF graphs, running PGQL/SQL/PG queries and graph algorithms, and visualizing results in notebooks.
+topics: [ visualization ]
+attributes:
+  graph_models: [ LPG, RDF ]
+  pricing_model: Included with Autonomous Database
+  deployment: [ console ]
+relations:
+  - { type: INTEGRATES_WITH, target: oracle-graph }
+links: { docs: "https://docs.oracle.com/en/cloud/paas/autonomous-database/csgru/" }
+sources:
+  - { url: "https://www.oracle.com/database/graph/" }

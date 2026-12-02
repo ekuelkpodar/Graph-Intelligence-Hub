@@ -1,0 +1,11 @@
+---
+id: leonhard-euler
+type: Researcher
+name: Leonhard Euler
+summary: Swiss mathematician whose 1736 Königsberg bridges solution founded graph theory.
+attributes: { field: Mathematics, born: 1707, died: 1783 }
+relations:
+  - { type: AUTHORED, target: euler-1736 }
+links: { wikidata: Q7604 }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Leonhard_Euler" }

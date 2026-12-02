@@ -1,0 +1,10 @@
+---
+id: hamilton-2017
+type: Paper
+name: Inductive Representation Learning on Large Graphs
+summary: Introduced GraphSAGE for inductive node embeddings via neighbourhood sampling and aggregation.
+topics: [ graph-ai ]
+attributes: { year: 2017, authors: [ William L. Hamilton, Rex Ying, Jure Leskovec ], venue: NeurIPS 2017, arxiv: "1706.02216" }
+links: { paper: "https://arxiv.org/abs/1706.02216" }
+sources:
+  - { url: "https://arxiv.org/abs/1706.02216" }

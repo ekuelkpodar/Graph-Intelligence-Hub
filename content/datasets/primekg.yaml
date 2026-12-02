@@ -1,0 +1,19 @@
+---
+id: primekg
+type: Dataset
+name: PrimeKG
+summary: Precision-medicine knowledge graph integrating 20 resources on diseases, drugs, genes, phenotypes and exposures, used for drug repurposing and clinical ML.
+topics: [ graph-ai ]
+relations:
+  - { type: INTRODUCED_BY, target: chandak-2023-primekg }
+  - { type: APPLIED_TO, target: drug-repurposing }
+  - { type: USES_ONTOLOGY, target: mondo }
+  - { type: USES_ONTOLOGY, target: hpo }
+attributes:
+  domain: Biomedicine
+  formats: [ CSV ]
+  access: [ download ]
+  license: See dataset page (inherits source licences)
+links: { repo: "https://github.com/mims-harvard/PrimeKG" }
+sources:
+  - { url: "https://github.com/mims-harvard/PrimeKG" }

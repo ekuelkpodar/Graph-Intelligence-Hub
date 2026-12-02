@@ -1,0 +1,8 @@
+---
+id: openlink-software
+type: Company
+name: OpenLink Software
+summary: Company developing OpenLink Virtuoso and data-access middleware.
+links: { website: "https://www.openlinksw.com/" }
+sources:
+  - { url: "https://www.openlinksw.com/" }

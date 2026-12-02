@@ -1,0 +1,11 @@
+---
+id: fibo
+type: Ontology
+name: FIBO (Financial Industry Business Ontology)
+summary: EDM Council's OWL ontology of financial instruments, legal entities, contracts and processes, used for regulatory reporting and data integration.
+relations:
+  - { type: DESCRIBES, target: financial-services }
+attributes: { domain: Finance, license: MIT, formats: [ OWL ] }
+links: { website: "https://spec.edmcouncil.org/fibo/", repo: "https://github.com/edmcouncil/fibo" }
+sources:
+  - { url: "https://spec.edmcouncil.org/fibo/" }

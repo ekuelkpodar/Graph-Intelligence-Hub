@@ -1,0 +1,12 @@
+---
+id: ogb
+type: Benchmark
+name: Open Graph Benchmark (OGB)
+summary: Collection of realistic, large-scale graph ML datasets with standard splits, evaluators and leaderboards for node, link and graph tasks.
+topics: [ graph-ai ]
+relations:
+  - { type: MAINTAINED_BY, target: stanford-university }
+attributes: { kind: graph-ml, results_url: "https://ogb.stanford.edu/docs/leader_overview/" }
+links: { website: "https://ogb.stanford.edu/" }
+sources:
+  - { url: "https://ogb.stanford.edu/" }

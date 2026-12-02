@@ -1,0 +1,10 @@
+---
+id: graph-ai
+type: Topic
+name: Graph AI & ML
+summary: Machine learning on graphs (GNNs, embeddings, graph transformers) and graphs for AI systems (GraphRAG, agent memory, Text2Cypher), including evaluation of LLM–KG pipelines.
+attributes: { kind: pillar, order: 6 }
+lenses:
+  frontier: Graph foundation models, evaluation of multi-hop GraphRAG faithfulness, agent memory graphs, and causal graphs combined with LLMs.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Graph_neural_network" }

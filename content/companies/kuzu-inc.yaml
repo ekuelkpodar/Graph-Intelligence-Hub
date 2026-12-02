@@ -1,0 +1,8 @@
+---
+id: kuzu-inc
+type: Company
+name: Kùzu Inc.
+summary: Company formed to develop the Kùzu embedded graph database, which was archived in 2025.
+lifecycle: unknown
+sources:
+  - { url: "https://github.com/kuzudb" }

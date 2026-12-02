@@ -1,0 +1,8 @@
+---
+id: healthcare-life-sciences
+type: Industry
+name: Healthcare & life sciences
+summary: Biomedical ontologies, clinical knowledge graphs, network medicine and drug discovery.
+attributes: { sector: life-sciences }
+sources:
+  - { url: "https://obofoundry.org/" }

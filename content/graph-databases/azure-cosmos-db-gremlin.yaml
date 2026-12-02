@@ -1,0 +1,24 @@
+---
+id: azure-cosmos-db-gremlin
+type: GraphDatabase
+name: Azure Cosmos DB for Apache Gremlin
+summary: Globally distributed managed graph API on Azure Cosmos DB that accepts Gremlin traversals over a partitioned property graph.
+topics: [ clouds ]
+attributes:
+  license: Proprietary managed service
+  license_type: proprietary
+  deployment: [ managed ]
+  cloud_availability: [ azure ]
+  reasoning: no
+  vector_search: unknown
+  acid: partial
+  horizontal_scaling: yes
+  mcp_server: unknown
+  limitations: [ Supports a subset of Gremlin steps; check the compatibility list ]
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: gremlin }
+  - { type: MAINTAINED_BY, target: microsoft }
+links: { docs: "https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin/" }
+sources:
+  - { url: "https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin/" }

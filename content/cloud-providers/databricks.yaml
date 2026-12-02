@@ -1,0 +1,11 @@
+---
+id: databricks
+type: CloudProvider
+name: Databricks
+summary: Lakehouse data platform. Graph workloads typically run with GraphFrames on Spark or via graph-over-lakehouse engines that query Delta tables in place.
+attributes: { category: data-platform }
+relations:
+  - { type: INTEGRATES_WITH, target: graphframes }
+links: { website: "https://www.databricks.com/" }
+sources:
+  - { url: "https://www.databricks.com/" }

@@ -1,0 +1,10 @@
+---
+id: brandes-2001
+type: Paper
+name: A faster algorithm for betweenness centrality
+summary: Brandes' algorithm computing betweenness for all nodes in O(VE) time on unweighted graphs, the standard method in graph libraries.
+topics: [ network-science ]
+attributes: { year: 2001, authors: [ Ulrik Brandes ], venue: Journal of Mathematical Sociology, doi: 10.1080/0022250X.2001.9990249 }
+links: { paper: "https://doi.org/10.1080/0022250X.2001.9990249" }
+sources:
+  - { url: "https://doi.org/10.1080/0022250X.2001.9990249" }

@@ -1,0 +1,11 @@
+---
+id: ev-2015-opencypher
+type: TimelineEvent
+name: openCypher announced
+summary: Neo4j and partners launch openCypher to make Cypher an open language.
+topics: [ standards, graph-databases ]
+attributes: { date: "2015-10" }
+relations:
+  - { type: RELATED_TO, target: opencypher }
+sources:
+  - { url: "https://opencypher.org/" }

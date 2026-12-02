@@ -1,0 +1,12 @@
+---
+id: skos
+type: Standard
+name: SKOS
+summary: Simple Knowledge Organization System, a W3C vocabulary for thesauri, taxonomies and classification schemes using concepts, labels and broader/narrower links.
+topics: [ ontologies ]
+attributes: { year: 2009, status: W3C Recommendation, kind: vocabulary }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+links: { website: "https://www.w3.org/TR/skos-reference/" }
+sources:
+  - { url: "https://www.w3.org/TR/skos-reference/" }

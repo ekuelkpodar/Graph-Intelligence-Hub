@@ -1,0 +1,25 @@
+---
+id: qlever
+type: GraphDatabase
+name: QLever
+summary: High-performance SPARQL engine from the University of Freiburg that handles knowledge graphs with billions of triples (such as all of Wikidata) on a single machine.
+topics: [ knowledge-graphs ]
+attributes:
+  license: Apache 2.0
+  license_type: open-source
+  deployment: [ server ]
+  reasoning: no
+  vector_search: no
+  full_text: yes
+  acid: no
+  horizontal_scaling: no
+  mcp_server: unknown
+  implementation_language: C++
+  limitations: [ Optimised for read-heavy workloads; updates are limited compared with transactional stores ]
+relations:
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_QUERY, target: sparql }
+  - { type: MAINTAINED_BY, target: university-of-freiburg }
+links: { repo: "https://github.com/ad-freiburg/qlever" }
+sources:
+  - { url: "https://github.com/ad-freiburg/qlever" }

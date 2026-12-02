@@ -1,0 +1,335 @@
+---
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+import { Code } from 'astro:components';
+import Base from '../layouts/Base.astro';
+import Badges from './Badges.astro';
+import EntityLink from './EntityLink.astro';
+import { hub } from '../lib/hub';
+import { attrs, RELATIONS, TYPES, LENSES, type Entity, type RelationType } from '../lib/model';
+import { formatValue, humanize } from '../lib/format';
+import { ISSUE_URL, SITE_URL } from '../../site.config';
+
+interface Props {
+  entity: Entity;
+}
+const { entity: e } = Astro.props;
+const a = attrs(e);
+const info = TYPES[e.type];
+
+// --- relations, grouped -------------------------------------------------------
+const HIDDEN_OUT: RelationType[] = ['BELONGS_TO'];
+const outGroups = new Map<RelationType, { id: string; note?: string }[]>();
+for (const edge of hub.out(e.id)) {
+  if (HIDDEN_OUT.includes(edge.type) && hub.get(edge.target).type === 'Topic') continue;
+  (outGroups.get(edge.type) ?? outGroups.set(edge.type, []).get(edge.type)!).push({ id: edge.target, note: edge.note });
+}
+const inGroups = new Map<RelationType, { id: string; note?: string }[]>();
+for (const edge of hub.in(e.id)) {
+  if (edge.type === 'BELONGS_TO' && e.type === 'Topic') continue;
+  (inGroups.get(edge.type) ?? inGroups.set(edge.type, []).get(edge.type)!).push({ id: edge.source, note: edge.note });
+}
+const topics = hub.targets(e.id, 'BELONGS_TO').filter((t) => t.type === 'Topic');
+
+// Lifecycle: successors from SUCCEEDED_BY and forks of this entity
+const successors = [...hub.targets(e.id, 'SUCCEEDED_BY'), ...hub.sources(e.id, 'FORK_OF')];
+const flagged = e.lifecycle === 'archived' || e.lifecycle === 'deprecated';
+
+// Breadcrumb parent: first topic, else type index
+const parent = topics[0] ? { href: hub.route(topics[0].id), label: topics[0].name } : info.base ? { href: info.base, label: info.plural } : null;
+
+const tex = (s: string) => katex.renderToString(s, { throwOnError: false, displayMode: true, output: 'html' });
+
+// Attributes rendered generically (skip those with bespoke rendering)
+const BESPOKE = new Set([
+  'definition_tex', 'intuition', 'pseudocode', 'python', 'cypher', 'sparql', 'steps', 'components', 'flow',
+  'problem', 'solution', 'tradeoffs', 'sample', 'sample_query', 'authors', 'kind', 'order', 'route',
+  'cloud_availability', 'limitations', 'provider', 'authored_by_hub',
+]);
+const genericAttrs = Object.entries(a).filter(([k, v]) => !BESPOKE.has(k) && v !== undefined && !(Array.isArray(v) && !v.length));
+
+const LINK_LABEL: Record<string, string> = { website: 'Website', docs: 'Documentation', repo: 'Repository', paper: 'Paper', download: 'Download', sparql: 'SPARQL endpoint', api: 'API' };
+
+// Cloud provider extras
+const onThisCloud = e.type === 'CloudProvider' ? hub.ofType('GraphDatabase').filter((db) => (attrs(db).cloud_availability as string[]).includes(e.id)) : [];
+const archsOnCloud = e.type === 'CloudProvider' ? hub.ofType('ReferenceArchitecture').filter((r) => attrs(r).provider === e.id) : [];
+
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': info.schemaOrg,
+  '@id': `${SITE_URL}${hub.route(e.id)}`,
+  name: e.name,
+  description: e.summary,
+  url: `${SITE_URL}${hub.route(e.id)}`,
+  identifier: e.id,
+  ...(e.links.wikidata || e.links.website
+    ? { sameAs: [e.links.wikidata && `https://www.wikidata.org/wiki/${e.links.wikidata}`, e.links.website].filter(Boolean) }
+    : {}),
+  ...(e.type === 'Paper' ? { datePublished: String(a.year), author: (a.authors as string[]).map((n) => ({ '@type': 'Person', name: n })) } : {}),
+  ...(e.type === 'Dataset' && a.license ? { license: a.license } : {}),
+};
+---
+
+<Base title={e.name} description={e.summary} jsonLd={jsonLd}>
+  <nav aria-label="Breadcrumb" class="text-sm text-slate-500" data-pagefind-ignore>
+    <a href="/" class="link">Home</a>
+    {parent && <> / <a href={parent.href} class="link">{parent.label}</a></>}
+    / <span aria-current="page">{e.name}</span>
+  </nav>
+
+  <article class="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+    <div>
+      <header>
+        <p class="text-sm font-medium tracking-wide text-slate-500 uppercase" data-pagefind-ignore>{info.label}</p>
+        <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{e.name}</h1>
+        {e.aliases.length > 0 && <p class="mt-1 text-sm text-slate-500">Also known as {e.aliases.join(', ')}</p>}
+        <div class="mt-3 flex flex-wrap gap-2" data-pagefind-ignore><Badges entity={e} /></div>
+        <p class="mt-4 text-lg leading-8 text-slate-700 dark:text-slate-300">{e.summary}</p>
+      </header>
+
+      {
+        (flagged || e.lifecycle_note) && (
+          <div
+            role="note"
+            class:list={[
+              'mt-6 rounded-lg border p-4',
+              flagged ? 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/40' : 'border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900',
+            ]}
+          >
+            {flagged && <p class="font-semibold">This {info.label.toLowerCase()} is {e.lifecycle}.</p>}
+            {e.lifecycle_note && <p class="mt-1 text-sm">{e.lifecycle_note}</p>}
+            {successors.length > 0 && (
+              <p class="mt-2 text-sm">
+                Successors / continuations:{' '}
+                {successors.map((s, i) => (<>{i > 0 && ', '}<EntityLink id={s.id} /></>))}
+              </p>
+            )}
+            {flagged && successors.length === 0 && <p class="mt-2 text-sm">No successor is recorded in the hub.</p>}
+          </div>
+        )
+      }
+
+      {/* ---------- Algorithm template ---------- */}
+      {
+        e.type === 'Algorithm' && (
+          <section>
+            {a.definition_tex && (<><h2 class="section-title">Definition</h2><div class="overflow-x-auto" set:html={tex(a.definition_tex)} /></>)}
+            <h2 class="section-title">Intuition</h2>
+            <p class="leading-7">{a.intuition}</p>
+            {a.pseudocode && (<><h2 class="section-title">Pseudocode</h2><pre class="code">{a.pseudocode}</pre></>)}
+            {(a.time_complexity || a.space_complexity) && (
+              <>
+                <h2 class="section-title">Complexity</h2>
+                <table class="data max-w-xl"><tbody>
+                  {a.time_complexity && <tr><th scope="row">Time</th><td>{a.time_complexity}</td></tr>}
+                  {a.space_complexity && <tr><th scope="row">Space</th><td>{a.space_complexity}</td></tr>}
+                </tbody></table>
+              </>
+            )}
+            {a.python && (<><h2 class="section-title">Python</h2><Code code={a.python.trimEnd()} lang="python" theme="github-dark" /></>)}
+            {a.cypher && (
+              <>
+                <h2 class="section-title">Cypher (Neo4j GDS)</h2>
+                <Code code={a.cypher.trimEnd()} lang="cypher" theme="github-dark" />
+                <p class="mt-2 text-xs text-slate-500">Procedure names and options vary between GDS versions; check the GDS docs for your version.</p>
+              </>
+            )}
+            {a.sparql && (<><h2 class="section-title">SPARQL</h2><Code code={a.sparql.trimEnd()} lang="sparql" theme="github-dark" /></>)}
+            <p class="mt-6 text-sm text-slate-500">An interactive step-by-step visualizer for this algorithm is planned for phase 3.</p>
+          </section>
+        )
+      }
+
+      {/* ---------- Pattern ---------- */}
+      {
+        e.type === 'Pattern' && (
+          <section>
+            <h2 class="section-title">Problem</h2><p class="leading-7">{a.problem}</p>
+            <h2 class="section-title">Solution</h2><p class="leading-7">{a.solution}</p>
+            {a.tradeoffs && (<><h2 class="section-title">Trade-offs</h2><p class="leading-7">{a.tradeoffs}</p></>)}
+          </section>
+        )
+      }
+
+      {/* ---------- Reference architecture ---------- */}
+      {
+        e.type === 'ReferenceArchitecture' && (
+          <section>
+            <p class="mt-6 text-sm text-slate-600 dark:text-slate-400">
+              Provider: <EntityLink id={a.provider} />.{' '}
+              {a.authored_by_hub && 'This is a hub-authored composition of documented services, not an official vendor blueprint.'}
+            </p>
+            <h2 class="section-title">Components</h2>
+            <ul class="list-disc space-y-1 pl-6">{(a.components as string[]).map((c) => <li>{c}</li>)}</ul>
+            {a.flow.length > 0 && (<><h2 class="section-title">Flow</h2><ol class="list-decimal space-y-1 pl-6">{(a.flow as string[]).map((c) => <li>{c}</li>)}</ol></>)}
+          </section>
+        )
+      }
+
+      {/* ---------- Learning path ---------- */}
+      {
+        e.type === 'LearningPath' && (
+          <section>
+            <p class="mt-6"><strong>For:</strong> {a.audience}. <strong>Outcome:</strong> {a.outcome}</p>
+            <h2 class="section-title">Steps</h2>
+            <ol class="space-y-3" data-path={e.id}>
+              {(a.steps as { entity: string; exercise: string; resource?: string }[]).map((s, i) => (
+                <li class="card flex gap-3">
+                  <input type="checkbox" class="mt-1 size-4" id={`step-${i}`} data-step={s.entity} aria-label={`Mark step ${i + 1} done`} />
+                  <div>
+                    <label for={`step-${i}`} class="font-medium">{i + 1}. {hub.get(s.entity).name}</label>
+                    <span class="ml-2 text-xs text-slate-500">{TYPES[hub.get(s.entity).type].label}</span>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{hub.get(s.entity).summary}</p>
+                    <p class="mt-2 text-sm"><strong>Exercise:</strong> {s.exercise}</p>
+                    <p class="mt-1 text-sm"><a class="link" href={hub.route(s.entity)}>Open concept page →</a>{s.resource && <> · <a class="link" href={s.resource}>Resource</a></>}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-3 text-xs text-slate-500" id="progress-note">Progress is saved in this browser only.</p>
+            <script is:inline>
+              (() => {
+                const list = document.querySelector('[data-path]');
+                if (!list) return;
+                const key = `gih:path:${list.dataset.path}`;
+                let done = [];
+                try { done = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+                const boxes = list.querySelectorAll('input[data-step]');
+                boxes.forEach((b) => {
+                  b.checked = done.includes(b.dataset.step);
+                  b.addEventListener('change', () => {
+                    const now = [...boxes].filter((x) => x.checked).map((x) => x.dataset.step);
+                    try { localStorage.setItem(key, JSON.stringify(now)); } catch {}
+                  });
+                });
+              })();
+            </script>
+          </section>
+        )
+      }
+
+      {/* ---------- Query language sample ---------- */}
+      {e.type === 'QueryLanguage' && a.sample && (<><h2 class="section-title">Example</h2><pre class="code">{a.sample.trimEnd()}</pre></>)}
+      {e.type === 'Dataset' && a.sample_query && (<><h2 class="section-title">Sample query</h2><pre class="code">{a.sample_query.trimEnd()}</pre></>)}
+
+      {/* ---------- Paper ---------- */}
+      {
+        e.type === 'Paper' && (
+          <p class="mt-6">
+            {(a.authors as string[]).join(', ')} ({a.year}).{a.venue && <em> {a.venue}.</em>}
+            {a.doi && <> DOI: <a class="link" href={`https://doi.org/${a.doi}`}>{a.doi}</a>.</>}
+            {a.arxiv && <> arXiv: <a class="link" href={`https://arxiv.org/abs/${a.arxiv}`}>{a.arxiv}</a>.</>}
+          </p>
+        )
+      }
+
+      {/* ---------- Generic profile ---------- */}
+      {
+        genericAttrs.length > 0 && (
+          <section>
+            <h2 class="section-title">{e.type === 'GraphDatabase' || e.type === 'CloudService' ? 'Standard profile' : 'Profile'}</h2>
+            <table class="data"><tbody>
+              {genericAttrs.map(([k, v]) => (<tr><th scope="row" class="w-56">{humanize(k)}</th><td>{formatValue(v)}</td></tr>))}
+              {e.type === 'GraphDatabase' && (
+                <tr><th scope="row">Cloud availability</th><td>
+                  {(a.cloud_availability as string[]).length ? (a.cloud_availability as string[]).map((c, i) => (<>{i > 0 && ', '}<EntityLink id={c} /></>)) : 'Not recorded (self-hosted products can run on any cloud VM)'}
+                </td></tr>
+              )}
+            </tbody></table>
+            {e.type === 'GraphDatabase' && (
+              <p class="mt-3 text-sm"><a class="link" href={`/compare?ids=${e.id}`}>Compare {e.name} with other databases →</a></p>
+            )}
+          </section>
+        )
+      }
+
+      {
+        a.limitations?.length > 0 && (
+          <><h2 class="section-title">Known limitations</h2><ul class="list-disc space-y-1 pl-6">{(a.limitations as string[]).map((l) => <li>{l}</li>)}</ul></>
+        )
+      }
+
+      {/* ---------- Cloud provider ---------- */}
+      {
+        e.type === 'CloudProvider' && (onThisCloud.length > 0 || archsOnCloud.length > 0) && (
+          <section>
+            {onThisCloud.length > 0 && (<><h2 class="section-title">Graph databases available on {e.name}</h2><p class="text-sm text-slate-500">Managed or marketplace offerings recorded in database profiles.</p><ul class="mt-2 list-disc pl-6">{onThisCloud.map((d) => <li><EntityLink id={d.id} /></li>)}</ul></>)}
+            {archsOnCloud.length > 0 && (<><h2 class="section-title">Reference architectures</h2><ul class="list-disc pl-6">{archsOnCloud.map((r) => <li><EntityLink id={r.id} /></li>)}</ul></>)}
+          </section>
+        )
+      }
+
+      {
+        Object.entries(e.lenses).length > 0 && (
+          <section>
+            <h2 class="section-title">Notes by lens</h2>
+            <dl class="space-y-2">
+              {LENSES.filter((l) => e.lenses[l.key] && e.lenses[l.key] !== 'not_applicable').map((l) => (<div><dt class="font-medium">{l.label}</dt><dd class="text-slate-600 dark:text-slate-400">{e.lenses[l.key]}</dd></div>))}
+            </dl>
+          </section>
+        )
+      }
+
+      {/* ---------- Relations ---------- */}
+      {
+        (outGroups.size > 0 || inGroups.size > 0) && (
+          <section>
+            <h2 class="section-title">Relationships</h2>
+            <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              {[...outGroups].map(([type, list]) => (
+                <div>
+                  <dt class="text-sm font-medium text-slate-500">{RELATIONS[type].label}</dt>
+                  <dd><ul class="mt-1 space-y-0.5">{list.map((x) => <li><EntityLink id={x.id} note={x.note} showType={type === 'RELATED_TO' || type === 'INTEGRATES_WITH'} /></li>)}</ul></dd>
+                </div>
+              ))}
+              {[...inGroups].map(([type, list]) => (
+                <div>
+                  <dt class="text-sm font-medium text-slate-500">{RELATIONS[type].inverse}</dt>
+                  <dd><ul class="mt-1 space-y-0.5">{list.map((x) => <li><EntityLink id={x.id} note={x.note} showType /></li>)}</ul></dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
+    </div>
+
+    <aside class="space-y-6 text-sm">
+      {
+        Object.keys(e.links).length > 0 && (
+          <div class="card">
+            <p class="font-semibold">Links</p>
+            <ul class="mt-2 space-y-1">
+              {Object.entries(e.links).filter(([k]) => k !== 'wikidata').map(([k, v]) => <li><a class="link break-all" href={v} rel="noopener">{LINK_LABEL[k] ?? k}</a></li>)}
+              {e.links.wikidata && <li><a class="link" href={`https://www.wikidata.org/wiki/${e.links.wikidata}`}>Wikidata {e.links.wikidata}</a></li>}
+            </ul>
+          </div>
+        )
+      }
+      {
+        topics.length > 0 && (
+          <div class="card">
+            <p class="font-semibold">Topics</p>
+            <ul class="mt-2 flex flex-wrap gap-2">{topics.map((t) => <li><a class="chip no-underline" href={hub.route(t.id)}>{t.name}</a></li>)}</ul>
+          </div>
+        )
+      }
+      <div class="card">
+        <p class="font-semibold">Sources</p>
+        <ol class="mt-2 list-decimal space-y-1 pl-5">
+          {e.sources.map((s) => (<li><a class="link break-all" href={s.url} rel="noopener">{s.title ?? s.url.replace(/^https?:\/\//, '')}</a>{s.accessed && <span class="text-slate-500"> (accessed {s.accessed})</span>}</li>))}
+        </ol>
+        <p class="mt-3 text-xs text-slate-500">
+          {e.verification === 'verified' ? `Last verified ${e.last_verified}.` : 'Not yet re-verified by a reviewer. Treat details as provisional.'}{' '}
+          <a class="link" href="/methodology">How we source</a>
+        </p>
+        <p class="mt-2"><a class="link" href={`${ISSUE_URL}&title=${encodeURIComponent(`[${e.id}] `)}`}>Report an issue with this page</a></p>
+      </div>
+      <div class="card">
+        <p class="font-semibold">Machine-readable</p>
+        <p class="mt-1 text-slate-600 dark:text-slate-400">ID <code>{e.id}</code></p>
+        <p class="mt-1"><a class="link" href={`/api/v1/entities/${e.id}`}>JSON</a> · <a class="link" href={`/api/v1/neighbors/${e.id}`}>Neighbours</a></p>
+      </div>
+    </aside>
+  </article>
+</Base>

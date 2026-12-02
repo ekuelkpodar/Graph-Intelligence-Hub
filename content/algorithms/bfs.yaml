@@ -1,0 +1,36 @@
+---
+id: bfs
+type: Algorithm
+name: Breadth-first search (BFS)
+summary: Explores a graph level by level from a source node, visiting all nodes at distance k before distance k+1; finds shortest paths in unweighted graphs.
+relations:
+  - { type: BELONGS_TO, target: traversal-and-search }
+  - { type: PREREQUISITE_OF, target: dijkstra }
+  - { type: PREREQUISITE_OF, target: betweenness-centrality }
+  - { type: PREREQUISITE_OF, target: weakly-connected-components }
+attributes:
+  definition_tex: 'd(s)=0,\quad d(v)=\min_{u:(u,v)\in E} d(u)+1'
+  intuition: Ripples spreading on a pond — everything one step away, then two steps, and so on, using a first-in-first-out queue.
+  pseudocode: |
+    BFS(G, s):
+      mark s; dist[s] = 0; Q = [s]
+      while Q not empty:
+        u = Q.pop_front()
+        for v in neighbours(u):
+          if v not marked:
+            mark v; dist[v] = dist[u] + 1; Q.push_back(v)
+  time_complexity: O(V + E)
+  space_complexity: O(V)
+  python: |
+    import networkx as nx
+    G = nx.karate_club_graph()
+    order = [v for _, v in nx.bfs_edges(G, source=0)]
+    dist = nx.single_source_shortest_path_length(G, 0)
+  cypher: |
+    // Neo4j Graph Data Science (syntax varies by version)
+    MATCH (s:Person {name: 'Ada'})
+    CALL gds.bfs.stream('myGraph', {sourceNode: s})
+    YIELD path RETURN path
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Breadth-first_search" }
+  - { url: "https://networkx.org/documentation/stable/reference/algorithms/traversal.html" }

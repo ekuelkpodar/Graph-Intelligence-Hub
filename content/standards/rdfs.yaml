@@ -1,0 +1,12 @@
+---
+id: rdfs
+type: Standard
+name: RDF Schema (RDFS)
+summary: Lightweight vocabulary for describing classes, properties, subclass and subproperty hierarchies, domains and ranges in RDF, with simple entailment rules.
+attributes: { year: 2014, status: W3C Recommendation, kind: vocabulary, version: "1.1" }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+  - { type: PREREQUISITE_OF, target: owl-2 }
+links: { website: "https://www.w3.org/TR/rdf-schema/" }
+sources:
+  - { url: "https://www.w3.org/TR/rdf-schema/" }

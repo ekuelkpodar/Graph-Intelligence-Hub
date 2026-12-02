@@ -1,0 +1,16 @@
+---
+id: yago
+type: Dataset
+name: YAGO
+summary: Knowledge base combining Wikidata facts with a clean schema.org-based taxonomy and logical constraints, designed for reasoning-friendly use.
+relations:
+  - { type: DERIVED_FROM, target: wikidata }
+  - { type: USES_ONTOLOGY, target: schema-org }
+attributes:
+  domain: General knowledge
+  formats: [ RDF (Turtle) ]
+  license: CC BY 4.0 (verify)
+  access: [ dump ]
+links: { website: "https://yago-knowledge.org/" }
+sources:
+  - { url: "https://yago-knowledge.org/" }

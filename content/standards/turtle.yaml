@@ -1,0 +1,11 @@
+---
+id: turtle
+type: Standard
+name: Turtle
+summary: Terse RDF Triple Language, a compact human-readable text format for RDF graphs with prefixes and abbreviated syntax.
+attributes: { year: 2014, status: W3C Recommendation, kind: serialization }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+links: { website: "https://www.w3.org/TR/turtle/" }
+sources:
+  - { url: "https://www.w3.org/TR/turtle/" }

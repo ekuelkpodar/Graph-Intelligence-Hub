@@ -1,0 +1,10 @@
+---
+id: hotpotqa
+type: Benchmark
+name: HotpotQA
+summary: Multi-hop question-answering dataset requiring reasoning across several Wikipedia paragraphs, frequently used to evaluate GraphRAG and HippoRAG-style retrieval.
+topics: [ graph-ai ]
+attributes: { kind: kg-qa }
+links: { website: "https://hotpotqa.github.io/" }
+sources:
+  - { url: "https://hotpotqa.github.io/" }

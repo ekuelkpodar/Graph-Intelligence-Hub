@@ -1,0 +1,10 @@
+---
+id: ldbc-snb
+type: Benchmark
+name: LDBC Social Network Benchmark (SNB)
+summary: Audited benchmark suite simulating a social network, with Interactive (transactional) and Business Intelligence (analytical) workloads.
+relations:
+  - { type: PUBLISHED_BY, target: ldbc }
+attributes: { kind: database, results_url: "https://ldbcouncil.org/benchmarks/snb/" }
+sources:
+  - { url: "https://ldbcouncil.org/benchmarks/snb/" }

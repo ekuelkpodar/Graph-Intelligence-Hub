@@ -1,0 +1,11 @@
+---
+id: ev-2008-louvain
+type: TimelineEvent
+name: Louvain method
+summary: Blondel et al. publish the Louvain community-detection method.
+topics: [ network-science ]
+attributes: { date: "2008" }
+relations:
+  - { type: RELATED_TO, target: louvain }
+sources:
+  - { url: "https://arxiv.org/abs/0803.0476" }

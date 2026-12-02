@@ -1,0 +1,12 @@
+---
+id: ev-1959-random-graphs
+type: TimelineEvent
+name: Erdős–Rényi random graphs
+summary: Erdős and Rényi begin the theory of random graphs.
+topics: [ network-science ]
+attributes: { date: "1959" }
+relations:
+  - { type: RELATED_TO, target: random-graph }
+  - { type: RELATED_TO, target: paul-erdos }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model" }

@@ -1,0 +1,10 @@
+---
+id: traag-2019
+type: Paper
+name: "From Louvain to Leiden: guaranteeing well-connected communities"
+summary: Introduced the Leiden algorithm and showed Louvain can yield badly connected communities.
+topics: [ network-science ]
+attributes: { year: 2019, authors: [ Vincent A. Traag, Ludo Waltman, Nees Jan van Eck ], venue: Scientific Reports, doi: 10.1038/s41598-019-41695-z, arxiv: "1810.08473" }
+links: { paper: "https://doi.org/10.1038/s41598-019-41695-z" }
+sources:
+  - { url: "https://doi.org/10.1038/s41598-019-41695-z" }

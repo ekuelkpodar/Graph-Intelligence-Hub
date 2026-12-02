@@ -1,0 +1,8 @@
+---
+id: iso
+type: StandardsBody
+name: ISO/IEC JTC 1/SC 32
+summary: The ISO/IEC subcommittee for data management and interchange that publishes SQL (including SQL/PGQ) and ISO GQL.
+links: { website: "https://www.iso.org/committee/45342.html" }
+sources:
+  - { url: "https://www.iso.org/committee/45342.html" }

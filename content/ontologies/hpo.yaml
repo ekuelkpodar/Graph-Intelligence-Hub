@@ -1,0 +1,12 @@
+---
+id: hpo
+type: Ontology
+name: Human Phenotype Ontology (HPO)
+summary: Standard vocabulary of phenotypic abnormalities in human disease, used in rare-disease diagnostics and clinical genomics.
+relations:
+  - { type: DESCRIBES, target: healthcare-life-sciences }
+  - { type: MAINTAINED_BY, target: obo-foundry }
+attributes: { domain: Human phenotypes, formats: [ OWL, OBO ], obo_foundry: true, license: See HPO licence }
+links: { website: "https://hpo.jax.org/" }
+sources:
+  - { url: "https://hpo.jax.org/" }

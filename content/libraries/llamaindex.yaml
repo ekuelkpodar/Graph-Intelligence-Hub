@@ -1,0 +1,13 @@
+---
+id: llamaindex
+type: Library
+name: LlamaIndex
+summary: Framework for LLM applications over data; its property graph index supports LLM-driven graph extraction and hybrid graph + vector retrieval over several graph stores.
+topics: [ graph-ai ]
+attributes: { category: graphrag, languages: [ Python, TypeScript ], license: MIT, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: hybrid-vector-graph-retrieval }
+  - { type: IMPLEMENTS, target: text2cypher }
+links: { website: "https://www.llamaindex.ai/", repo: "https://github.com/run-llama/llama_index" }
+sources:
+  - { url: "https://docs.llamaindex.ai/" }

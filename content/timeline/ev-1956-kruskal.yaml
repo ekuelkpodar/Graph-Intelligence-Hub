@@ -1,0 +1,11 @@
+---
+id: ev-1956-kruskal
+type: TimelineEvent
+name: Kruskal's minimum spanning tree algorithm
+summary: Kruskal publishes the greedy minimum spanning tree algorithm.
+topics: [ network-science ]
+attributes: { date: "1956" }
+relations:
+  - { type: RELATED_TO, target: kruskal-mst }
+sources:
+  - { url: "https://doi.org/10.1090/S0002-9939-1956-0078686-7" }

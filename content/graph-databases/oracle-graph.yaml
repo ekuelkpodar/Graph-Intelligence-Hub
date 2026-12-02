@@ -1,0 +1,30 @@
+---
+id: oracle-graph
+type: GraphDatabase
+name: Oracle Database Graph
+summary: Property graphs (SQL/PGQ in Oracle Database 23ai, plus PGQL) and RDF graphs (SPARQL) built into Oracle Database, including Autonomous Database on OCI.
+topics: [ clouds ]
+attributes:
+  license: Proprietary (included with Oracle Database)
+  license_type: proprietary
+  deployment: [ server, managed ]
+  cloud_availability: [ oci ]
+  reasoning: partial
+  vector_search: yes
+  full_text: yes
+  acid: yes
+  horizontal_scaling: partial
+  mcp_server: unknown
+  visualization: [ Graph Studio, Graph Visualization ]
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_MODEL, target: relational-model }
+  - { type: SUPPORTS_QUERY, target: sql-pgq }
+  - { type: SUPPORTS_QUERY, target: pgql }
+  - { type: SUPPORTS_QUERY, target: sparql }
+  - { type: CONFORMS_TO, target: sql-pgq }
+  - { type: MAINTAINED_BY, target: oracle }
+links: { website: "https://www.oracle.com/database/graph/" }
+sources:
+  - { url: "https://www.oracle.com/database/graph/" }

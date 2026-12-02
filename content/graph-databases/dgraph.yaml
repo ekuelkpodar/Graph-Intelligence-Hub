@@ -1,0 +1,24 @@
+---
+id: dgraph
+type: GraphDatabase
+name: Dgraph
+summary: Open-source distributed graph database with native GraphQL support and its own query language (DQL), designed for horizontal scale.
+attributes:
+  license: Apache 2.0
+  license_type: open-source
+  deployment: [ server, distributed, managed ]
+  reasoning: no
+  vector_search: yes
+  full_text: yes
+  acid: yes
+  horizontal_scaling: yes
+  mcp_server: unknown
+  implementation_language: Go
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: dql }
+  - { type: SUPPORTS_QUERY, target: graphql }
+links: { website: "https://dgraph.io/", repo: "https://github.com/dgraph-io/dgraph" }
+lifecycle_note: Ownership changed more than once; check the repository for current maintainer.
+sources:
+  - { url: "https://github.com/dgraph-io/dgraph" }

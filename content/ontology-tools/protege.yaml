@@ -1,0 +1,13 @@
+---
+id: protege
+type: OntologyTool
+name: Protégé
+summary: Free, open-source ontology editor from Stanford for building OWL ontologies, with plugins for reasoners, visualization and SWRL.
+relations:
+  - { type: IMPLEMENTS, target: owl-2 }
+  - { type: INTEGRATES_WITH, target: hermit }
+  - { type: INTEGRATES_WITH, target: elk }
+attributes: { kind: editor, license: BSD-2-Clause, license_type: open-source }
+links: { website: "https://protege.stanford.edu/" }
+sources:
+  - { url: "https://protege.stanford.edu/" }

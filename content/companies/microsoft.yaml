@@ -1,0 +1,8 @@
+---
+id: microsoft
+type: Company
+name: Microsoft
+summary: Maintains Azure graph services, Microsoft Fabric and, through Microsoft Research, the open-source GraphRAG library.
+links: { website: "https://www.microsoft.com/" }
+sources:
+  - { url: "https://www.microsoft.com/" }

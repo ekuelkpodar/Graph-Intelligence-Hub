@@ -1,0 +1,18 @@
+id: wikidata
+type: Dataset
+name: Wikidata
+summary: Collaboratively edited, multilingual knowledge base from the Wikimedia Foundation, with a public SPARQL endpoint and regular full dumps under CC0.
+attributes:
+  domain: General knowledge
+  formats: [ JSON, RDF (Turtle, N-Triples) ]
+  license: CC0 1.0
+  access: [ dump, sparql, api ]
+  update_frequency: Continuous edits; weekly dumps
+  sample_query: |
+    SELECT ?item ?itemLabel WHERE {
+      ?item wdt:P31 wd:Q5 ; wdt:P106 wd:Q169470 .
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+    } LIMIT 10
+links: { website: "https://www.wikidata.org/", sparql: "https://query.wikidata.org/", wikidata: Q2013 }
+sources:
+  - { url: "https://www.wikidata.org/wiki/Wikidata:Database_download" }

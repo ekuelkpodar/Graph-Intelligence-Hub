@@ -1,0 +1,13 @@
+---
+id: lightrag
+type: Library
+name: LightRAG
+summary: Open-source GraphRAG framework implementing dual-level graph retrieval with incremental updates and multiple storage backends.
+topics: [ graph-ai ]
+attributes: { category: graphrag, languages: [ Python ], license: MIT, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: lightrag-pattern }
+  - { type: INTRODUCED_BY, target: lightrag-2024 }
+links: { repo: "https://github.com/HKUDS/LightRAG" }
+sources:
+  - { url: "https://github.com/HKUDS/LightRAG" }

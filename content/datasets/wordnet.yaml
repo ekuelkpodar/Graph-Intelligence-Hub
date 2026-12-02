@@ -1,0 +1,13 @@
+---
+id: wordnet
+type: Dataset
+name: WordNet
+summary: Lexical database of English grouping words into synonym sets linked by semantic relations such as hypernymy and meronymy.
+attributes:
+  domain: Lexical
+  formats: [ Custom text, RDF conversions ]
+  license: WordNet licence (permissive)
+  access: [ download ]
+links: { website: "https://wordnet.princeton.edu/" }
+sources:
+  - { url: "https://wordnet.princeton.edu/" }

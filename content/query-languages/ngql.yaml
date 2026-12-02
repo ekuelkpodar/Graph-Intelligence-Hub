@@ -1,0 +1,10 @@
+---
+id: ngql
+type: QueryLanguage
+name: nGQL
+summary: NebulaGraph's query language, mixing its own statements with openCypher-compatible MATCH patterns.
+attributes: { status: Vendor language (NebulaGraph), paradigm: declarative-pattern }
+relations:
+  - { type: MAINTAINED_BY, target: vesoft }
+sources:
+  - { url: "https://github.com/vesoft-inc/nebula" }

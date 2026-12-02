@@ -1,0 +1,24 @@
+---
+id: nebula-graph
+type: GraphDatabase
+name: NebulaGraph
+summary: Open-source distributed graph database with shared-nothing architecture for very large graphs, queried with nGQL and largely openCypher-compatible syntax.
+attributes:
+  license: Apache 2.0
+  license_type: open-source
+  deployment: [ server, distributed, managed ]
+  reasoning: no
+  vector_search: unknown
+  full_text: partial
+  acid: partial
+  horizontal_scaling: yes
+  mcp_server: unknown
+  visualization: [ NebulaGraph Studio, Explorer ]
+  implementation_language: C++
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: ngql }
+  - { type: MAINTAINED_BY, target: vesoft }
+links: { website: "https://www.nebula-graph.io/", repo: "https://github.com/vesoft-inc/nebula" }
+sources:
+  - { url: "https://github.com/vesoft-inc/nebula" }

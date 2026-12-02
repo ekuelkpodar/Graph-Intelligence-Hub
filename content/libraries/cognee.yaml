@@ -1,0 +1,12 @@
+---
+id: cognee
+type: Library
+name: Cognee
+summary: Open-source memory engine for AI agents that turns documents and conversations into a knowledge graph plus vectors for retrieval.
+topics: [ graph-ai ]
+attributes: { category: agent-memory, languages: [ Python ], license: Apache 2.0, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: agent-memory-graph }
+links: { repo: "https://github.com/topoteretes/cognee" }
+sources:
+  - { url: "https://github.com/topoteretes/cognee" }

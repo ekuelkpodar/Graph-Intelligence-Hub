@@ -1,0 +1,10 @@
+---
+id: vincent-traag
+type: Researcher
+name: Vincent Traag
+summary: Researcher in network science and scientometrics; lead author of the Leiden algorithm.
+attributes: { field: Network science }
+relations:
+  - { type: AUTHORED, target: traag-2019 }
+sources:
+  - { url: "https://doi.org/10.1038/s41598-019-41695-z" }

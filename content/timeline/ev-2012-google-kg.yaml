@@ -1,0 +1,12 @@
+---
+id: ev-2012-google-kg
+type: TimelineEvent
+name: Google Knowledge Graph announced
+summary: Google introduces its Knowledge Graph ("things, not strings"), popularising the term knowledge graph.
+topics: [ knowledge-graphs ]
+attributes: { date: "2012-05" }
+relations:
+  - { type: RELATED_TO, target: knowledge-graph }
+  - { type: RELATED_TO, target: google }
+sources:
+  - { url: "https://blog.google/products/search/introducing-knowledge-graph-things-not/" }

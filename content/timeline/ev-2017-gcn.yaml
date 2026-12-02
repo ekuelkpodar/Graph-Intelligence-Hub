@@ -1,0 +1,12 @@
+---
+id: ev-2017-gcn
+type: TimelineEvent
+name: GCN and GraphSAGE
+summary: Graph convolutional networks and GraphSAGE make graph neural networks practical and widely adopted.
+topics: [ graph-ai ]
+attributes: { date: "2017" }
+relations:
+  - { type: RELATED_TO, target: gcn }
+  - { type: RELATED_TO, target: graphsage }
+sources:
+  - { url: "https://arxiv.org/abs/1609.02907" }

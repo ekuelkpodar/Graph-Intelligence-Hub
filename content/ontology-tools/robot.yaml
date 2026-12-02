@@ -1,0 +1,11 @@
+---
+id: robot
+type: OntologyTool
+name: ROBOT
+summary: Command-line tool for ontology development workflows — merging, reasoning, reporting, templating and releasing — widely used by OBO projects.
+relations:
+  - { type: MAINTAINED_BY, target: obo-foundry }
+attributes: { kind: workflow, license: BSD-3-Clause, license_type: open-source }
+links: { website: "https://robot.obolibrary.org/" }
+sources:
+  - { url: "https://robot.obolibrary.org/" }

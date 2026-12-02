@@ -1,0 +1,9 @@
+---
+id: foaf
+type: Ontology
+name: FOAF (Friend of a Friend)
+summary: Early, widely reused RDF vocabulary for people, organisations, online accounts and social connections.
+attributes: { domain: People and social links, formats: [ RDF ], layer: vocabulary }
+links: { website: "http://xmlns.com/foaf/spec/" }
+sources:
+  - { url: "http://xmlns.com/foaf/spec/" }

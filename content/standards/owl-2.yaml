@@ -1,0 +1,13 @@
+---
+id: owl-2
+type: Standard
+name: OWL 2 Web Ontology Language
+summary: W3C ontology language based on description logics, with tractable profiles EL, QL and RL for large ontologies, query rewriting and rule-based reasoning.
+topics: [ ontologies ]
+attributes: { year: 2012, status: W3C Recommendation (Second Edition), kind: schema, version: "2" }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+  - { type: PREREQUISITE_OF, target: description-logic-reasoning }
+links: { website: "https://www.w3.org/TR/owl2-overview/" }
+sources:
+  - { url: "https://www.w3.org/TR/owl2-overview/" }

@@ -1,0 +1,10 @@
+---
+id: graph-tool
+type: Library
+name: graph-tool
+summary: Python graph library with a C++ core, strong in statistical inference of network structure (stochastic block models) and fast drawing.
+topics: [ network-science ]
+attributes: { category: graph-analytics, languages: [ Python, C++ ], license: LGPL-3.0, license_type: open-source }
+links: { website: "https://graph-tool.skewed.de/" }
+sources:
+  - { url: "https://graph-tool.skewed.de/" }

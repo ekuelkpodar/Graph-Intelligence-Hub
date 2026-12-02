@@ -1,0 +1,11 @@
+---
+id: ev-2024-gql
+type: TimelineEvent
+name: ISO GQL published
+summary: ISO/IEC 39075:2024 GQL becomes the first new ISO database query language standard since SQL.
+topics: [ standards, graph-databases ]
+attributes: { date: "2024-04" }
+relations:
+  - { type: RELATED_TO, target: iso-gql }
+sources:
+  - { url: "https://www.iso.org/standard/76120.html" }

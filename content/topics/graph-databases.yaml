@@ -1,0 +1,10 @@
+---
+id: graph-databases
+type: Topic
+name: Graph databases
+summary: Systems that store and query data as nodes and relationships, from labeled property graphs to RDF triple stores, with lifecycle, standards conformance and deployment options compared.
+attributes: { kind: pillar, order: 2 }
+lenses:
+  frontier: ISO GQL adoption, SQL/PGQ inside relational engines, embedded analytical graph engines, and vector + graph hybrid retrieval.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Graph_database" }

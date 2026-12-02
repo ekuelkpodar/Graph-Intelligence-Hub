@@ -1,0 +1,13 @@
+---
+id: mondo
+type: Ontology
+name: Mondo Disease Ontology
+summary: Disease ontology that harmonises many disease resources (OMIM, Orphanet, DOID, NCIt and others) with precise cross-mappings.
+relations:
+  - { type: DESCRIBES, target: healthcare-life-sciences }
+  - { type: MAINTAINED_BY, target: obo-foundry }
+  - { type: APPLIED_TO, target: drug-repurposing }
+attributes: { domain: Diseases, license: CC BY 4.0, formats: [ OWL, OBO, JSON ], obo_foundry: true }
+links: { website: "https://mondo.monarchinitiative.org/" }
+sources:
+  - { url: "https://mondo.monarchinitiative.org/" }

@@ -1,0 +1,9 @@
+---
+id: recommendation
+type: UseCase
+name: Recommendation
+summary: Suggesting items by exploiting user–item–attribute graphs, from collaborative filtering walks to GNN recommenders.
+relations:
+  - { type: APPLIED_TO, target: retail-ecommerce }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Recommender_system" }

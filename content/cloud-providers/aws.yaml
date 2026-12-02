@@ -1,0 +1,13 @@
+---
+id: aws
+type: CloudProvider
+name: Amazon Web Services
+summary: Amazon's cloud. Its graph offering centres on Amazon Neptune (database and analytics), with Neptune ML for GNNs and Bedrock Knowledge Bases for managed GraphRAG.
+attributes: { category: hyperscaler, short: AWS }
+relations:
+  - { type: PROVIDES, target: amazon-neptune }
+  - { type: PROVIDES, target: amazon-neptune-ml }
+  - { type: PROVIDES, target: amazon-bedrock-knowledge-bases }
+links: { website: "https://aws.amazon.com/" }
+sources:
+  - { url: "https://aws.amazon.com/neptune/" }

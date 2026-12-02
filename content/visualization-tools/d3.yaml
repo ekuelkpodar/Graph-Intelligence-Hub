@@ -1,0 +1,9 @@
+---
+id: d3
+type: VisualizationTool
+name: D3.js
+summary: Low-level JavaScript library for data-driven documents; its force simulation module is a common basis for custom network layouts.
+attributes: { kind: library, languages: [ JavaScript ], license: ISC, license_type: open-source, rendering: SVG / Canvas }
+links: { website: "https://d3js.org/" }
+sources:
+  - { url: "https://d3js.org/" }

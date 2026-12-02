@@ -1,0 +1,12 @@
+---
+id: splink
+type: Library
+name: Splink
+summary: Probabilistic record linkage and deduplication library (Fellegi–Sunter model) that runs on DuckDB, Spark or other SQL backends.
+topics: [ knowledge-graphs, engineering ]
+attributes: { category: entity-resolution, languages: [ Python, SQL ], license: MIT, license_type: open-source }
+relations:
+  - { type: RELATED_TO, target: entity-resolution }
+links: { repo: "https://github.com/moj-analytical-services/splink" }
+sources:
+  - { url: "https://moj-analytical-services.github.io/splink/" }

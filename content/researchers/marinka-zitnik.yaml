@@ -1,0 +1,11 @@
+---
+id: marinka-zitnik
+type: Researcher
+name: Marinka Zitnik
+summary: Researcher in machine learning for biomedicine and biomedical knowledge graphs; co-author of PrimeKG.
+attributes: { field: Biomedical AI }
+relations:
+  - { type: AUTHORED, target: chandak-2023-primekg }
+  - { type: AFFILIATED_WITH, target: harvard-university }
+sources:
+  - { url: "https://zitniklab.hms.harvard.edu/" }

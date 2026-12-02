@@ -1,0 +1,12 @@
+---
+id: adjacency-matrix
+type: Concept
+name: Adjacency matrix
+summary: Square matrix A where A[i][j] records whether (or how strongly) node i links to node j. The bridge between graphs and linear algebra.
+topics: [ network-science ]
+relations:
+  - { type: PREREQUISITE_OF, target: graph-laplacian }
+  - { type: PREREQUISITE_OF, target: message-passing }
+  - { type: PREREQUISITE_OF, target: pagerank }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Adjacency_matrix" }

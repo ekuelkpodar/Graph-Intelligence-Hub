@@ -1,0 +1,26 @@
+---
+id: a-star
+type: Algorithm
+name: A* search
+summary: Shortest-path search guided by a heuristic estimate of remaining distance; with an admissible heuristic it finds optimal paths while expanding fewer nodes than Dijkstra.
+topics: [ engineering ]
+relations:
+  - { type: BELONGS_TO, target: shortest-paths }
+  - { type: INTRODUCED_BY, target: hart-nilsson-raphael-1968 }
+attributes:
+  definition_tex: 'f(v)=g(v)+h(v),\quad h(v)\le d^{*}(v,t)'
+  intuition: Dijkstra that prefers nodes which look closer to the goal, e.g. using straight-line distance on a map.
+  time_complexity: Depends on the heuristic; worst case as Dijkstra
+  space_complexity: O(V)
+  python: |
+    import networkx as nx
+    h = lambda u, v: euclid(pos[u], pos[v])
+    path = nx.astar_path(G, 'A', 'F', heuristic=h, weight='weight')
+  cypher: |
+    CALL gds.shortestPath.astar.stream('roads', {
+      sourceNode: s, targetNode: t,
+      latitudeProperty: 'lat', longitudeProperty: 'lon',
+      relationshipWeightProperty: 'distance'})
+    YIELD totalCost, nodeIds RETURN totalCost, nodeIds
+sources:
+  - { url: "https://en.wikipedia.org/wiki/A*_search_algorithm" }

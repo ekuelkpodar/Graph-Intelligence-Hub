@@ -1,0 +1,16 @@
+id: pubchem-rdf
+type: Dataset
+name: PubChemRDF
+summary: RDF release of NCBI's PubChem chemical database — compounds, substances, bioassays and their links to genes, proteins and literature — for semantic integration in life-sciences knowledge graphs.
+topics: [graph-ai]
+relations:
+  - { type: USES_ONTOLOGY, target: chebi }
+  - { type: APPLIED_TO, target: healthcare-life-sciences }
+attributes:
+  domain: Chemistry / life sciences
+  formats: [RDF (Turtle)]
+  access: [dump]
+  license: Public domain data with some source-specific terms (verify)
+links: { website: "https://pubchem.ncbi.nlm.nih.gov/docs/rdf" }
+sources:
+  - { url: "https://pubchem.ncbi.nlm.nih.gov/docs/rdf" }

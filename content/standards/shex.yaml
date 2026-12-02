@@ -1,0 +1,12 @@
+---
+id: shex
+type: Standard
+name: ShEx
+summary: Shape Expressions, a concise language for describing and validating RDF graph structure, developed in a W3C Community Group and used by Wikidata entity schemas.
+topics: [ knowledge-graphs ]
+attributes: { status: W3C Community Group specification, kind: validation, version: "2.1" }
+relations:
+  - { type: PUBLISHED_BY, target: w3c, note: "Community Group, not a W3C Recommendation" }
+links: { website: "https://shex.io/" }
+sources:
+  - { url: "https://shex.io/shex-semantics/" }

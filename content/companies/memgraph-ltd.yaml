@@ -1,0 +1,8 @@
+---
+id: memgraph-ltd
+type: Company
+name: Memgraph
+summary: Company developing the Memgraph in-memory graph database.
+links: { website: "https://memgraph.com/" }
+sources:
+  - { url: "https://memgraph.com/" }

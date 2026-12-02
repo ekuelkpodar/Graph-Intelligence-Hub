@@ -1,0 +1,10 @@
+---
+id: hart-nilsson-raphael-1968
+type: Paper
+name: A Formal Basis for the Heuristic Determination of Minimum Cost Paths
+summary: The paper introducing the A* search algorithm and proving its optimality with admissible heuristics.
+topics: [ network-science ]
+attributes: { year: 1968, authors: [ Peter E. Hart, Nils J. Nilsson, Bertram Raphael ], venue: IEEE Transactions on Systems Science and Cybernetics, doi: 10.1109/TSSC.1968.300136 }
+links: { paper: "https://doi.org/10.1109/TSSC.1968.300136" }
+sources:
+  - { url: "https://doi.org/10.1109/TSSC.1968.300136" }

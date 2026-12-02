@@ -1,0 +1,12 @@
+---
+id: agent-memory-graph
+type: Pattern
+name: Agent memory graph
+summary: Store an agent's observations, entities and facts as a time-aware knowledge graph so it can recall, update and reason over long-term memory.
+topics: [ graph-ai ]
+attributes:
+  category: agent-memory
+  problem: Chat history and flat vector memories lose structure, time and contradictions.
+  solution: Incrementally extract entities/facts with validity intervals; retrieve via hybrid graph + vector search.
+sources:
+  - { url: "https://github.com/getzep/graphiti" }

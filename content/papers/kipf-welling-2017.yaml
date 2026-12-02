@@ -1,0 +1,10 @@
+---
+id: kipf-welling-2017
+type: Paper
+name: Semi-Supervised Classification with Graph Convolutional Networks
+summary: Introduced the simplified graph convolutional network layer widely used as the GCN baseline.
+topics: [ graph-ai ]
+attributes: { year: 2017, authors: [ Thomas N. Kipf, Max Welling ], venue: ICLR 2017, arxiv: "1609.02907" }
+links: { paper: "https://arxiv.org/abs/1609.02907" }
+sources:
+  - { url: "https://arxiv.org/abs/1609.02907" }

@@ -1,0 +1,12 @@
+---
+id: hipporag-2024
+type: Paper
+name: "HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models"
+summary: Retrieval method that builds a knowledge graph from passages and uses Personalized PageRank from query entities for multi-hop retrieval.
+topics: [ graph-ai ]
+relations:
+  - { type: RELATED_TO, target: personalized-pagerank }
+attributes: { year: 2024, authors: [ Bernal Jiménez Gutiérrez, et al. ], venue: NeurIPS 2024, arxiv: "2405.14831" }
+links: { paper: "https://arxiv.org/abs/2405.14831" }
+sources:
+  - { url: "https://arxiv.org/abs/2405.14831" }

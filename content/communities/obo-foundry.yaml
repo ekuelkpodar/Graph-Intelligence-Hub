@@ -1,0 +1,9 @@
+---
+id: obo-foundry
+type: Community
+name: OBO Foundry
+summary: Collaborative of biomedical ontology developers who agree on shared principles (open licence, common format, unique IDs) and maintain a registry of interoperable ontologies.
+topics: [ ontologies ]
+links: { website: "https://obofoundry.org/" }
+sources:
+  - { url: "https://obofoundry.org/" }

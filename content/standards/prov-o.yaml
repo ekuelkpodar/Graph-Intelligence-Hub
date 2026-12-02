@@ -1,0 +1,12 @@
+---
+id: prov-o
+type: Standard
+name: PROV-O
+summary: W3C OWL ontology for provenance, describing entities, activities and agents and how data was generated, derived and attributed.
+topics: [ governance, ontologies ]
+attributes: { year: 2013, status: W3C Recommendation, kind: vocabulary }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+links: { website: "https://www.w3.org/TR/prov-o/" }
+sources:
+  - { url: "https://www.w3.org/TR/prov-o/" }

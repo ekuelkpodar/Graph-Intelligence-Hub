@@ -1,0 +1,11 @@
+---
+id: ev-2025-kuzu-archived
+type: TimelineEvent
+name: Kùzu archived
+summary: The Kùzu embedded graph database repository is archived; community forks continue the code.
+topics: [ graph-databases ]
+attributes: { date: "2025-10" }
+relations:
+  - { type: RELATED_TO, target: kuzu }
+sources:
+  - { url: "https://github.com/kuzudb/kuzu" }

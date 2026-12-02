@@ -1,0 +1,11 @@
+---
+id: ev-2004-owl
+type: TimelineEvent
+name: OWL becomes a W3C Recommendation
+summary: The Web Ontology Language (OWL) is published as a W3C Recommendation.
+topics: [ ontologies, standards ]
+attributes: { date: "2004-02" }
+relations:
+  - { type: RELATED_TO, target: owl-2 }
+sources:
+  - { url: "https://www.w3.org/TR/owl-features/" }

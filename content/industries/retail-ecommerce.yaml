@@ -1,0 +1,8 @@
+---
+id: retail-ecommerce
+type: Industry
+name: Retail & e-commerce
+summary: Product knowledge graphs, schema.org markup and graph-based recommendation.
+attributes: { sector: digital }
+sources:
+  - { url: "https://schema.org/" }

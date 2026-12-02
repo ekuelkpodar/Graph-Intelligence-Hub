@@ -1,0 +1,25 @@
+---
+id: apache-age
+type: GraphDatabase
+name: Apache AGE
+summary: PostgreSQL extension that adds property-graph storage and openCypher queries alongside SQL, so graph and relational data share one database.
+attributes:
+  license: Apache 2.0
+  license_type: open-source
+  deployment: [ extension, server ]
+  reasoning: no
+  vector_search: partial
+  full_text: partial
+  acid: yes
+  horizontal_scaling: partial
+  mcp_server: unknown
+  implementation_language: C
+  limitations: [ Vector and full-text search come from other PostgreSQL extensions such as pgvector ]
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_MODEL, target: relational-model }
+  - { type: SUPPORTS_QUERY, target: opencypher }
+  - { type: MAINTAINED_BY, target: apache-software-foundation }
+links: { website: "https://age.apache.org/", repo: "https://github.com/apache/age" }
+sources:
+  - { url: "https://age.apache.org/" }

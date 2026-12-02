@@ -1,0 +1,17 @@
+---
+id: path-graph-db-engineer
+type: LearningPath
+name: Graph database engineer
+summary: From graph basics to modelling, querying with Cypher and GQL, and choosing between property graphs and RDF.
+attributes:
+  audience: Backend and data engineers
+  outcome: Model a domain as a property graph, query it, and justify a database choice.
+  steps:
+    - { entity: graph, exercise: "Draw your team's services and their dependencies as a graph." }
+    - { entity: lpg, exercise: "Model the same domain with labels, relationship types and properties." }
+    - { entity: cypher, exercise: "Write five MATCH queries over a sample dataset in Neo4j or Memgraph." }
+    - { entity: iso-gql, exercise: "Rewrite two of the queries in GQL syntax and list the differences." }
+    - { entity: rdf, exercise: "Model one entity as RDF triples and compare with the property-graph version." }
+    - { entity: neo4j, exercise: "Load a CSV, add indexes and profile a slow query." }
+sources:
+  - { url: "https://neo4j.com/docs/getting-started/" }

@@ -1,0 +1,12 @@
+---
+id: saref
+type: Ontology
+name: SAREF
+summary: ETSI Smart Applications REFerence ontology for IoT devices and their functions, with extensions for energy, buildings, manufacturing and more.
+relations:
+  - { type: DESCRIBES, target: manufacturing }
+  - { type: DESCRIBES, target: energy-utilities }
+attributes: { domain: IoT / smart devices, formats: [ OWL ], license: See ETSI terms }
+links: { website: "https://saref.etsi.org/" }
+sources:
+  - { url: "https://saref.etsi.org/" }

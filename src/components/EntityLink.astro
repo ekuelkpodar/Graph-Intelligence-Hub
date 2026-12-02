@@ -1,0 +1,19 @@
+---
+import { hub } from '../lib/hub';
+import { TYPES } from '../lib/model';
+
+interface Props {
+  id: string;
+  showType?: boolean;
+  note?: string;
+}
+const { id, showType = false, note } = Astro.props;
+const e = hub.get(id);
+const dim = e.lifecycle === 'archived' || e.lifecycle === 'deprecated';
+---
+
+<a href={hub.route(id)} class="link" title={e.summary}>{e.name}</a>{
+  showType && <span class="ml-1 text-xs text-slate-500">({TYPES[e.type].label})</span>
+}{dim && <span class="ml-1 text-xs text-rose-700 dark:text-rose-300">[{e.lifecycle}]</span>}{
+  note && <span class="ml-1 text-xs text-slate-500">— {note}</span>
+}

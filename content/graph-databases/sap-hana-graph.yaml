@@ -1,0 +1,22 @@
+---
+id: sap-hana-graph
+type: GraphDatabase
+name: SAP HANA Graph
+summary: Graph engine inside SAP HANA that exposes relational tables as graph workspaces, with built-in algorithms, GraphScript procedures and an openCypher subset.
+attributes:
+  license: Proprietary
+  license_type: proprietary
+  deployment: [ server, managed ]
+  reasoning: no
+  vector_search: unknown
+  acid: yes
+  horizontal_scaling: unknown
+  mcp_server: unknown
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_MODEL, target: relational-model }
+  - { type: SUPPORTS_QUERY, target: opencypher, note: "subset" }
+  - { type: MAINTAINED_BY, target: sap }
+links: { website: "https://www.sap.com/products/data-cloud/hana.html" }
+sources:
+  - { url: "https://help.sap.com/docs/HANA_CLOUD_DATABASE" }

@@ -1,0 +1,13 @@
+---
+id: dgl
+type: Library
+name: Deep Graph Library (DGL)
+summary: Framework-agnostic library for graph neural networks with message-passing APIs and distributed training; used by Amazon Neptune ML.
+topics: [ graph-ai ]
+attributes: { category: gnn, languages: [ Python ], license: Apache 2.0, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: gcn }
+  - { type: IMPLEMENTS, target: graphsage }
+links: { website: "https://www.dgl.ai/", repo: "https://github.com/dmlc/dgl" }
+sources:
+  - { url: "https://www.dgl.ai/" }

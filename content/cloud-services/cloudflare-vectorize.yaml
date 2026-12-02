@@ -1,0 +1,13 @@
+---
+id: cloudflare-vectorize
+type: CloudService
+name: Cloudflare Vectorize
+summary: 'Globally distributed vector database on Cloudflare Workers. Graph-adjacent: often paired with a graph store or KG export for hybrid vector + graph retrieval at the edge.'
+topics: [ graph-ai ]
+attributes:
+  ai_capabilities: [ vector search, embeddings via Workers AI ]
+  pricing_model: Usage-based (queried and stored vector dimensions)
+  deployment: [ wrangler, api ]
+links: { docs: "https://developers.cloudflare.com/vectorize/" }
+sources:
+  - { url: "https://developers.cloudflare.com/vectorize/" }

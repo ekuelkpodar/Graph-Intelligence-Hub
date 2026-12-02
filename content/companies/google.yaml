@@ -1,0 +1,8 @@
+---
+id: google
+type: Company
+name: Google
+summary: Introduced the Google Knowledge Graph (2012) and maintains Spanner Graph and graph features in BigQuery.
+links: { website: "https://about.google/" }
+sources:
+  - { url: "https://about.google/" }

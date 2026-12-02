@@ -1,0 +1,15 @@
+---
+id: snap-datasets
+type: Dataset
+name: SNAP Large Network Dataset Collection
+summary: Stanford collection of real-world networks — social, web, citation, road, communication — widely used for benchmarking network algorithms.
+topics: [ network-science ]
+relations:
+  - { type: MAINTAINED_BY, target: stanford-university }
+attributes:
+  domain: Mixed networks
+  formats: [ Edge lists ]
+  access: [ download ]
+links: { website: "https://snap.stanford.edu/data/" }
+sources:
+  - { url: "https://snap.stanford.edu/data/" }

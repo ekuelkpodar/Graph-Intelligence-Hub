@@ -1,0 +1,12 @@
+---
+id: opencypher
+type: QueryLanguage
+name: openCypher
+summary: Open specification of the Cypher language started in 2015 so other vendors could implement it; now implemented by Memgraph, Neptune, AGE, FalkorDB and others.
+topics: [ graph-databases ]
+attributes: { year: 2015, status: Open specification (openCypher project), paradigm: declarative-pattern }
+relations:
+  - { type: MAINTAINED_BY, target: opencypher-project }
+links: { website: "https://opencypher.org/" }
+sources:
+  - { url: "https://opencypher.org/" }

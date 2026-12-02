@@ -1,0 +1,15 @@
+---
+id: openstreetmap
+type: Dataset
+name: OpenStreetMap
+summary: Crowdsourced world map whose road and transport networks are a common source for routing, geospatial graph analysis and OSMnx.
+topics: [ network-science ]
+attributes:
+  domain: Geography / transport networks
+  formats: [ OSM XML, PBF ]
+  license: ODbL 1.0
+  access: [ dump, api ]
+  update_frequency: Continuous; planet file weekly
+links: { website: "https://www.openstreetmap.org/" }
+sources:
+  - { url: "https://www.openstreetmap.org/copyright" }

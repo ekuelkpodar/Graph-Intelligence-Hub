@@ -1,0 +1,10 @@
+---
+id: sssom
+type: Standard
+name: SSSOM
+summary: Simple Standard for Sharing Ontological Mappings, a TSV/RDF format for recording term-to-term mappings with justification and confidence metadata.
+topics: [ ontologies ]
+attributes: { status: Community standard, kind: mapping }
+links: { website: "https://mapping-commons.github.io/sssom/" }
+sources:
+  - { url: "https://mapping-commons.github.io/sssom/" }

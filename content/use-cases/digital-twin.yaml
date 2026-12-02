@@ -1,0 +1,10 @@
+---
+id: digital-twin
+type: UseCase
+name: Digital twin
+summary: A live model of a physical system (building, plant, grid) whose assets and relationships are kept as a graph and updated from sensors.
+relations:
+  - { type: APPLIED_TO, target: manufacturing }
+  - { type: APPLIED_TO, target: smart-buildings }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Digital_twin" }

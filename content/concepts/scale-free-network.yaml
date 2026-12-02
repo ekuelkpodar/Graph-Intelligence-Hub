@@ -1,0 +1,10 @@
+---
+id: scale-free-network
+type: Concept
+name: Scale-free network
+summary: Networks whose degree distribution approximately follows a power law, often explained by preferential attachment (Barabási–Albert model). How common they are is debated.
+topics: [ network-science ]
+relations:
+  - { type: INTRODUCED_BY, target: barabasi-albert-1999 }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Scale-free_network" }

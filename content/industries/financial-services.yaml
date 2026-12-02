@@ -1,0 +1,8 @@
+---
+id: financial-services
+type: Industry
+name: Financial services
+summary: Fraud and AML networks, entity resolution of counterparties, and regulatory ontologies such as FIBO.
+attributes: { sector: financial }
+sources:
+  - { url: "https://spec.edmcouncil.org/fibo/" }

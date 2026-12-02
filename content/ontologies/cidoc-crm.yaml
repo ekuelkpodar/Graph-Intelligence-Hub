@@ -1,0 +1,9 @@
+---
+id: cidoc-crm
+type: Ontology
+name: CIDOC CRM
+summary: ISO 21127 conceptual reference model for cultural heritage information, describing events, actors, objects and places.
+attributes: { domain: Cultural heritage, formats: [ RDFS, OWL ] }
+links: { website: "https://cidoc-crm.org/" }
+sources:
+  - { url: "https://cidoc-crm.org/" }

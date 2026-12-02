@@ -1,0 +1,8 @@
+---
+id: arangodb-inc
+type: Company
+name: ArangoDB, Inc.
+summary: Company developing the ArangoDB multi-model database.
+links: { website: "https://arangodb.com/" }
+sources:
+  - { url: "https://arangodb.com/" }

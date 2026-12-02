@@ -1,0 +1,26 @@
+---
+id: spanner-graph
+type: GraphDatabase
+name: Spanner Graph
+summary: Property-graph capability in Google Cloud Spanner, combining ISO GQL-style graph queries with SQL over the same globally consistent, horizontally scalable data.
+topics: [ clouds ]
+attributes:
+  license: Proprietary managed service
+  license_type: proprietary
+  deployment: [ managed ]
+  cloud_availability: [ gcp ]
+  reasoning: no
+  vector_search: yes
+  full_text: yes
+  acid: yes
+  horizontal_scaling: yes
+  mcp_server: unknown
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_MODEL, target: relational-model }
+  - { type: SUPPORTS_QUERY, target: iso-gql }
+  - { type: CONFORMS_TO, target: iso-gql, note: "vendor states ISO GQL support; verify extent" }
+  - { type: MAINTAINED_BY, target: google }
+links: { docs: "https://cloud.google.com/spanner/docs/graph/overview" }
+sources:
+  - { url: "https://cloud.google.com/spanner/docs/graph/overview" }

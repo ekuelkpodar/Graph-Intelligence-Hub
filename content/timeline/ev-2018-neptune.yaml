@@ -1,0 +1,11 @@
+---
+id: ev-2018-neptune
+type: TimelineEvent
+name: Amazon Neptune generally available
+summary: AWS launches its managed graph database supporting both property graphs and RDF.
+topics: [ clouds, graph-databases ]
+attributes: { date: "2018-05" }
+relations:
+  - { type: RELATED_TO, target: amazon-neptune }
+sources:
+  - { url: "https://aws.amazon.com/neptune/" }

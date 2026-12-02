@@ -1,0 +1,8 @@
+---
+id: falkordb-ltd
+type: Company
+name: FalkorDB
+summary: Company developing the FalkorDB graph database.
+links: { website: "https://www.falkordb.com/" }
+sources:
+  - { url: "https://www.falkordb.com/" }

@@ -1,0 +1,25 @@
+---
+id: arangodb
+type: GraphDatabase
+name: ArangoDB
+summary: Multi-model database combining documents, key–value and graphs under one query language (AQL), with a managed cloud service. Licence changed to BSL 1.1 from version 3.12.
+attributes:
+  license: Business Source License 1.1 (from 3.12) / commercial
+  license_type: source-available
+  deployment: [ server, distributed, managed ]
+  cloud_availability: [ aws, azure, gcp ]
+  reasoning: no
+  vector_search: yes
+  full_text: yes
+  acid: partial
+  horizontal_scaling: yes
+  mcp_server: unknown
+  implementation_language: C++
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_MODEL, target: document-model }
+  - { type: SUPPORTS_QUERY, target: aql }
+  - { type: MAINTAINED_BY, target: arangodb-inc }
+links: { website: "https://arangodb.com/", docs: "https://docs.arangodb.com/", repo: "https://github.com/arangodb/arangodb" }
+sources:
+  - { url: "https://docs.arangodb.com/" }

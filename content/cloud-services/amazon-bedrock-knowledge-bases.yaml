@@ -1,0 +1,18 @@
+---
+id: amazon-bedrock-knowledge-bases
+type: CloudService
+name: Amazon Bedrock Knowledge Bases (GraphRAG)
+summary: Managed retrieval-augmented generation on Bedrock. Supports a GraphRAG mode that builds and queries a graph in Neptune Analytics alongside vector retrieval.
+topics: [ graph-ai ]
+attributes:
+  graph_models: [ LPG ]
+  ai_capabilities: [ GraphRAG, embeddings, vector search, entity extraction ]
+  pricing_model: Usage-based (model inference, storage, Neptune Analytics capacity)
+  deployment: [ console, cli, cloudformation ]
+relations:
+  - { type: INTEGRATES_WITH, target: amazon-neptune }
+  - { type: IMPLEMENTS, target: hybrid-vector-graph-retrieval }
+  - { type: ENABLES, target: enterprise-question-answering }
+links: { docs: "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html" }
+sources:
+  - { url: "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html" }
