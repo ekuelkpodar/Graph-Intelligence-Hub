@@ -32,7 +32,8 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    # Cloudflare Workers Builds deploys main; set repo variable DEPLOY_VIA_ACTIONS=true to deploy from Actions instead.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_VIA_ACTIONS == 'true'
     runs-on: ubuntu-latest
     environment: production
     steps:

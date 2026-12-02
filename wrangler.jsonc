@@ -13,12 +13,13 @@
     {
       "binding": "DB",
       "database_name": "gih",
-      // Create with `npx wrangler d1 create gih` and paste the id here.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "26b678ba-c52f-4214-aa09-458a320cf3a0",
       "migrations_dir": "migrations"
     }
   ],
-  "observability": { "enabled": true }
-  // Custom domain (spec §7), once bought:
-  // "routes": [{ "pattern": "example.com", "custom_domain": true }, { "pattern": "www.example.com", "custom_domain": true }]
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "graphintelligencehub.com", "custom_domain": true },
+    { "pattern": "www.graphintelligencehub.com", "custom_domain": true }
+  ]
 }
