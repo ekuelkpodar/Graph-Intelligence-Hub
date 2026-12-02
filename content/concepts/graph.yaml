@@ -1,0 +1,12 @@
+id: graph
+type: Concept
+name: Graph
+summary: A set of nodes (vertices) connected by edges. Edges may be directed, weighted or typed; graphs model relationships of any kind.
+topics: [ network-science, graph-databases ]
+relations:
+  - { type: PREREQUISITE_OF, target: adjacency-matrix }
+  - { type: PREREQUISITE_OF, target: random-walk }
+  - { type: PREREQUISITE_OF, target: bfs }
+  - { type: PREREQUISITE_OF, target: knowledge-graph }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)" }

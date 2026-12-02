@@ -1,0 +1,11 @@
+---
+id: visualization
+type: Topic
+name: Graph visualization
+summary: Libraries, desktop tools and database-native explorers for drawing graphs, plus layout algorithms and techniques for rendering very large networks legibly.
+attributes: { kind: layer, order: 8 }
+lenses:
+  standards: not_applicable
+  frontier: GPU-accelerated rendering of million-node graphs in the browser and accessible alternatives to node-link diagrams.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Graph_drawing" }

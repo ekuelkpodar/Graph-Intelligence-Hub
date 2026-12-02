@@ -1,0 +1,12 @@
+---
+id: cora
+type: Dataset
+name: Cora
+summary: Small citation network of machine-learning papers with bag-of-words features and topic labels; the classic benchmark for semi-supervised node classification.
+topics: [ graph-ai ]
+attributes:
+  domain: Citations (graph ML benchmark)
+  formats: [ Various; bundled in PyG and DGL ]
+  access: [ download ]
+sources:
+  - { url: "https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.Planetoid.html" }

@@ -1,0 +1,10 @@
+---
+id: lpg
+type: GraphModel
+name: Labeled property graph
+aliases: [ LPG, property graph ]
+summary: A graph model where nodes and relationships carry labels/types and key–value properties. Used by Neo4j, Memgraph, TigerGraph and standardized by ISO GQL and SQL/PGQ.
+relations:
+  - { type: PREREQUISITE_OF, target: cypher }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Property_graph" }

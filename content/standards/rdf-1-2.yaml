@@ -1,0 +1,12 @@
+---
+id: rdf-1-2
+type: Standard
+name: RDF 1.2
+summary: Revision of RDF adding triple terms so statements can be annotated (the "RDF-star" idea), plus related updates to serializations and SPARQL 1.2.
+lifecycle: preview
+attributes: { status: In progress at W3C RDF-star Working Group (check current maturity), kind: data-model, version: "1.2" }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+links: { website: "https://www.w3.org/TR/rdf12-concepts/" }
+sources:
+  - { url: "https://www.w3.org/TR/rdf12-concepts/" }

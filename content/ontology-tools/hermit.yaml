@@ -1,0 +1,10 @@
+---
+id: hermit
+type: OntologyTool
+name: HermiT
+summary: OWL 2 DL reasoner based on hypertableau calculus for classification and consistency checking.
+relations:
+  - { type: IMPLEMENTS, target: owl-2 }
+attributes: { kind: reasoner, license: LGPL, license_type: open-source }
+sources:
+  - { url: "https://github.com/phillord/hermit-reasoner" }

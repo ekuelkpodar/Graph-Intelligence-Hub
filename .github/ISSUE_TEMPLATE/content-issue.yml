@@ -1,0 +1,24 @@
+name: Content issue
+description: Report an incorrect, outdated or missing fact on a hub page.
+labels: [content]
+body:
+  - type: input
+    id: entity
+    attributes:
+      label: Entity ID or page URL
+      placeholder: e.g. neo4j or /graph-databases/neo4j
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source supporting the correction
+      description: An official doc, spec, repository or paper. Corrections without a source cannot be merged.
+    validations:
+      required: true

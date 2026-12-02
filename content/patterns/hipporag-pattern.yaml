@@ -1,0 +1,15 @@
+---
+id: hipporag-pattern
+type: Pattern
+name: HippoRAG (PPR-based retrieval)
+summary: Index passages into an open knowledge graph, link query entities to it, and rank passages by Personalized PageRank for single-step multi-hop retrieval.
+topics: [ graph-ai ]
+attributes:
+  category: graphrag
+  problem: Multi-hop questions need iterative retrieval with vector search alone.
+  solution: OpenIE triples → KG with synonym edges → PPR seeded by query entities → passage scores.
+relations:
+  - { type: INTRODUCED_BY, target: hipporag-2024 }
+  - { type: RELATED_TO, target: personalized-pagerank }
+sources:
+  - { url: "https://arxiv.org/abs/2405.14831" }

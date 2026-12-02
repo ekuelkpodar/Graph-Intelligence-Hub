@@ -1,0 +1,12 @@
+---
+id: rml
+type: Standard
+name: RML
+summary: RDF Mapping Language, a generalization of R2RML to heterogeneous sources such as CSV, JSON and XML, maintained by the W3C Knowledge Graph Construction Community Group.
+topics: [ knowledge-graphs, engineering ]
+attributes: { status: W3C Community Group specification, kind: mapping }
+relations:
+  - { type: PUBLISHED_BY, target: w3c, note: "Community Group" }
+links: { website: "https://rml.io/" }
+sources:
+  - { url: "https://rml.io/specs/rml/" }

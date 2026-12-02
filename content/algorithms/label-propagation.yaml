@@ -1,0 +1,25 @@
+---
+id: label-propagation
+type: Algorithm
+name: Label propagation
+summary: Near-linear community detection where each node repeatedly adopts the label most common among its neighbours until labels stabilise.
+relations:
+  - { type: BELONGS_TO, target: community-detection }
+  - { type: INTRODUCED_BY, target: raghavan-2007 }
+attributes:
+  intuition: Start with every node in its own group; nodes copy the majority label of their neighbours, so dense groups converge on one label.
+  pseudocode: |
+    label[v] = v for all v
+    repeat until no label changes:
+      for v in random order:
+        label[v] = most frequent label among neighbours(v)
+  time_complexity: O(E) per iteration
+  space_complexity: O(V)
+  python: |
+    import networkx as nx
+    comms = nx.community.label_propagation_communities(G)
+  cypher: |
+    CALL gds.labelPropagation.stream('myGraph')
+    YIELD nodeId, communityId RETURN communityId, count(*) AS size
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Label_propagation_algorithm" }

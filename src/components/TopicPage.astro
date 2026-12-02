@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import EntityCard from './EntityCard.astro';
+import EntityLink from './EntityLink.astro';
+import CloudMatrix from './CloudMatrix.astro';
+import DbDirectory from './islands/DbDirectory.tsx';
+import { hub } from '../lib/hub';
+import { lensView } from '../lib/lenses';
+import { attrs, PILLAR_COLORS, type Entity } from '../lib/model';
+import { dbRows } from '../lib/directory';
+import { SITE_URL } from '../../site.config';
+
+interface Props {
+  topic: Entity;
+}
+const { topic } = Astro.props;
+const lenses = lensView(hub, topic.id);
+const completeCount = lenses.filter((l) => l.complete).length;
+const color = PILLAR_COLORS[topic.id] ?? 'layer';
+
+const standards = topic.id === 'standards' ? hub.ofType('Standard', 'QueryLanguage') : [];
+const implementers = (id: string) => [...new Set([...hub.in(id, 'CONFORMS_TO'), ...hub.in(id, 'SUPPORTS_QUERY'), ...hub.in(id, 'IMPLEMENTS')].map((e) => e.source))];
+const providers = topic.id === 'clouds' ? hub.ofType('CloudProvider') : [];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: topic.name,
+  description: topic.summary,
+  url: `${SITE_URL}${hub.route(topic.id)}`,
+};
+---
+
+<Base title={topic.name} description={topic.summary} jsonLd={jsonLd}>
+  <div style={`--accent: var(--color-${color})`}>
+    <header class="border-l-4 border-[var(--accent)] pl-5">
+      <p class="text-sm font-medium tracking-wide text-slate-500 uppercase">{attrs(topic).kind === 'pillar' ? 'Pillar' : 'Cross-cutting layer'}</p>
+      <h1 class="mt-1 text-4xl font-bold tracking-tight text-slate-900 dark:text-white">{topic.name}</h1>
+      <p class="mt-3 max-w-3xl text-lg leading-8 text-slate-700 dark:text-slate-300">{topic.summary}</p>
+      <div class="mt-4 flex items-center gap-3 text-sm">
+        <div class="h-2 w-40 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="img" aria-label={`${completeCount} of 10 lenses covered`}>
+          <div class="h-full bg-[var(--accent)]" style={`width:${completeCount * 10}%`}></div>
+        </div>
+        <span>{completeCount}/10 lenses covered</span>
+        <a class="link" href="/methodology#completeness">What does this mean?</a>
+      </div>
+    </header>
+
+    <nav aria-label="Lenses" class="sticky top-[57px] z-30 -mx-4 mt-8 overflow-x-auto border-y border-slate-200 bg-white/95 px-4 dark:border-slate-800 dark:bg-slate-950/95">
+      <ul class="flex gap-1 py-2 text-sm whitespace-nowrap">
+        {topic.id === 'graph-databases' && <li><a href="#directory" class="rounded-md px-2 py-1 no-underline hover:bg-slate-100 dark:hover:bg-slate-800">Directory</a></li>}
+        {topic.id === 'clouds' && <li><a href="#matrix" class="rounded-md px-2 py-1 no-underline hover:bg-slate-100 dark:hover:bg-slate-800">Capability matrix</a></li>}
+        {topic.id === 'standards' && <li><a href="#catalog" class="rounded-md px-2 py-1 no-underline hover:bg-slate-100 dark:hover:bg-slate-800">Catalog</a></li>}
+        {
+          lenses.map((l) => (
+            <li>
+              <a href={`#lens-${l.key}`} class:list={['rounded-md px-2 py-1 no-underline hover:bg-slate-100 dark:hover:bg-slate-800', !l.complete && 'text-slate-400']}>
+                {l.label} <span class="text-xs text-slate-400">{l.notApplicable ? 'n/a' : l.items.length}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {
+      topic.id === 'graph-databases' && (
+        <section id="directory" class="mt-8">
+          <h2 class="text-2xl font-semibold">Directory</h2>
+          <p class="mt-1 mb-4 text-sm text-slate-600 dark:text-slate-400">
+            Filter by facet and select 2–4 databases to compare. This directory is not a ranking; archived and deprecated products stay listed so lifecycle risk is visible.
+          </p>
+          <DbDirectory client:visible rows={dbRows(hub)} />
+        </section>
+      )
+    }
+
+    {
+      topic.id === 'clouds' && (
+        <>
+          <section class="mt-8">
+            <h2 class="text-2xl font-semibold">Providers</h2>
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{providers.map((p) => <li><EntityCard id={p.id} /></li>)}</ul>
+          </section>
+          <section id="matrix" class="mt-10">
+            <h2 class="text-2xl font-semibold">Cross-cloud capability matrix</h2>
+            <p class="mt-1 mb-4 text-sm text-slate-600 dark:text-slate-400">Pricing is described by model only; the hub never invents prices.</p>
+            <CloudMatrix />
+          </section>
+        </>
+      )
+    }
+
+    {
+      topic.id === 'standards' && (
+        <section id="catalog" class="mt-8">
+          <h2 class="text-2xl font-semibold">Catalog</h2>
+          <div class="mt-4 overflow-x-auto">
+            <table class="data min-w-[720px]">
+              <thead><tr><th scope="col">Specification</th><th scope="col">Kind</th><th scope="col">Body</th><th scope="col">Status</th><th scope="col">Year</th><th scope="col">Implementations in hub</th></tr></thead>
+              <tbody>
+                {standards.map((s) => {
+                  const a = attrs(s);
+                  const body = [...hub.targets(s.id, 'PUBLISHED_BY'), ...hub.targets(s.id, 'MAINTAINED_BY')][0];
+                  return (
+                    <tr>
+                      <td><EntityLink id={s.id} /></td>
+                      <td>{s.type === 'QueryLanguage' ? 'query language' : a.kind}</td>
+                      <td>{body ? <EntityLink id={body.id} /> : '—'}</td>
+                      <td>{a.status}</td>
+                      <td>{a.year ?? '—'}</td>
+                      <td>{implementers(s.id).length || '—'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-2 text-sm text-slate-500">Note: GraphQL is an API query language and is unrelated to ISO GQL.</p>
+        </section>
+      )
+    }
+
+    {
+      lenses.map((l, i) => (
+        <section id={`lens-${l.key}`} class="mt-12">
+          <h2 class="flex items-baseline gap-3 text-2xl font-semibold">
+            <span class="text-base text-slate-400">{String(i + 1).padStart(2, '0')}</span>
+            {l.label}
+          </h2>
+          <p class="mt-1 text-sm text-slate-500">{l.question}</p>
+          {l.note && <p class="mt-3 max-w-3xl leading-7">{l.note}</p>}
+          {l.notApplicable ? (
+            <p class="mt-3 text-sm text-slate-500 italic">Not applicable to this topic.</p>
+          ) : l.items.length === 0 ? (
+            <p class="mt-3 text-sm text-slate-500 italic">No entries yet. This lens is incomplete; <a class="link" href="/methodology#corrections">suggest one</a>.</p>
+          ) : (
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {l.items.slice(0, 30).map((it) => <li><EntityCard id={it.entity.id} via={it.via} /></li>)}
+            </ul>
+          )}
+          {l.items.length > 30 && <p class="mt-2 text-sm text-slate-500">Showing 30 of {l.items.length}.</p>}
+        </section>
+      ))
+    }
+  </div>
+</Base>

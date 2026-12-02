@@ -1,0 +1,11 @@
+---
+id: albert-laszlo-barabasi
+type: Researcher
+name: Albert-László Barabási
+summary: Network scientist known for scale-free networks and network medicine.
+attributes: { field: Network science }
+relations:
+  - { type: AUTHORED, target: barabasi-albert-1999 }
+  - { type: AFFILIATED_WITH, target: northeastern-university }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Albert-L%C3%A1szl%C3%B3_Barab%C3%A1si" }

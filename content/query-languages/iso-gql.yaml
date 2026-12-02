@@ -1,0 +1,18 @@
+---
+id: iso-gql
+type: QueryLanguage
+name: ISO GQL
+aliases: [ GQL, ISO/IEC 39075 ]
+summary: Graph Query Language, the ISO/IEC 39075:2024 international standard for querying property graphs, drawing on Cypher, PGQL and G-CORE. Not to be confused with GraphQL.
+topics: [ graph-databases ]
+attributes:
+  year: 2024
+  status: International Standard (ISO/IEC 39075:2024)
+  paradigm: declarative-pattern
+  sample: |
+    MATCH (p:Person)-[:KNOWS]->(f:Person) WHERE p.name = 'Ada' RETURN f.name
+relations:
+  - { type: PUBLISHED_BY, target: iso }
+links: { website: "https://www.iso.org/standard/76120.html" }
+sources:
+  - { url: "https://www.iso.org/standard/76120.html" }

@@ -1,0 +1,15 @@
+---
+id: lazygraphrag
+type: Pattern
+name: LazyGraphRAG
+summary: Microsoft Research variant that defers LLM summarisation to query time, cutting indexing cost while keeping global-question capability.
+topics: [ graph-ai ]
+lifecycle: preview
+attributes:
+  category: graphrag
+  problem: Full GraphRAG indexing is expensive.
+  solution: Build a lightweight graph (e.g. noun-phrase co-occurrence) up front and apply LLM reasoning only to the parts relevant to each query.
+relations:
+  - { type: RELATED_TO, target: graphrag-global-local }
+sources:
+  - { url: "https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/" }

@@ -1,0 +1,8 @@
+---
+id: eclipse-foundation
+type: Community
+name: Eclipse Foundation
+summary: Open-source foundation that hosts Eclipse RDF4J.
+links: { website: "https://www.eclipse.org/" }
+sources:
+  - { url: "https://www.eclipse.org/" }

@@ -1,0 +1,11 @@
+---
+id: tim-berners-lee
+type: Researcher
+name: Tim Berners-Lee
+summary: Inventor of the World Wide Web and proponent of the Semantic Web and Linked Data.
+attributes: { field: Computer science }
+relations:
+  - { type: AFFILIATED_WITH, target: w3c }
+links: { wikidata: Q80 }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Tim_Berners-Lee" }

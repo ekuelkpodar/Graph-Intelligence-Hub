@@ -1,0 +1,19 @@
+---
+id: bigquery-graph
+type: GraphDatabase
+name: BigQuery Graph
+summary: Graph modelling and GQL-style querying over BigQuery tables for analytical workloads. Listed with minimal fields until vendor documentation is verified.
+topics: [ clouds ]
+lifecycle: preview
+attributes:
+  license: Proprietary managed service
+  license_type: proprietary
+  deployment: [ managed ]
+  cloud_availability: [ gcp ]
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_MODEL, target: relational-model }
+  - { type: SUPPORTS_QUERY, target: iso-gql, note: "verify" }
+  - { type: MAINTAINED_BY, target: google }
+sources:
+  - { url: "https://cloud.google.com/bigquery/docs" }

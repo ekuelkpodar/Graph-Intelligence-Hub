@@ -1,0 +1,10 @@
+---
+id: raghavan-2007
+type: Paper
+name: Near linear time algorithm to detect community structures in large-scale networks
+summary: Introduced label propagation for community detection.
+topics: [ network-science ]
+attributes: { year: 2007, authors: [ Usha Nandini Raghavan, Réka Albert, Soundar Kumara ], venue: Physical Review E, doi: 10.1103/PhysRevE.76.036106, arxiv: "0709.2938" }
+links: { paper: "https://arxiv.org/abs/0709.2938" }
+sources:
+  - { url: "https://arxiv.org/abs/0709.2938" }

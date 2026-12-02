@@ -1,0 +1,11 @@
+---
+id: standards
+type: Topic
+name: Standards & query languages
+summary: The specifications that govern graph data (RDF, OWL, SHACL, SPARQL, ISO GQL, SQL/PGQ, openCypher, Gremlin), with their status, publishing body and implementing products.
+attributes: { kind: layer, order: 7 }
+lenses:
+  frontier: RDF 1.2 and SPARQL 1.2 (statement-level annotations, "RDF-star"), and conformance testing for ISO GQL.
+sources:
+  - { url: "https://www.w3.org/RDF/" }
+  - { url: "https://www.iso.org/standard/76120.html" }

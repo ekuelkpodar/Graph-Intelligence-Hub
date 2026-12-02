@@ -1,0 +1,11 @@
+---
+id: random-walk
+type: Concept
+name: Random walk on a graph
+summary: A process that moves from node to node by following randomly chosen edges. Basis of PageRank, node2vec and many sampling methods.
+topics: [ network-science ]
+relations:
+  - { type: PREREQUISITE_OF, target: pagerank }
+  - { type: PREREQUISITE_OF, target: node2vec }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Random_walk" }

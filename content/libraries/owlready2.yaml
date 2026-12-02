@@ -1,0 +1,11 @@
+---
+id: owlready2
+type: Library
+name: Owlready2
+summary: Python package for ontology-oriented programming with OWL, loading ontologies as Python classes and calling the HermiT or Pellet reasoners.
+topics: [ ontologies ]
+attributes: { category: ontology, languages: [ Python ], license: LGPL-3.0, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: owl-2 }
+sources:
+  - { url: "https://owlready2.readthedocs.io/" }

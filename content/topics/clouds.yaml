@@ -1,0 +1,9 @@
+id: clouds
+type: Topic
+name: Cloud graph services
+summary: Managed graph databases, knowledge-graph services and graph-AI building blocks offered by AWS, Azure, Google Cloud, Oracle and data platforms, profiled with one standard template.
+attributes: { kind: pillar, order: 1 }
+lenses:
+  frontier: Managed GraphRAG (knowledge bases backed by graph stores), GQL support in cloud SQL engines, and graph-over-lakehouse querying without ETL are the active fronts.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Cloud_computing" }

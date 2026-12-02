@@ -1,0 +1,12 @@
+---
+id: pyshacl
+type: Library
+name: pySHACL
+summary: Python validator for SHACL shapes over RDF graphs, built on RDFLib.
+topics: [ knowledge-graphs ]
+attributes: { category: rdf, languages: [ Python ], license: Apache 2.0, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: shacl }
+links: { repo: "https://github.com/RDFLib/pySHACL" }
+sources:
+  - { url: "https://github.com/RDFLib/pySHACL" }

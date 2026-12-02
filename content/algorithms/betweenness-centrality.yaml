@@ -1,0 +1,26 @@
+---
+id: betweenness-centrality
+type: Algorithm
+name: Betweenness centrality
+summary: Scores a node by the fraction of all shortest paths between other node pairs that pass through it, highlighting brokers and bottlenecks.
+relations:
+  - { type: BELONGS_TO, target: centrality-algorithms }
+  - { type: INTRODUCED_BY, target: brandes-2001, note: "Brandes' algorithm; the measure dates to Freeman (1977)" }
+attributes:
+  definition_tex: 'C_B(v)=\sum_{s\ne v\ne t}\frac{\sigma_{st}(v)}{\sigma_{st}}'
+  intuition: If many shortest routes run through you, you control flow between other parts of the network.
+  pseudocode: |
+    Brandes: for each source s, run BFS (or Dijkstra) counting shortest
+    paths σ, then accumulate dependencies δ in reverse BFS order.
+  time_complexity: O(VE) unweighted; O(VE + V² log V) weighted
+  space_complexity: O(V + E)
+  python: |
+    import networkx as nx
+    bc = nx.betweenness_centrality(G, normalized=True)
+    approx = nx.betweenness_centrality(G, k=200, seed=1)  # sampled
+  cypher: |
+    CALL gds.betweenness.stream('myGraph')
+    YIELD nodeId, score RETURN gds.util.asNode(nodeId).name, score
+    ORDER BY score DESC
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Betweenness_centrality" }

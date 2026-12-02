@@ -1,0 +1,13 @@
+---
+id: sosa-ssn
+type: Standard
+name: SOSA/SSN
+summary: Joint W3C/OGC ontology for sensors, observations, samples and actuators, used in IoT and environmental monitoring graphs.
+topics: [ ontologies ]
+attributes: { year: 2017, status: W3C Recommendation / OGC standard, kind: vocabulary }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+  - { type: PUBLISHED_BY, target: ogc }
+links: { website: "https://www.w3.org/TR/vocab-ssn/" }
+sources:
+  - { url: "https://www.w3.org/TR/vocab-ssn/" }

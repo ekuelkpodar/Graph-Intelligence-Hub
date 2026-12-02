@@ -1,0 +1,18 @@
+---
+id: sql-pgq
+type: QueryLanguage
+name: SQL/PGQ
+aliases: [ SQL Property Graph Queries, ISO/IEC 9075-16 ]
+summary: Part 16 of SQL:2023, which defines property graphs as views over relational tables and GRAPH_TABLE pattern matching shared with ISO GQL.
+topics: [ graph-databases ]
+attributes:
+  year: 2023
+  status: International Standard (ISO/IEC 9075-16:2023)
+  paradigm: sql-extension
+  sample: |
+    SELECT * FROM GRAPH_TABLE (g MATCH (a:Person)-[:KNOWS]->(b) COLUMNS (b.name))
+relations:
+  - { type: PUBLISHED_BY, target: iso }
+links: { website: "https://www.iso.org/standard/79473.html" }
+sources:
+  - { url: "https://www.iso.org/standard/79473.html" }

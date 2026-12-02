@@ -1,0 +1,11 @@
+---
+id: json-ld
+type: Standard
+name: JSON-LD 1.1
+summary: JSON-based serialization of linked data that maps ordinary JSON keys to IRIs via a context; the format behind schema.org markup in web pages.
+attributes: { year: 2020, status: W3C Recommendation, kind: serialization, version: "1.1" }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+links: { website: "https://www.w3.org/TR/json-ld11/" }
+sources:
+  - { url: "https://www.w3.org/TR/json-ld11/" }

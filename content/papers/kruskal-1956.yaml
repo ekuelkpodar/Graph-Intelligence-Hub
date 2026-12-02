@@ -1,0 +1,10 @@
+---
+id: kruskal-1956
+type: Paper
+name: On the shortest spanning subtree of a graph and the traveling salesman problem
+summary: Kruskal's paper introducing the greedy minimum spanning tree algorithm.
+topics: [ network-science ]
+attributes: { year: 1956, authors: [ Joseph B. Kruskal ], venue: Proceedings of the American Mathematical Society, doi: 10.1090/S0002-9939-1956-0078686-7 }
+links: { paper: "https://doi.org/10.1090/S0002-9939-1956-0078686-7" }
+sources:
+  - { url: "https://doi.org/10.1090/S0002-9939-1956-0078686-7" }

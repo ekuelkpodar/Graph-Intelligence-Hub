@@ -1,0 +1,13 @@
+---
+id: network-repository
+type: Dataset
+name: Network Repository
+summary: Large interactive repository of graph datasets across many domains with statistics and visual exploration.
+topics: [ network-science ]
+attributes:
+  domain: Mixed networks
+  formats: [ Edge lists, MTX ]
+  access: [ download, web ]
+links: { website: "https://networkrepository.com/" }
+sources:
+  - { url: "https://networkrepository.com/" }

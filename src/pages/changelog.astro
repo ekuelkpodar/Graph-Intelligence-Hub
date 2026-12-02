@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { changelog } from '../data/changelog';
+---
+
+<Base title="Changelog" description="What changed in the hub.">
+  <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Changelog</h1>
+  <p class="mt-2 text-sm"><a class="link" href="/rss.xml">Subscribe via RSS</a></p>
+  <ol class="mt-6 max-w-3xl space-y-6">
+    {changelog.map((c) => (<li><time class="text-sm text-slate-500">{c.date}</time><h2 class="text-lg font-semibold">{c.title}</h2><p class="mt-1 leading-7">{c.body}</p></li>))}
+  </ol>
+</Base>

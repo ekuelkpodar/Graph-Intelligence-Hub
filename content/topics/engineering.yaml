@@ -1,0 +1,10 @@
+---
+id: engineering
+type: Topic
+name: Graph data engineering
+summary: 'Pipelines that build and maintain graphs: ingestion, change data capture, graph-over-lakehouse, distributed processing (Pregel/BSP, GraphFrames), streaming graphs, testing and observability.'
+attributes: { kind: layer, order: 9 }
+lenses:
+  frontier: Zero-ETL graph querying over lakehouse tables and incremental graph analytics on streams.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Bulk_synchronous_parallel" }

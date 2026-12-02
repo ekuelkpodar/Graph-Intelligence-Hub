@@ -1,0 +1,25 @@
+---
+id: eclipse-rdf4j
+type: GraphDatabase
+name: Eclipse RDF4J
+summary: Java framework for RDF processing with native and in-memory stores, a SPARQL endpoint server, SHACL validation and RDFS inference; many commercial triple stores implement its APIs.
+topics: [ knowledge-graphs ]
+attributes:
+  license: Eclipse Distribution License 1.0 (BSD)
+  license_type: open-source
+  deployment: [ embedded, server ]
+  reasoning: partial
+  vector_search: no
+  full_text: yes
+  acid: yes
+  horizontal_scaling: no
+  mcp_server: unknown
+  implementation_language: Java
+relations:
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_QUERY, target: sparql }
+  - { type: CONFORMS_TO, target: shacl }
+  - { type: MAINTAINED_BY, target: eclipse-foundation }
+links: { website: "https://rdf4j.org/", repo: "https://github.com/eclipse-rdf4j/rdf4j" }
+sources:
+  - { url: "https://rdf4j.org/" }

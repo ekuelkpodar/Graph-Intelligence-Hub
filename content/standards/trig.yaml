@@ -1,0 +1,11 @@
+---
+id: trig
+type: Standard
+name: TriG
+summary: Extension of Turtle that serializes RDF datasets, i.e. a default graph plus named graphs, in one document.
+attributes: { year: 2014, status: W3C Recommendation, kind: serialization }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+links: { website: "https://www.w3.org/TR/trig/" }
+sources:
+  - { url: "https://www.w3.org/TR/trig/" }

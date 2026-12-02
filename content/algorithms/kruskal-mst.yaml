@@ -1,0 +1,23 @@
+---
+id: kruskal-mst
+type: Algorithm
+name: Kruskal's minimum spanning tree
+summary: Builds a minimum-weight spanning tree by adding edges in increasing weight order whenever they join two different components.
+relations:
+  - { type: BELONGS_TO, target: shortest-paths }
+  - { type: INTRODUCED_BY, target: kruskal-1956 }
+attributes:
+  intuition: Greedily take the cheapest remaining edge that does not create a cycle; a union–find structure tracks components.
+  pseudocode: |
+    Kruskal(G):
+      T = ∅; make_set(v) for all v
+      for (u, v) in edges sorted by weight:
+        if find(u) != find(v): T.add((u, v)); union(u, v)
+      return T
+  time_complexity: O(E log E)
+  space_complexity: O(V)
+  python: |
+    import networkx as nx
+    T = nx.minimum_spanning_tree(G, algorithm='kruskal', weight='weight')
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Kruskal%27s_algorithm" }

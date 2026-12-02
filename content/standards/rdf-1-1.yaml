@@ -1,0 +1,12 @@
+id: rdf-1-1
+type: Standard
+name: RDF 1.1
+summary: W3C data model for describing resources as subject–predicate–object triples identified by IRIs, with literals, blank nodes and named graphs (datasets).
+attributes: { year: 2014, status: W3C Recommendation, kind: data-model, version: "1.1" }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+  - { type: PREREQUISITE_OF, target: sparql }
+  - { type: SUCCEEDED_BY, target: rdf-1-2, note: "in progress" }
+links: { website: "https://www.w3.org/TR/rdf11-concepts/" }
+sources:
+  - { url: "https://www.w3.org/TR/rdf11-concepts/" }

@@ -1,0 +1,11 @@
+---
+id: gsql
+type: QueryLanguage
+name: GSQL
+summary: TigerGraph's SQL-like graph query and procedure language supporting accumulators and parallel multi-hop traversals.
+attributes: { status: Vendor language (TigerGraph), paradigm: declarative-pattern }
+relations:
+  - { type: MAINTAINED_BY, target: tigergraph-inc }
+links: { docs: "https://docs.tigergraph.com/gsql-ref/current/intro/" }
+sources:
+  - { url: "https://docs.tigergraph.com/gsql-ref/current/intro/" }

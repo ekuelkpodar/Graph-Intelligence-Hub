@@ -1,0 +1,8 @@
+---
+id: oracle
+type: Company
+name: Oracle
+summary: Maintains graph features in Oracle Database (SQL/PGQ, PGQL, RDF) and Graph Studio on OCI.
+links: { website: "https://www.oracle.com/" }
+sources:
+  - { url: "https://www.oracle.com/" }

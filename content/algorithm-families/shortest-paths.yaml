@@ -1,0 +1,9 @@
+---
+id: shortest-paths
+type: AlgorithmFamily
+name: Shortest paths & spanning trees
+summary: Algorithms for minimum-cost routes between nodes and minimum-cost trees connecting all nodes.
+relations:
+  - { type: BELONGS_TO, target: network-science }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Shortest_path_problem" }

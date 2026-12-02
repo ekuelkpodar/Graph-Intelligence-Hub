@@ -1,0 +1,11 @@
+---
+id: geosparql
+type: Standard
+name: GeoSPARQL
+summary: OGC standard defining a vocabulary for geospatial features and geometries in RDF and SPARQL functions for spatial queries.
+attributes: { status: OGC standard, kind: vocabulary, version: "1.1" }
+relations:
+  - { type: PUBLISHED_BY, target: ogc }
+links: { website: "https://www.ogc.org/standards/geosparql/" }
+sources:
+  - { url: "https://www.ogc.org/standards/geosparql/" }

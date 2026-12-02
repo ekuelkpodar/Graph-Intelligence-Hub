@@ -1,0 +1,8 @@
+---
+id: northeastern-university
+type: Institution
+name: Northeastern University
+summary: University hosting the Network Science Institute.
+links: { website: "https://www.northeastern.edu/" }
+sources:
+  - { url: "https://www.networkscienceinstitute.org/" }

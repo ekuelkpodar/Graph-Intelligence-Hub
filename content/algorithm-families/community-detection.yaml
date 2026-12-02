@@ -1,0 +1,7 @@
+---
+id: community-detection
+type: AlgorithmFamily
+name: Community detection
+summary: Algorithms that partition a network into densely connected groups.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Community_structure" }

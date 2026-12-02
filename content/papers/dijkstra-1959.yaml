@@ -1,0 +1,10 @@
+---
+id: dijkstra-1959
+type: Paper
+name: A note on two problems in connexion with graphs
+summary: Dijkstra's three-page paper presenting algorithms for shortest paths and minimum spanning trees.
+topics: [ network-science ]
+attributes: { year: 1959, authors: [ Edsger W. Dijkstra ], venue: Numerische Mathematik, doi: 10.1007/BF01386390 }
+links: { paper: "https://doi.org/10.1007/BF01386390" }
+sources:
+  - { url: "https://doi.org/10.1007/BF01386390" }

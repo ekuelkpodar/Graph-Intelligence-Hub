@@ -1,0 +1,12 @@
+---
+id: r2rml
+type: Standard
+name: R2RML
+summary: W3C language for mapping relational databases to RDF, used both to materialize triples and to query SQL data virtually through SPARQL.
+topics: [ knowledge-graphs, engineering ]
+attributes: { year: 2012, status: W3C Recommendation, kind: mapping }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+links: { website: "https://www.w3.org/TR/r2rml/" }
+sources:
+  - { url: "https://www.w3.org/TR/r2rml/" }

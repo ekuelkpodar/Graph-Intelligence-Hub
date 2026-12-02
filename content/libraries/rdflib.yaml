@@ -1,0 +1,14 @@
+---
+id: rdflib
+type: Library
+name: RDFLib
+summary: Python library for parsing, serializing, storing and querying RDF, with SPARQL 1.1 support.
+topics: [ knowledge-graphs ]
+attributes: { category: rdf, languages: [ Python ], license: BSD-3-Clause, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: sparql }
+  - { type: IMPLEMENTS, target: turtle }
+  - { type: IMPLEMENTS, target: json-ld }
+links: { repo: "https://github.com/RDFLib/rdflib" }
+sources:
+  - { url: "https://rdflib.readthedocs.io/" }

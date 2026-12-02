@@ -1,0 +1,17 @@
+---
+id: amazon-neptune-ml
+type: CloudService
+name: Amazon Neptune ML
+summary: Neptune feature that trains graph neural networks on Neptune data (using DGL via SageMaker) for node classification, regression and link prediction queried from Gremlin, openCypher or SPARQL.
+topics: [ graph-ai ]
+attributes:
+  graph_models: [ LPG, RDF ]
+  ai_capabilities: [ GNN training, link prediction, node classification ]
+  pricing_model: Pay for underlying SageMaker and Neptune resources
+  deployment: [ console, cli, cloudformation ]
+relations:
+  - { type: INTEGRATES_WITH, target: amazon-neptune }
+  - { type: INTEGRATES_WITH, target: dgl }
+links: { docs: "https://docs.aws.amazon.com/neptune/latest/userguide/machine-learning.html" }
+sources:
+  - { url: "https://docs.aws.amazon.com/neptune/latest/userguide/machine-learning.html" }

@@ -1,0 +1,14 @@
+---
+id: wn18rr
+type: Dataset
+name: WN18RR
+summary: WordNet-derived link-prediction benchmark with inverse relations removed, commonly paired with FB15k-237.
+topics: [ graph-ai ]
+relations:
+  - { type: DERIVED_FROM, target: wordnet }
+attributes:
+  domain: KG completion benchmark
+  formats: [ TSV triples ]
+  access: [ download ]
+sources:
+  - { url: "https://pykeen.readthedocs.io/en/stable/api/pykeen.datasets.WN18RR.html" }

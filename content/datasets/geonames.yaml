@@ -1,0 +1,13 @@
+---
+id: geonames
+type: Dataset
+name: GeoNames
+summary: Geographical database of place names, coordinates, administrative divisions and feature types, with an ontology and web services.
+attributes:
+  domain: Geography
+  formats: [ TSV, RDF ]
+  license: CC BY 4.0
+  access: [ dump, api ]
+links: { website: "https://www.geonames.org/" }
+sources:
+  - { url: "https://www.geonames.org/" }

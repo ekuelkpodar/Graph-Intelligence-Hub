@@ -1,0 +1,17 @@
+---
+id: path-graphrag-builder
+type: LearningPath
+name: GraphRAG builder
+summary: Build retrieval-augmented generation systems that use knowledge graphs, from extraction to evaluation.
+attributes:
+  audience: AI engineers
+  outcome: Ship a GraphRAG prototype and measure it against vector RAG.
+  steps:
+    - { entity: knowledge-graph, exercise: "Sketch the entities and relations your documents mention." }
+    - { entity: graphrag, exercise: "Read the GraphRAG paper and summarise local vs global search." }
+    - { entity: hybrid-vector-graph-retrieval, exercise: "Implement vector + 1-hop expansion over a small graph." }
+    - { entity: text2cypher, exercise: "Generate read-only Cypher from questions and log failures." }
+    - { entity: graphrag-global-local, exercise: "Run Microsoft GraphRAG on 50 documents and inspect communities." }
+    - { entity: hotpotqa, exercise: "Compare vector RAG and GraphRAG on 100 multi-hop questions." }
+sources:
+  - { url: "https://arxiv.org/abs/2404.16130" }

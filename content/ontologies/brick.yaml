@@ -1,0 +1,12 @@
+---
+id: brick
+type: Ontology
+name: Brick Schema
+summary: Ontology for building metadata — equipment, points, spaces and their relationships — enabling portable analytics across buildings.
+relations:
+  - { type: DESCRIBES, target: smart-buildings }
+  - { type: DESCRIBES, target: energy-utilities }
+attributes: { domain: Buildings, license: BSD-3-Clause, formats: [ OWL, Turtle ] }
+links: { website: "https://brickschema.org/" }
+sources:
+  - { url: "https://brickschema.org/" }

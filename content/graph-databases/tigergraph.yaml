@@ -1,0 +1,27 @@
+---
+id: tigergraph
+type: GraphDatabase
+name: TigerGraph
+summary: Distributed native parallel graph database for large-scale analytics, queried with GSQL, with a managed cloud offering and a free developer edition.
+attributes:
+  license: Proprietary (free community/developer edition)
+  license_type: free-proprietary
+  deployment: [ server, distributed, managed ]
+  cloud_availability: [ aws, azure, gcp ]
+  reasoning: no
+  vector_search: yes
+  full_text: unknown
+  acid: yes
+  horizontal_scaling: yes
+  mcp_server: unknown
+  visualization: [ GraphStudio, Insights ]
+  implementation_language: C++
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: gsql }
+  - { type: SUPPORTS_QUERY, target: opencypher, note: "openCypher support within GSQL; verify scope" }
+  - { type: CONFORMS_TO, target: iso-gql, note: "partial; GQL-compatible syntax announced — verify" }
+  - { type: MAINTAINED_BY, target: tigergraph-inc }
+links: { website: "https://www.tigergraph.com/", docs: "https://docs.tigergraph.com/" }
+sources:
+  - { url: "https://docs.tigergraph.com/" }

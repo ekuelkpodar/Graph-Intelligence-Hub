@@ -1,0 +1,9 @@
+---
+id: snowflake
+type: CloudProvider
+name: Snowflake
+summary: Cloud data platform. Graph use is usually through partner engines or graph-over-SQL tools that read Snowflake tables rather than a native graph store.
+attributes: { category: data-platform }
+links: { website: "https://www.snowflake.com/" }
+sources:
+  - { url: "https://www.snowflake.com/" }

@@ -1,0 +1,15 @@
+---
+id: ra-graphrag-gcp
+type: ReferenceArchitecture
+name: GraphRAG on Google Cloud
+summary: Spanner Graph stores the extracted knowledge graph alongside vector embeddings; Vertex AI models handle extraction and generation.
+topics: [ graph-ai ]
+attributes:
+  provider: gcp
+  components: [ Cloud Storage, Vertex AI (Gemini, embeddings), Spanner Graph ]
+  flow: [ Extract entities and relations with an LLM, Load nodes/edges + embeddings into Spanner, Vector search for entry points, GQL expansion, Generate answer ]
+relations:
+  - { type: IMPLEMENTS, target: hybrid-vector-graph-retrieval }
+  - { type: INTEGRATES_WITH, target: spanner-graph }
+sources:
+  - { url: "https://cloud.google.com/spanner/docs/graph/overview" }

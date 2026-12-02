@@ -1,0 +1,8 @@
+id: euler-1736
+type: Paper
+name: Solutio problematis ad geometriam situs pertinentis
+summary: Euler's solution to the Königsberg bridges problem, showing no walk crosses each bridge exactly once — regarded as the founding result of graph theory.
+topics: [ network-science ]
+attributes: { year: 1736, authors: [ Leonhard Euler ], venue: Commentarii academiae scientiarum Petropolitanae }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg" }

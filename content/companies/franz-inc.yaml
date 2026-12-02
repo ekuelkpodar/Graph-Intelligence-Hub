@@ -1,0 +1,8 @@
+---
+id: franz-inc
+type: Company
+name: Franz Inc.
+summary: Company developing AllegroGraph and Allegro Common Lisp.
+links: { website: "https://franz.com/" }
+sources:
+  - { url: "https://franz.com/" }

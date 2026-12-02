@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+import { SITE_NAME, SITE_TAGLINE, SITE_URL, ISSUE_URL } from '../../site.config';
+import { hub } from '../lib/hub';
+import { attrs } from '../lib/model';
+
+interface Props {
+  title?: string;
+  description?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Mark the main column as searchable by Pagefind. */
+  searchable?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description = SITE_TAGLINE, jsonLd, searchable = true, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+const canonical = `${SITE_URL}${Astro.url.pathname.replace(/\/$/, '') || '/'}`;
+const ogImage = `${SITE_URL}/og-default.png`;
+
+const topics = hub.ofType('Topic').sort((a, b) => attrs(a).order - attrs(b).order);
+const pillars = topics.filter((t) => attrs(t).kind === 'pillar');
+const layers = topics.filter((t) => attrs(t).kind === 'layer');
+const path = Astro.url.pathname;
+const NAV_LABEL: Record<string, string> = { clouds: 'Clouds', 'graph-databases': 'Graph DBs', ontologies: 'Ontologies', 'knowledge-graphs': 'Knowledge graphs', 'network-science': 'Network science', 'graph-ai': 'Graph AI' };
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME}: What's new`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark');
+      } catch {}
+    </script>
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+      )
+    }
+  </head>
+  <body class="min-h-screen">
+    <a href="#main" class="sr-only-focusable fixed top-2 left-2 z-50 rounded bg-white px-3 py-2 text-sm shadow">Skip to content</a>
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+      <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
+        <a href="/" class="flex items-center gap-2 font-semibold text-slate-900 no-underline dark:text-white">
+          <img src="/favicon.svg" alt="" width="24" height="24" />
+          <span>{SITE_NAME}</span>
+        </a>
+        <nav aria-label="Pillars" class="hidden flex-1 items-center gap-1 text-sm lg:flex">
+          {
+            pillars.map((t) => (
+              <a
+                href={hub.route(t.id)}
+                class:list={[
+                  'whitespace-nowrap rounded-md px-2 py-1 no-underline hover:bg-slate-100 dark:hover:bg-slate-800',
+                  isActive(hub.route(t.id)) ? 'font-semibold text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-400',
+                ]}
+                aria-current={isActive(hub.route(t.id)) ? 'page' : undefined}
+              >
+                {NAV_LABEL[t.id] ?? t.name}
+              </a>
+            ))
+          }
+          <details class="relative">
+            <summary class="cursor-pointer list-none whitespace-nowrap rounded-md px-2 py-1 text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">
+              More ▾
+            </summary>
+            <div class="absolute right-0 mt-2 w-64 rounded-lg border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+              {layers.map((t) => <a href={hub.route(t.id)} class="block rounded px-2 py-1.5 no-underline hover:bg-slate-100 dark:hover:bg-slate-800">{t.name}</a>)}
+              <hr class="my-2 border-slate-200 dark:border-slate-700" />
+              <a href="/timeline" class="block rounded px-2 py-1.5 no-underline hover:bg-slate-100 dark:hover:bg-slate-800">History timeline</a>
+              <a href="/learn" class="block rounded px-2 py-1.5 no-underline hover:bg-slate-100 dark:hover:bg-slate-800">Learning paths</a>
+              <a href="/explore" class="block rounded px-2 py-1.5 no-underline hover:bg-slate-100 dark:hover:bg-slate-800">Explore the graph</a>
+              <a href="/companies" class="block rounded px-2 py-1.5 no-underline hover:bg-slate-100 dark:hover:bg-slate-800">Companies</a>
+              <a href="/papers" class="block rounded px-2 py-1.5 no-underline hover:bg-slate-100 dark:hover:bg-slate-800">Papers</a>
+            </div>
+          </details>
+        </nav>
+        <div class="ml-auto flex items-center gap-2">
+          <form action="/search" role="search" class="hidden sm:block">
+            <label for="q" class="sr-only">Search the hub</label>
+            <input id="q" name="q" type="search" placeholder="Search…" class="w-44 rounded-md border border-slate-300 bg-transparent px-2 py-1 text-sm dark:border-slate-700" />
+          </form>
+          <button id="theme-toggle" type="button" class="rounded-md border border-slate-300 px-2 py-1 text-sm dark:border-slate-700" aria-label="Toggle dark mode">◐</button>
+          <a href="/menu" class="rounded-md border border-slate-300 px-2 py-1 text-sm no-underline lg:hidden dark:border-slate-700">Menu</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="mx-auto max-w-7xl px-4 py-8" data-pagefind-body={searchable ? '' : undefined}>
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-slate-200 dark:border-slate-800">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p class="font-semibold text-slate-900 dark:text-white">{SITE_NAME}</p>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">{SITE_TAGLINE}</p>
+        </div>
+        <div>
+          <p class="font-semibold">Pillars</p>
+          <ul class="mt-2 space-y-1">{pillars.map((t) => <li><a class="link" href={hub.route(t.id)}>{t.name}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="font-semibold">Data &amp; trust</p>
+          <ul class="mt-2 space-y-1">
+            <li><a class="link" href="/methodology">Methodology</a></li>
+            <li><a class="link" href="/data/graph.json">Graph JSON</a> · <a class="link" href="/data/hub.ttl">Turtle</a> · <a class="link" href="/data/hub.jsonld">JSON-LD</a></li>
+            <li><a class="link" href="/llms.txt">llms.txt</a></li>
+            <li><a class="link" href={ISSUE_URL}>Report an issue</a></li>
+            <li><a class="link" href="/changelog">Changelog</a> · <a class="link" href="/rss.xml">RSS</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold">Newsletter</p>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">Occasional updates on what changed in the graph ecosystem.</p>
+          <a class="link mt-2 inline-block" href="/newsletter">Subscribe →</a>
+          <p class="mt-4"><a class="link" href="/about">About</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+      });
+    </script>
+  </body>
+</html>

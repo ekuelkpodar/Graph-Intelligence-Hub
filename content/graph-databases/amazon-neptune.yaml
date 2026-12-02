@@ -1,0 +1,28 @@
+---
+id: amazon-neptune
+type: GraphDatabase
+name: Amazon Neptune
+summary: AWS-managed graph database supporting both property graphs (Gremlin, openCypher) and RDF (SPARQL). Neptune Analytics adds in-memory graph algorithms and vector search.
+topics: [ clouds ]
+attributes:
+  license: Proprietary managed service
+  license_type: proprietary
+  deployment: [ managed ]
+  cloud_availability: [ aws ]
+  reasoning: no
+  vector_search: yes
+  full_text: partial
+  acid: yes
+  horizontal_scaling: partial
+  mcp_server: yes
+  visualization: [ Graph Explorer, Neptune notebooks ]
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_QUERY, target: gremlin }
+  - { type: SUPPORTS_QUERY, target: opencypher }
+  - { type: SUPPORTS_QUERY, target: sparql }
+  - { type: MAINTAINED_BY, target: amazon }
+links: { website: "https://aws.amazon.com/neptune/", docs: "https://docs.aws.amazon.com/neptune/" }
+sources:
+  - { url: "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html" }

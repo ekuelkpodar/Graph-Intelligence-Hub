@@ -1,0 +1,14 @@
+---
+id: dbpedia
+type: Dataset
+name: DBpedia
+summary: Knowledge graph extracted from Wikipedia infoboxes and categories, published as Linked Data with a public SPARQL endpoint and the DBpedia ontology.
+attributes:
+  domain: General knowledge
+  formats: [ RDF ]
+  license: CC BY-SA 3.0 and GFDL (verify)
+  access: [ dump, sparql ]
+  update_frequency: Periodic releases
+links: { website: "https://www.dbpedia.org/", sparql: "https://dbpedia.org/sparql" }
+sources:
+  - { url: "https://www.dbpedia.org/" }

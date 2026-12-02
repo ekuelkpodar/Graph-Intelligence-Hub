@@ -1,0 +1,11 @@
+---
+id: ev-2023-sql-pgq
+type: TimelineEvent
+name: SQL/PGQ published in SQL:2023
+summary: Property graph queries become part of the SQL standard.
+topics: [ standards, graph-databases ]
+attributes: { date: "2023" }
+relations:
+  - { type: RELATED_TO, target: sql-pgq }
+sources:
+  - { url: "https://www.iso.org/standard/79473.html" }

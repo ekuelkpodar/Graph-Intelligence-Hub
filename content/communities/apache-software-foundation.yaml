@@ -1,0 +1,8 @@
+---
+id: apache-software-foundation
+type: Community
+name: Apache Software Foundation
+summary: Open-source foundation hosting Apache TinkerPop (Gremlin), Jena, AGE and Spark among many graph-relevant projects.
+links: { website: "https://www.apache.org/" }
+sources:
+  - { url: "https://www.apache.org/" }

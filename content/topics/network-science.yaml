@@ -1,0 +1,11 @@
+---
+id: network-science
+type: Topic
+name: Network science
+summary: The study of complex networks (social, biological, technological) through graph theory, statistics and dynamics, with an encyclopedia of algorithms for paths, centrality and communities.
+attributes: { kind: pillar, order: 5 }
+lenses:
+  standards: not_applicable
+  frontier: Higher-order networks (hypergraphs, simplicial complexes), network inference from noisy data, and temporal networks.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Network_science" }

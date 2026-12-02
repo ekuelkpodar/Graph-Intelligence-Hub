@@ -1,0 +1,13 @@
+---
+id: kag
+type: Pattern
+name: KAG (Knowledge Augmented Generation)
+summary: Framework from Ant Group's OpenSPG that combines knowledge-graph reasoning with LLMs using logical-form-guided retrieval for professional-domain question answering.
+topics: [ graph-ai ]
+attributes:
+  category: graphrag
+  problem: Domain QA needs precise multi-hop reasoning and consistency with structured knowledge.
+  solution: Mutual indexing of text and KG, logical-form planning, and hybrid reasoning over both.
+links: { repo: "https://github.com/OpenSPG/KAG" }
+sources:
+  - { url: "https://github.com/OpenSPG/KAG" }

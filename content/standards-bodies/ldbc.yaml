@@ -1,0 +1,9 @@
+---
+id: ldbc
+type: StandardsBody
+name: LDBC (Linked Data Benchmark Council)
+summary: Non-profit that designs graph database benchmarks (SNB, FinBench, Graphalytics, SPB), audits results and hosts work feeding ISO GQL and SQL/PGQ.
+topics: [ benchmarks ]
+links: { website: "https://ldbcouncil.org/" }
+sources:
+  - { url: "https://ldbcouncil.org/" }

@@ -1,0 +1,10 @@
+---
+id: ontologies
+type: Topic
+name: Ontology engineering
+summary: Designing, validating and maintaining formal vocabularies (OWL, SKOS, SHACL) that give knowledge graphs shared meaning, from upper ontologies to domain registries such as OBO.
+attributes: { kind: pillar, order: 3 }
+lenses:
+  frontier: LLM-assisted ontology drafting and alignment, LinkML-first schema workflows, and evaluating ontology quality at scale.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Ontology_engineering" }

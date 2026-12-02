@@ -1,0 +1,10 @@
+---
+id: watts-strogatz-1998
+type: Paper
+name: Collective dynamics of 'small-world' networks
+summary: Introduced the Watts–Strogatz model showing that a few random shortcuts make highly clustered networks have short path lengths.
+topics: [ network-science ]
+attributes: { year: 1998, authors: [ Duncan J. Watts, Steven H. Strogatz ], venue: Nature, doi: 10.1038/30918 }
+links: { paper: "https://doi.org/10.1038/30918" }
+sources:
+  - { url: "https://doi.org/10.1038/30918" }

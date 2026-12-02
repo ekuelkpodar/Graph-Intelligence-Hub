@@ -1,0 +1,16 @@
+---
+id: drkg
+type: Dataset
+name: DRKG (Drug Repurposing Knowledge Graph)
+summary: Biomedical knowledge graph assembled for COVID-19 drug repurposing research, with pretrained knowledge-graph embeddings.
+topics: [ graph-ai ]
+relations:
+  - { type: APPLIED_TO, target: drug-repurposing }
+  - { type: MAINTAINED_BY, target: amazon }
+attributes:
+  domain: Biomedicine
+  formats: [ TSV ]
+  access: [ download ]
+links: { repo: "https://github.com/gnn4dr/DRKG" }
+sources:
+  - { url: "https://github.com/gnn4dr/DRKG" }

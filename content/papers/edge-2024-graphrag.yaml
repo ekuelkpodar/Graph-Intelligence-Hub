@@ -1,0 +1,10 @@
+---
+id: edge-2024-graphrag
+type: Paper
+name: "From Local to Global: A Graph RAG Approach to Query-Focused Summarization"
+summary: Microsoft Research paper introducing GraphRAG with LLM-extracted entity graphs, Leiden communities and community summaries for global questions.
+topics: [ graph-ai ]
+attributes: { year: 2024, authors: [ Darren Edge, et al. ], arxiv: "2404.16130" }
+links: { paper: "https://arxiv.org/abs/2404.16130" }
+sources:
+  - { url: "https://arxiv.org/abs/2404.16130" }

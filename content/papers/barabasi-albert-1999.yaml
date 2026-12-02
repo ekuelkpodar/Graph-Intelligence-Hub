@@ -1,0 +1,12 @@
+---
+id: barabasi-albert-1999
+type: Paper
+name: Emergence of scaling in random networks
+summary: Proposed growth with preferential attachment as a mechanism producing power-law degree distributions.
+topics: [ network-science ]
+relations:
+  - { type: RELATED_TO, target: scale-free-network }
+attributes: { year: 1999, authors: [ Albert-László Barabási, Réka Albert ], venue: Science, doi: 10.1126/science.286.5439.509 }
+links: { paper: "https://doi.org/10.1126/science.286.5439.509" }
+sources:
+  - { url: "https://doi.org/10.1126/science.286.5439.509" }

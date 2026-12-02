@@ -1,0 +1,26 @@
+---
+id: apache-jena-fuseki
+type: GraphDatabase
+name: Apache Jena (TDB2 + Fuseki)
+summary: Apache Jena's persistent triple store (TDB2) served over HTTP by Fuseki, with full SPARQL 1.1, rule-based RDFS/OWL inference and SHACL validation in the Jena framework.
+topics: [ knowledge-graphs ]
+attributes:
+  license: Apache 2.0
+  license_type: open-source
+  deployment: [ embedded, server ]
+  reasoning: partial
+  vector_search: no
+  full_text: yes
+  acid: yes
+  horizontal_scaling: no
+  mcp_server: unknown
+  implementation_language: Java
+relations:
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_QUERY, target: sparql }
+  - { type: CONFORMS_TO, target: sparql }
+  - { type: CONFORMS_TO, target: shacl }
+  - { type: MAINTAINED_BY, target: apache-software-foundation }
+links: { website: "https://jena.apache.org/", repo: "https://github.com/apache/jena" }
+sources:
+  - { url: "https://jena.apache.org/documentation/fuseki2/" }

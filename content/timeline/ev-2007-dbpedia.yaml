@@ -1,0 +1,11 @@
+---
+id: ev-2007-dbpedia
+type: TimelineEvent
+name: DBpedia launched
+summary: DBpedia begins extracting structured data from Wikipedia as Linked Data.
+topics: [ knowledge-graphs ]
+attributes: { date: "2007" }
+relations:
+  - { type: RELATED_TO, target: dbpedia }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/DBpedia" }

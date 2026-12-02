@@ -1,0 +1,47 @@
+---
+/**
+ * One route generates every entity page, every topic page and the type index pages
+ * (e.g. /algorithms, /datasets). Paths come from the graph build (routeFor in lib/graph.ts).
+ */
+import EntityPage from '../components/EntityPage.astro';
+import TopicPage from '../components/TopicPage.astro';
+import TypeIndex from '../components/TypeIndex.astro';
+import { hub } from '../lib/hub';
+import { ENTITY_TYPES, TYPES, type EntityType } from '../lib/model';
+
+export function getStaticPaths() {
+  const entityPaths = hub.entities.map((e) => ({
+    params: { path: hub.route(e.id).replace(/^\//, '') },
+    props: { kind: 'entity' as const, id: e.id },
+  }));
+
+  // Type index pages, grouped by base path. Skip bases owned by a topic or a dedicated page.
+  const taken = new Set([...hub.ofType('Topic').map((t) => hub.route(t.id)), '/timeline', '/learn']);
+  const byBase = new Map<string, EntityType[]>();
+  for (const t of ENTITY_TYPES) {
+    const base = TYPES[t].base;
+    if (!base || taken.has(base)) continue;
+    if (!hub.ofType(t).length) continue;
+    byBase.set(base, [...(byBase.get(base) ?? []), t]);
+  }
+  const indexPaths = [...byBase].map(([base, types]) => ({
+    params: { path: base.replace(/^\//, '') },
+    props: { kind: 'index' as const, types },
+  }));
+  return [...entityPaths, ...indexPaths];
+}
+
+type Props = { kind: 'entity'; id: string } | { kind: 'index'; types: EntityType[] };
+const props = Astro.props as Props;
+const entity = props.kind === 'entity' ? hub.get(props.id) : null;
+---
+
+{
+  props.kind === 'index' ? (
+    <TypeIndex types={props.types} />
+  ) : entity!.type === 'Topic' ? (
+    <TopicPage topic={entity!} />
+  ) : (
+    <EntityPage entity={entity!} />
+  )
+}

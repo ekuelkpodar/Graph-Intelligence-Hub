@@ -1,0 +1,25 @@
+---
+id: duckpgq
+type: GraphDatabase
+name: DuckDB DuckPGQ
+summary: DuckDB community extension adding SQL/PGQ property-graph queries (pattern matching, path finding) over ordinary DuckDB tables, fully embedded and analytical.
+topics: [ engineering ]
+lifecycle: preview
+attributes:
+  license: MIT
+  license_type: open-source
+  deployment: [ embedded, extension ]
+  reasoning: no
+  vector_search: no
+  acid: yes
+  horizontal_scaling: no
+  mcp_server: no
+relations:
+  - { type: SUPPORTS_MODEL, target: relational-model }
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: sql-pgq }
+  - { type: CONFORMS_TO, target: sql-pgq, note: "partial; research prototype" }
+  - { type: MAINTAINED_BY, target: cwi }
+links: { repo: "https://github.com/cwida/duckpgq-extension", docs: "https://duckdb.org/community_extensions/extensions/duckpgq.html" }
+sources:
+  - { url: "https://duckdb.org/community_extensions/extensions/duckpgq.html" }

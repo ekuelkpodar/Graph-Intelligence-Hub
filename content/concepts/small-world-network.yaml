@@ -1,0 +1,10 @@
+---
+id: small-world-network
+type: Concept
+name: Small-world network
+summary: Networks with high clustering yet short average path lengths, as formalised by the Watts–Strogatz model.
+topics: [ network-science ]
+relations:
+  - { type: INTRODUCED_BY, target: watts-strogatz-1998 }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Small-world_network" }

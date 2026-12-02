@@ -1,0 +1,8 @@
+---
+id: graphql-foundation
+type: StandardsBody
+name: GraphQL Foundation
+summary: Linux Foundation project that maintains the GraphQL specification.
+links: { website: "https://graphql.org/foundation/" }
+sources:
+  - { url: "https://graphql.org/foundation/" }

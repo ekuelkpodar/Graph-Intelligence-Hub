@@ -1,0 +1,7 @@
+---
+id: graph-structure
+type: AlgorithmFamily
+name: Components & structure
+summary: Algorithms that describe connectivity and local structure, such as connected components and triangle counts.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Component_(graph_theory)" }

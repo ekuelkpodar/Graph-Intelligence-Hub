@@ -1,0 +1,8 @@
+---
+id: graphwise
+type: Company
+name: Graphwise
+summary: Company formed from the merger of Ontotext and Semantic Web Company; it develops GraphDB and PoolParty.
+links: { website: "https://graphwise.ai/" }
+sources:
+  - { url: "https://graphwise.ai/" }

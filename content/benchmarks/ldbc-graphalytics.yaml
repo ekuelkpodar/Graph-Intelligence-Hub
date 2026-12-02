@@ -1,0 +1,10 @@
+---
+id: ldbc-graphalytics
+type: Benchmark
+name: LDBC Graphalytics
+summary: Benchmark for graph analysis platforms running algorithms such as BFS, PageRank, WCC, CDLP, LCC and SSSP.
+relations:
+  - { type: PUBLISHED_BY, target: ldbc }
+attributes: { kind: analytics, results_url: "https://ldbcouncil.org/benchmarks/graphalytics/" }
+sources:
+  - { url: "https://ldbcouncil.org/benchmarks/graphalytics/" }

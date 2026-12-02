@@ -1,0 +1,26 @@
+---
+id: dfs
+type: Algorithm
+name: Depth-first search (DFS)
+summary: Explores as far as possible along each branch before backtracking; the basis for topological sorting, cycle detection and strongly connected components.
+relations:
+  - { type: BELONGS_TO, target: traversal-and-search }
+attributes:
+  intuition: Walking a maze with one hand on the wall, backing up only at dead ends, using a stack (or recursion).
+  pseudocode: |
+    DFS(G, u):
+      mark u
+      for v in neighbours(u):
+        if v not marked: DFS(G, v)
+  time_complexity: O(V + E)
+  space_complexity: O(V)
+  python: |
+    import networkx as nx
+    G = nx.karate_club_graph()
+    order = list(nx.dfs_preorder_nodes(G, source=0))
+  cypher: |
+    MATCH (s:Person {name: 'Ada'})
+    CALL gds.dfs.stream('myGraph', {sourceNode: s})
+    YIELD path RETURN path
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Depth-first_search" }

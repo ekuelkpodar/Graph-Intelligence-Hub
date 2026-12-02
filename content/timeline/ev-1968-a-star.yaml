@@ -1,0 +1,11 @@
+---
+id: ev-1968-a-star
+type: TimelineEvent
+name: A* search published
+summary: Hart, Nilsson and Raphael introduce A* heuristic search.
+topics: [ network-science ]
+attributes: { date: "1968" }
+relations:
+  - { type: RELATED_TO, target: a-star }
+sources:
+  - { url: "https://doi.org/10.1109/TSSC.1968.300136" }

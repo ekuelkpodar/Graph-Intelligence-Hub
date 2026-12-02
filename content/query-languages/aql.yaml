@@ -1,0 +1,11 @@
+---
+id: aql
+type: QueryLanguage
+name: AQL (ArangoDB Query Language)
+summary: ArangoDB's declarative language that combines document queries, joins and graph traversals in one syntax.
+attributes: { status: Vendor language (ArangoDB), paradigm: declarative-pattern }
+relations:
+  - { type: MAINTAINED_BY, target: arangodb-inc }
+links: { docs: "https://docs.arangodb.com/stable/aql/" }
+sources:
+  - { url: "https://docs.arangodb.com/stable/aql/" }

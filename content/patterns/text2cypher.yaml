@@ -1,0 +1,13 @@
+---
+id: text2cypher
+type: Pattern
+name: Text2Cypher / Text2SPARQL
+summary: An LLM translates a natural-language question into a graph query (Cypher, SPARQL or GQL) using the schema, executes it, and verbalises the results.
+topics: [ graph-ai ]
+attributes:
+  category: graphrag
+  problem: Users cannot write graph queries, and retrieval of unstructured text loses exact aggregates.
+  solution: Schema-aware prompting (plus few-shot examples) → generated query → validation/read-only execution → answer.
+  tradeoffs: Generated queries can be wrong or unsafe; enforce read-only roles and validate against the schema.
+sources:
+  - { url: "https://neo4j.com/docs/neo4j-graphrag-python/current/" }

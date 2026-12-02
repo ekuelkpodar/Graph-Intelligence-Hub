@@ -1,0 +1,11 @@
+---
+id: ev-2016-freebase-shutdown
+type: TimelineEvent
+name: Freebase shut down
+summary: Google closes Freebase and supports migrating its data to Wikidata.
+topics: [ knowledge-graphs ]
+attributes: { date: "2016" }
+relations:
+  - { type: RELATED_TO, target: freebase }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Freebase_(database)" }

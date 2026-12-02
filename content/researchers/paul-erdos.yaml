@@ -1,0 +1,10 @@
+---
+id: paul-erdos
+type: Researcher
+name: Paul Erdős
+summary: Hungarian mathematician who, with Alfréd Rényi, founded random graph theory.
+attributes: { field: Mathematics, born: 1913, died: 1996 }
+relations:
+  - { type: AUTHORED, target: erdos-renyi-1959 }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Paul_Erd%C5%91s" }

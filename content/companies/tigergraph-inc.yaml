@@ -1,0 +1,8 @@
+---
+id: tigergraph-inc
+type: Company
+name: TigerGraph, Inc.
+summary: Company developing the TigerGraph distributed graph database and the GSQL language.
+links: { website: "https://www.tigergraph.com/" }
+sources:
+  - { url: "https://www.tigergraph.com/" }

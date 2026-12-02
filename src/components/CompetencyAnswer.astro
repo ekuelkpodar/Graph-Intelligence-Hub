@@ -1,0 +1,59 @@
+---
+/** Renders one competency-question answer with the rule that produced it. */
+import EntityLink from './EntityLink.astro';
+import type { Answer } from '../lib/queries';
+
+interface Props {
+  answer: Answer<Record<string, unknown>>;
+  index: number;
+}
+const { answer, index } = Astro.props;
+const isId = (k: string) => !['note', 'aws', 'reasoning', 'lifecycle'].includes(k);
+const label: Record<string, string> = {
+  db: 'Database', aws: 'On AWS as', reasoning: 'Reasoning', note: 'Extent', architecture: 'Architecture', ontologies: 'Industrial ontologies',
+  concept: 'Learn', entity: 'Entity', lifecycle: 'Status', successors: 'Successors', pattern: 'Pattern',
+  implementations: 'Open-source implementations', architectures: 'Cloud reference architectures', algorithms: 'Algorithms',
+  datasets: 'Datasets & ontologies', papers: 'Papers', researchers: 'Researchers',
+};
+const cols = answer.rows.length ? Object.keys(answer.rows[0]) : [];
+const single = answer.rows.length === 1 && cols.every((c) => Array.isArray(answer.rows[0][c]));
+---
+
+<section id={answer.id} class="card">
+  <h2 class="text-lg font-semibold"><span class="text-slate-400">Q{index}.</span> {answer.question}</h2>
+  <details class="mt-1 text-xs text-slate-500">
+    <summary class="cursor-pointer">How this is answered</summary>
+    <p class="mt-1 font-mono">{answer.rule}</p>
+  </details>
+  {
+    answer.rows.length === 0 ? (
+      <p class="mt-3 text-sm text-slate-500">No matches in the hub yet.</p>
+    ) : single ? (
+      <dl class="mt-3 grid gap-3 sm:grid-cols-2">
+        {cols.map((c) => (
+          <div>
+            <dt class="text-sm font-medium text-slate-500">{label[c] ?? c}</dt>
+            <dd class="mt-1 text-sm">{(answer.rows[0][c] as string[]).map((id, i) => <>{i > 0 && ', '}<EntityLink id={id} /></>)}</dd>
+          </div>
+        ))}
+      </dl>
+    ) : (
+      <div class="mt-3 overflow-x-auto">
+        <table class="data">
+          <thead><tr>{cols.map((c) => <th scope="col">{label[c] ?? c}</th>)}</tr></thead>
+          <tbody>
+            {answer.rows.map((r) => (
+              <tr>
+                {cols.map((c) => {
+                  const v = r[c];
+                  if (Array.isArray(v)) return <td>{v.length ? v.map((id, i) => <>{i > 0 && ', '}<EntityLink id={id as string} /></>) : '—'}</td>;
+                  return <td>{isId(c) && typeof v === 'string' ? <EntityLink id={v} /> : String(v || '—')}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+</section>

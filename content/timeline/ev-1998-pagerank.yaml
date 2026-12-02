@@ -1,0 +1,11 @@
+---
+id: ev-1998-pagerank
+type: TimelineEvent
+name: PageRank paper
+summary: Brin and Page describe Google's prototype and PageRank.
+topics: [ network-science ]
+attributes: { date: "1998" }
+relations:
+  - { type: RELATED_TO, target: pagerank }
+sources:
+  - { url: "https://doi.org/10.1016/S0169-7552(98)00110-X" }

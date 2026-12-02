@@ -1,0 +1,13 @@
+---
+id: graphiti
+type: Library
+name: Graphiti
+summary: Open-source framework from Zep for building temporally aware knowledge graphs as memory for AI agents, with incremental updates and hybrid search.
+topics: [ graph-ai ]
+attributes: { category: agent-memory, languages: [ Python ], license: Apache 2.0, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: agent-memory-graph }
+  - { type: INTEGRATES_WITH, target: neo4j }
+links: { repo: "https://github.com/getzep/graphiti" }
+sources:
+  - { url: "https://github.com/getzep/graphiti" }

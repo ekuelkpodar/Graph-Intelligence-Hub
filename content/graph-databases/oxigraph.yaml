@@ -1,0 +1,24 @@
+---
+id: oxigraph
+type: GraphDatabase
+name: Oxigraph
+summary: Small, fast SPARQL graph database written in Rust, usable as a library, a server, from Python, or in the browser via WebAssembly.
+topics: [ knowledge-graphs ]
+attributes:
+  license: MIT or Apache 2.0
+  license_type: open-source
+  deployment: [ embedded, server ]
+  reasoning: no
+  vector_search: no
+  full_text: no
+  acid: yes
+  horizontal_scaling: no
+  mcp_server: unknown
+  implementation_language: Rust
+relations:
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_QUERY, target: sparql }
+  - { type: CONFORMS_TO, target: sparql }
+links: { repo: "https://github.com/oxigraph/oxigraph" }
+sources:
+  - { url: "https://github.com/oxigraph/oxigraph" }

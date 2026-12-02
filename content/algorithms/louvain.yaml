@@ -1,0 +1,24 @@
+---
+id: louvain
+type: Algorithm
+name: Louvain community detection
+summary: Greedy, multi-level modularity optimisation that moves nodes between communities, then aggregates communities into super-nodes and repeats.
+relations:
+  - { type: BELONGS_TO, target: community-detection }
+  - { type: INTRODUCED_BY, target: blondel-2008 }
+  - { type: SUCCEEDED_BY, target: leiden, note: "Leiden fixes badly connected communities" }
+  - { type: PREREQUISITE_OF, target: graphrag-global-local }
+attributes:
+  definition_tex: 'Q=\frac{1}{2m}\sum_{ij}\Big(A_{ij}-\frac{k_ik_j}{2m}\Big)\delta(c_i,c_j)'
+  intuition: Keep moving each node to the neighbouring community that most increases modularity; when nothing improves, collapse communities and do it again at a coarser level.
+  time_complexity: Roughly O(E log V) in practice
+  space_complexity: O(V + E)
+  python: |
+    import networkx as nx
+    comms = nx.community.louvain_communities(G, seed=42)
+  cypher: |
+    CALL gds.louvain.stream('myGraph')
+    YIELD nodeId, communityId RETURN communityId, count(*) AS size
+    ORDER BY size DESC
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Louvain_method" }

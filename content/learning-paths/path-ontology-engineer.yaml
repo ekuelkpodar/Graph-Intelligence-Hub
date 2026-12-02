@@ -1,0 +1,17 @@
+---
+id: path-ontology-engineer
+type: LearningPath
+name: Ontology engineer
+summary: From RDF and RDFS through OWL modelling, reasoning, SHACL validation and reuse of upper and domain ontologies.
+attributes:
+  audience: Information architects, data modellers
+  outcome: Build and validate a small OWL ontology aligned to an upper ontology.
+  steps:
+    - { entity: rdf, exercise: "Write ten triples about a domain in Turtle." }
+    - { entity: rdfs, exercise: "Add a class hierarchy with domains and ranges." }
+    - { entity: owl-2, exercise: "Model the domain in Protégé with restrictions." }
+    - { entity: description-logic-reasoning, exercise: "Run HermiT and explain one inferred subclass." }
+    - { entity: shacl, exercise: "Write shapes that catch three data errors." }
+    - { entity: bfo, exercise: "Align your top classes to BFO and note the hard choices." }
+sources:
+  - { url: "https://protege.stanford.edu/" }

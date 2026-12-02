@@ -1,0 +1,13 @@
+---
+id: google-knowledge-graph-search-api
+type: CloudService
+name: Google Knowledge Graph Search API
+summary: Read-only API that looks up entities in Google's Knowledge Graph and returns schema.org-typed JSON-LD results. Not a database you can write to.
+topics: [ knowledge-graphs ]
+attributes:
+  graph_models: [ schema.org entities ]
+  pricing_model: Free with quota (verify current terms)
+  deployment: [ api ]
+links: { docs: "https://developers.google.com/knowledge-graph" }
+sources:
+  - { url: "https://developers.google.com/knowledge-graph" }

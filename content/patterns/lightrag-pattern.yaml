@@ -1,0 +1,14 @@
+---
+id: lightrag-pattern
+type: Pattern
+name: LightRAG (dual-level retrieval)
+summary: Retrieve over an extracted graph at two levels — specific entities and broader themes — and update the index incrementally as documents arrive.
+topics: [ graph-ai ]
+attributes:
+  category: graphrag
+  problem: GraphRAG indexes are expensive to rebuild when data changes.
+  solution: Entity and relation keys with low- and high-level keyword retrieval; incremental graph merges.
+relations:
+  - { type: INTRODUCED_BY, target: lightrag-2024 }
+sources:
+  - { url: "https://arxiv.org/abs/2410.05779" }

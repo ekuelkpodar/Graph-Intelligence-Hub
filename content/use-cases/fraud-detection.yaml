@@ -1,0 +1,9 @@
+---
+id: fraud-detection
+type: UseCase
+name: Fraud detection
+summary: Spotting rings, mule accounts and suspicious flows by analysing connections between accounts, devices and transactions.
+relations:
+  - { type: APPLIED_TO, target: financial-services }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Fraud_detection" }

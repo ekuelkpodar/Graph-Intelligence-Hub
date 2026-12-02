@@ -1,0 +1,14 @@
+---
+id: graphframes
+type: Library
+name: GraphFrames
+summary: DataFrame-based graph processing for Apache Spark with motif finding and distributed algorithms such as PageRank and connected components.
+topics: [ engineering ]
+attributes: { category: distributed, languages: [ Scala, Python ], license: Apache 2.0, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: pagerank }
+  - { type: IMPLEMENTS, target: weakly-connected-components }
+  - { type: IMPLEMENTS, target: label-propagation }
+links: { repo: "https://github.com/graphframes/graphframes" }
+sources:
+  - { url: "https://graphframes.github.io/graphframes/docs/_site/index.html" }

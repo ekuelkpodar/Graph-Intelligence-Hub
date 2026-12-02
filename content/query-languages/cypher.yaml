@@ -1,0 +1,18 @@
+---
+id: cypher
+type: QueryLanguage
+name: Cypher
+summary: Declarative property-graph query language created at Neo4j, using ASCII-art patterns such as (a)-[:KNOWS]->(b); a major input to ISO GQL.
+topics: [ graph-databases ]
+attributes:
+  year: 2011
+  status: Vendor language (Neo4j); open variant via openCypher
+  paradigm: declarative-pattern
+  sample: |
+    MATCH (a:Person {name: 'Ada'})-[:KNOWS]->(b) RETURN b.name
+relations:
+  - { type: MAINTAINED_BY, target: neo4j-inc }
+  - { type: PREREQUISITE_OF, target: text2cypher }
+links: { docs: "https://neo4j.com/docs/cypher-manual/current/" }
+sources:
+  - { url: "https://neo4j.com/docs/cypher-manual/current/" }

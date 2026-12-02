@@ -1,0 +1,11 @@
+---
+id: qudt
+type: Ontology
+name: QUDT
+summary: Ontologies and vocabularies for quantities, units, dimensions and data types, used to make measurements machine-interpretable.
+relations:
+  - { type: DESCRIBES, target: manufacturing }
+attributes: { domain: Units and quantities, license: CC BY 4.0, formats: [ OWL, Turtle ] }
+links: { website: "https://qudt.org/" }
+sources:
+  - { url: "https://qudt.org/" }

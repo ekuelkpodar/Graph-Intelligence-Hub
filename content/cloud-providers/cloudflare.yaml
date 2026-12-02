@@ -1,0 +1,11 @@
+---
+id: cloudflare
+type: CloudProvider
+name: Cloudflare
+summary: Edge cloud. Not a graph database vendor, but D1 (SQLite), Vectorize and Workers AI support graph-adjacent workloads such as edge-served KG APIs and vector retrieval.
+attributes: { category: edge }
+relations:
+  - { type: PROVIDES, target: cloudflare-vectorize }
+links: { website: "https://www.cloudflare.com/" }
+sources:
+  - { url: "https://developers.cloudflare.com/vectorize/" }

@@ -1,0 +1,12 @@
+---
+id: graph-laplacian
+type: Concept
+name: Graph Laplacian
+summary: The matrix L = D − A (degree minus adjacency). Its eigenvectors underpin spectral clustering and the spectral view of graph convolutions.
+topics: [ network-science, graph-ai ]
+lenses:
+  concepts: Normalised variants such as I − D^{-1/2} A D^{-1/2} appear in GCN derivations.
+relations:
+  - { type: PREREQUISITE_OF, target: gcn }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Laplacian_matrix" }

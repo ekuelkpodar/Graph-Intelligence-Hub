@@ -1,0 +1,29 @@
+id: neo4j
+type: GraphDatabase
+name: Neo4j
+summary: Widely used native labeled-property-graph database queried with Cypher. Available as Community (GPLv3) and Enterprise editions, and as the managed AuraDB service on major clouds.
+attributes:
+  license: GPLv3 (Community) / commercial (Enterprise)
+  license_type: open-core
+  deployment: [ embedded, server, managed ]
+  cloud_availability: [ aws, azure, gcp ]
+  reasoning: no
+  vector_search: yes
+  full_text: yes
+  acid: yes
+  horizontal_scaling: partial
+  mcp_server: yes
+  visualization: [ Neo4j Bloom, Neo4j Browser, Explore ]
+  drivers: [ Java, Python, JavaScript, .NET, Go ]
+  implementation_language: Java
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: cypher }
+  - { type: CONFORMS_TO, target: iso-gql, note: "partial; Cypher is being aligned with GQL — verify the vendor's conformance statement" }
+  - { type: CONFORMS_TO, target: opencypher }
+  - { type: MAINTAINED_BY, target: neo4j-inc }
+  - { type: INTEGRATES_WITH, target: neo4j-gds }
+links: { website: "https://neo4j.com/", docs: "https://neo4j.com/docs/", repo: "https://github.com/neo4j/neo4j" }
+sources:
+  - { url: "https://neo4j.com/docs/" }
+  - { url: "https://github.com/neo4j/neo4j" }

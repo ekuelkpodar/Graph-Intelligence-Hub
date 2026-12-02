@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { hub } from '../../lib/hub';
+import { attrs } from '../../lib/model';
+import { cq5 } from '../../lib/queries';
+
+const paths = hub.ofType('LearningPath');
+const sage = cq5(hub, 'graphsage');
+---
+
+<Base title="Learning paths" description="Prerequisite-ordered learning paths for graph database, ontology, network science, graph ML, GraphRAG and knowledge graph roles.">
+  <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Learning paths</h1>
+  <p class="mt-3 max-w-3xl text-slate-600 dark:text-slate-400">
+    Each step links a concept page to a hands-on exercise. Concepts are connected by prerequisite edges, so the order follows the graph.
+    Progress is stored only in your browser.
+  </p>
+  <ul class="mt-8 grid gap-4 md:grid-cols-2">
+    {
+      paths.map((p) => {
+        const a = attrs(p);
+        return (
+          <li class="card">
+            <a href={hub.route(p.id)} class="link text-lg font-semibold">{p.name}</a>
+            <p class="mt-1 text-sm text-slate-500">{a.audience} · {a.steps.length} steps</p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{p.summary}</p>
+            <p class="mt-2 text-xs text-slate-500" data-progress={p.id} data-total={a.steps.length}></p>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <h2 class="section-title">Example: what to learn before GraphSAGE</h2>
+  <ol class="flex flex-wrap items-center gap-2 text-sm">
+    {sage.rows.map((r, i) => (<li class="flex items-center gap-2">{i > 0 && <span aria-hidden="true">→</span>}<a class="chip no-underline" href={hub.route(r.concept)}>{hub.get(r.concept).name}</a></li>))}
+    <li class="flex items-center gap-2"><span aria-hidden="true">→</span><a class="chip no-underline font-semibold" href={hub.route('graphsage')}>GraphSAGE</a></li>
+  </ol>
+
+  <script is:inline>
+    document.querySelectorAll('[data-progress]').forEach((el) => {
+      try {
+        const done = JSON.parse(localStorage.getItem(`gih:path:${el.dataset.progress}`) || '[]');
+        if (done.length) el.textContent = `Your progress: ${done.length}/${el.dataset.total}`;
+      } catch {}
+    });
+  </script>
+</Base>

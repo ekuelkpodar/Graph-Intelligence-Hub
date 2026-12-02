@@ -1,0 +1,59 @@
+---
+/**
+ * Cross-cloud capability matrix (spec §1.1 A). Every cell is computed from the graph,
+ * so it only shows what the hub has recorded — an empty cell means "not recorded", not "unavailable".
+ */
+import EntityLink from './EntityLink.astro';
+import { hub } from '../lib/hub';
+import { attrs, type Entity } from '../lib/model';
+
+const providers = ['aws', 'azure', 'gcp', 'oci'].map((id) => hub.get(id));
+const provided = (p: Entity) => hub.targets(p.id, 'PROVIDES');
+const dbs = (p: Entity) => provided(p).filter((x) => x.type === 'GraphDatabase');
+const services = (p: Entity) => provided(p).filter((x) => x.type === 'CloudService');
+const speaks = (x: Entity, lang: string) => hub.out(x.id, 'SUPPORTS_QUERY').some((e) => e.target === lang);
+const model = (x: Entity, m: string) => hub.out(x.id, 'SUPPORTS_MODEL').some((e) => e.target === m);
+const ai = (x: Entity, cap: string) => ((attrs(x).ai_capabilities as string[]) ?? []).some((c) => c.toLowerCase().includes(cap));
+
+const CAPS: { label: string; cell: (p: Entity) => Entity[] }[] = [
+  { label: 'Managed property-graph database', cell: (p) => dbs(p).filter((d) => model(d, 'lpg')) },
+  { label: 'Managed RDF / SPARQL', cell: (p) => dbs(p).filter((d) => model(d, 'rdf') && speaks(d, 'sparql')) },
+  { label: 'ISO GQL', cell: (p) => dbs(p).filter((d) => speaks(d, 'iso-gql')) },
+  { label: 'SQL/PGQ', cell: (p) => dbs(p).filter((d) => speaks(d, 'sql-pgq')) },
+  { label: 'openCypher', cell: (p) => dbs(p).filter((d) => speaks(d, 'opencypher')) },
+  { label: 'Gremlin', cell: (p) => dbs(p).filter((d) => speaks(d, 'gremlin')) },
+  { label: 'Vector search in graph DB', cell: (p) => dbs(p).filter((d) => attrs(d).vector_search === 'yes') },
+  { label: 'Graph ML / GNN service', cell: (p) => services(p).filter((s) => ai(s, 'gnn')) },
+  { label: 'Managed GraphRAG', cell: (p) => services(p).filter((s) => ai(s, 'graphrag')) },
+  { label: 'GraphRAG reference architecture', cell: (p) => hub.ofType('ReferenceArchitecture').filter((r) => attrs(r).provider === p.id && hub.out(r.id, 'IMPLEMENTS').some((e) => hub.get(e.target).type === 'Pattern')) },
+  { label: 'Digital-twin graph', cell: (p) => services(p).filter((s) => hub.out(s.id, 'ENABLES').some((e) => e.target === 'digital-twin')) },
+];
+---
+
+<div class="overflow-x-auto">
+  <table class="data min-w-[720px]">
+    <caption class="mb-2 text-left text-sm text-slate-500">
+      Computed from hub records. "—" means nothing is recorded yet, not that the capability is unavailable. Features
+      marked preview are included.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Capability</th>
+        {providers.map((p) => <th scope="col"><EntityLink id={p.id} /></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        CAPS.map((c) => (
+          <tr>
+            <th scope="row" class="font-normal text-slate-700 dark:text-slate-300">{c.label}</th>
+            {providers.map((p) => {
+              const xs = c.cell(p);
+              return <td>{xs.length ? xs.map((x, i) => <>{i > 0 && <br />}<EntityLink id={x.id} /></>) : <span class="text-slate-400">—</span>}</td>;
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

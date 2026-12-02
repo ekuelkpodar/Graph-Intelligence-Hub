@@ -1,0 +1,9 @@
+---
+id: cytoscape-js
+type: VisualizationTool
+name: Cytoscape.js
+summary: JavaScript graph theory and visualization library with many layouts and styling, suited to interactive diagrams of small to medium graphs.
+attributes: { kind: library, languages: [ JavaScript ], license: MIT, license_type: open-source, rendering: Canvas }
+links: { website: "https://js.cytoscape.org/" }
+sources:
+  - { url: "https://js.cytoscape.org/" }

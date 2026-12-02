@@ -1,0 +1,8 @@
+---
+id: amazon
+type: Company
+name: Amazon
+summary: Parent of Amazon Web Services; maintains Amazon Neptune and contributes to graph ML (DGL) and the DRKG dataset.
+links: { website: "https://www.aboutamazon.com/" }
+sources:
+  - { url: "https://aws.amazon.com/" }

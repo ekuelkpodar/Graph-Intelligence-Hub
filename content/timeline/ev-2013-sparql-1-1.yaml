@@ -1,0 +1,11 @@
+---
+id: ev-2013-sparql-1-1
+type: TimelineEvent
+name: SPARQL 1.1 Recommendation
+summary: SPARQL 1.1 adds update, aggregation, property paths and federation.
+topics: [ standards ]
+attributes: { date: "2013-03" }
+relations:
+  - { type: RELATED_TO, target: sparql }
+sources:
+  - { url: "https://www.w3.org/TR/sparql11-query/" }

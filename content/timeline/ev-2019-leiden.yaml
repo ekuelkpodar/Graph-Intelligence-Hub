@@ -1,0 +1,11 @@
+---
+id: ev-2019-leiden
+type: TimelineEvent
+name: Leiden algorithm
+summary: Traag, Waltman and van Eck publish Leiden, guaranteeing well-connected communities.
+topics: [ network-science ]
+attributes: { date: "2019" }
+relations:
+  - { type: RELATED_TO, target: leiden }
+sources:
+  - { url: "https://doi.org/10.1038/s41598-019-41695-z" }

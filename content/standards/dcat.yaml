@@ -1,0 +1,12 @@
+---
+id: dcat
+type: Standard
+name: DCAT
+summary: Data Catalog Vocabulary, a W3C RDF vocabulary for describing datasets, distributions and data services in catalogs. Version 3 added versioning and series.
+topics: [ governance ]
+attributes: { year: 2024, status: W3C Recommendation (version 3), kind: vocabulary, version: "3" }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+links: { website: "https://www.w3.org/TR/vocab-dcat-3/" }
+sources:
+  - { url: "https://www.w3.org/TR/vocab-dcat-3/" }

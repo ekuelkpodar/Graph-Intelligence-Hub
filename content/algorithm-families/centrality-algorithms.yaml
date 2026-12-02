@@ -1,0 +1,7 @@
+---
+id: centrality-algorithms
+type: AlgorithmFamily
+name: Centrality
+summary: Algorithms that rank nodes by structural importance.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Centrality" }

@@ -1,0 +1,16 @@
+id: networkx
+type: Library
+name: NetworkX
+summary: Pure-Python library for creating and analysing graphs with hundreds of algorithms; the default teaching and prototyping tool for network science.
+topics: [ network-science ]
+attributes: { category: graph-analytics, languages: [ Python ], license: BSD-3-Clause, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: bfs }
+  - { type: IMPLEMENTS, target: dijkstra }
+  - { type: IMPLEMENTS, target: pagerank }
+  - { type: IMPLEMENTS, target: betweenness-centrality }
+  - { type: IMPLEMENTS, target: louvain }
+  - { type: IMPLEMENTS, target: label-propagation }
+links: { website: "https://networkx.org/", repo: "https://github.com/networkx/networkx" }
+sources:
+  - { url: "https://networkx.org/documentation/stable/" }

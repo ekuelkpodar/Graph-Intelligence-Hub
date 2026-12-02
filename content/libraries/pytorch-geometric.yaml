@@ -1,0 +1,14 @@
+---
+id: pytorch-geometric
+type: Library
+name: PyTorch Geometric (PyG)
+summary: PyTorch library for graph neural networks with many layers (GCN, GraphSAGE, GAT), datasets, samplers and explainability tools.
+topics: [ graph-ai ]
+attributes: { category: gnn, languages: [ Python ], license: MIT, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: gcn }
+  - { type: IMPLEMENTS, target: graphsage }
+  - { type: IMPLEMENTS, target: node2vec }
+links: { website: "https://pyg.org/", repo: "https://github.com/pyg-team/pytorch_geometric" }
+sources:
+  - { url: "https://pytorch-geometric.readthedocs.io/" }

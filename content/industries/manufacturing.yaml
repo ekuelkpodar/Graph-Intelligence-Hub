@@ -1,0 +1,8 @@
+---
+id: manufacturing
+type: Industry
+name: Manufacturing
+summary: Product and asset graphs, supply chains, digital twins of plants and industrial IoT ontologies.
+attributes: { sector: industrial }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Industry_4.0" }

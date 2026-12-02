@@ -1,0 +1,10 @@
+---
+id: lightrag-2024
+type: Paper
+name: "LightRAG: Simple and Fast Retrieval-Augmented Generation"
+summary: GraphRAG variant with dual-level (entity and theme) retrieval over an extracted graph and incremental index updates.
+topics: [ graph-ai ]
+attributes: { year: 2024, authors: [ Zirui Guo, et al. ], arxiv: "2410.05779" }
+links: { paper: "https://arxiv.org/abs/2410.05779" }
+sources:
+  - { url: "https://arxiv.org/abs/2410.05779" }

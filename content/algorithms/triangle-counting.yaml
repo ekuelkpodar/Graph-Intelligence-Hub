@@ -1,0 +1,21 @@
+---
+id: triangle-counting
+type: Algorithm
+name: Triangle counting
+summary: Counts triangles (3-cliques) per node or in total; the basis of clustering coefficients and a common fraud and spam signal.
+relations:
+  - { type: BELONGS_TO, target: graph-structure }
+attributes:
+  definition_tex: 'T=\tfrac{1}{6}\operatorname{tr}(A^3)'
+  intuition: Two of my friends who are also friends with each other close a triangle; dense triangle regions indicate cohesive groups.
+  time_complexity: O(E^{1.5}) with degree ordering
+  space_complexity: O(V + E)
+  python: |
+    import networkx as nx
+    t = nx.triangles(G)
+    cc = nx.clustering(G)
+  cypher: |
+    CALL gds.triangleCount.stream('myGraph')
+    YIELD nodeId, triangleCount RETURN gds.util.asNode(nodeId).name, triangleCount
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Triangle-free_graph" }

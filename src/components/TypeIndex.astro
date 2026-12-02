@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import EntityCard from './EntityCard.astro';
+import { hub } from '../lib/hub';
+import { TYPES, type EntityType } from '../lib/model';
+
+interface Props {
+  types: EntityType[];
+}
+const { types } = Astro.props;
+const title = types.map((t) => TYPES[t].plural).join(' & ');
+const groups = types.map((t) => ({ type: t, items: hub.ofType(t) }));
+---
+
+<Base title={title} description={`All ${title.toLowerCase()} in the hub.`}>
+  <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{title}</h1>
+  {
+    groups.map((g) => (
+      <section class="mt-8">
+        {groups.length > 1 && <h2 class="section-title">{TYPES[g.type].plural}</h2>}
+        <p class="text-sm text-slate-500">{g.items.length} entries</p>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {g.items.map((e) => <li><EntityCard id={e.id} /></li>)}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

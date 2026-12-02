@@ -1,0 +1,24 @@
+---
+id: graphsage
+type: Algorithm
+name: GraphSAGE
+summary: Inductive graph neural network that learns functions to sample and aggregate neighbour features, so it can embed nodes unseen during training.
+topics: [ graph-ai ]
+relations:
+  - { type: BELONGS_TO, target: graph-representation-learning }
+  - { type: INTRODUCED_BY, target: hamilton-2017 }
+  - { type: APPLIED_TO, target: recommendation }
+attributes:
+  definition_tex: 'h_v^{(k)}=\sigma\!\Big(W^{(k)}\cdot\big[h_v^{(k-1)}\,\Vert\,\mathrm{AGG}_k(\{h_u^{(k-1)}:u\in\mathcal N(v)\})\big]\Big)'
+  intuition: Instead of one embedding per node, learn how to build an embedding from a sampled neighbourhood — so new nodes get embeddings without retraining.
+  time_complexity: O(∏ S_k · d) per node with fixed sample sizes S_k
+  space_complexity: O(batch · ∏ S_k · d)
+  python: |
+    from torch_geometric.nn import SAGEConv
+    conv1 = SAGEConv(in_channels, 128, aggr='mean')
+    conv2 = SAGEConv(128, out_channels, aggr='mean')
+  cypher: |
+    CALL gds.beta.graphSage.train('myGraph', {
+      modelName: 'sage', featureProperties: ['f1', 'f2']})
+sources:
+  - { url: "https://arxiv.org/abs/1706.02216" }

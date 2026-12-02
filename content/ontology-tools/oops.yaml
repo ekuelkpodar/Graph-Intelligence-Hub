@@ -1,0 +1,9 @@
+---
+id: oops
+type: OntologyTool
+name: OOPS! (OntOlogy Pitfall Scanner)
+summary: Web tool that detects common modelling pitfalls in OWL ontologies and explains how to fix them.
+attributes: { kind: quality, license_type: unknown }
+links: { website: "https://oops.linkeddata.es/" }
+sources:
+  - { url: "https://oops.linkeddata.es/" }

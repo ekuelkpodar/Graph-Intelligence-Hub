@@ -1,0 +1,10 @@
+---
+id: daniel-himmelstein
+type: Researcher
+name: Daniel Himmelstein
+summary: Data scientist who led the Hetionet project integrating biomedical knowledge for drug repurposing.
+attributes: { field: Biomedical data science }
+relations:
+  - { type: AUTHORED, target: himmelstein-2017 }
+sources:
+  - { url: "https://het.io/" }

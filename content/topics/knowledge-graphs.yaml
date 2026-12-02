@@ -1,0 +1,10 @@
+---
+id: knowledge-graphs
+type: Topic
+name: Knowledge graphs
+summary: Graphs of entities and typed facts with explicit semantics, covering the full lifecycle from schema and ingestion through entity resolution, validation, enrichment, serving and governance.
+attributes: { kind: pillar, order: 4 }
+lenses:
+  frontier: LLM-based extraction quality, KG completion with embeddings, keeping KGs fresh, and KGs as grounding for retrieval-augmented generation.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Knowledge_graph" }

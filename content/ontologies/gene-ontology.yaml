@@ -1,0 +1,12 @@
+---
+id: gene-ontology
+type: Ontology
+name: Gene Ontology (GO)
+summary: 'OBO Foundry ontology describing gene product functions across species in three aspects: molecular function, biological process and cellular component.'
+relations:
+  - { type: DESCRIBES, target: healthcare-life-sciences }
+  - { type: MAINTAINED_BY, target: obo-foundry }
+attributes: { domain: Gene function, license: CC BY 4.0, formats: [ OWL, OBO ], obo_foundry: true }
+links: { website: "https://geneontology.org/" }
+sources:
+  - { url: "https://geneontology.org/" }

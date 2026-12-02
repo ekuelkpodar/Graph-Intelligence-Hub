@@ -1,0 +1,21 @@
+---
+id: weakly-connected-components
+type: Algorithm
+name: Weakly connected components
+summary: Finds groups of nodes connected when edge direction is ignored; often the first data-quality check on a new graph.
+topics: [ engineering ]
+relations:
+  - { type: BELONGS_TO, target: graph-structure }
+  - { type: APPLIED_TO, target: fraud-detection }
+attributes:
+  intuition: Flood-fill from each unvisited node (BFS/DFS) or merge endpoints with union–find; every flood is one component.
+  time_complexity: O(V + E)
+  space_complexity: O(V)
+  python: |
+    import networkx as nx
+    comps = list(nx.weakly_connected_components(DG))
+  cypher: |
+    CALL gds.wcc.stream('myGraph')
+    YIELD nodeId, componentId RETURN componentId, count(*) AS size
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Component_(graph_theory)" }

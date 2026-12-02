@@ -1,0 +1,14 @@
+---
+id: azure
+type: CloudProvider
+name: Microsoft Azure & Fabric
+summary: Microsoft's cloud. Graph options include Cosmos DB for Apache Gremlin, Azure Digital Twins for twin graphs, and the graph capability in Microsoft Fabric.
+attributes: { category: hyperscaler, short: Azure }
+relations:
+  - { type: PROVIDES, target: azure-cosmos-db-gremlin }
+  - { type: PROVIDES, target: azure-digital-twins }
+  - { type: PROVIDES, target: fabric-graph }
+links: { website: "https://azure.microsoft.com/" }
+sources:
+  - { url: "https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin/" }
+  - { url: "https://learn.microsoft.com/en-us/azure/digital-twins/" }

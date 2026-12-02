@@ -1,0 +1,17 @@
+---
+id: ra-enterprise-kg-catalog
+type: ReferenceArchitecture
+name: Enterprise knowledge graph + data catalog on AWS
+summary: An RDF knowledge graph in Neptune describes datasets with DCAT and business terms with SKOS, linked to lineage captured with PROV-O.
+topics: [ knowledge-graphs, governance ]
+attributes:
+  provider: aws
+  components: [ Amazon Neptune (RDF), DCAT / SKOS / PROV-O vocabularies, SHACL validation in CI, Search UI ]
+  flow: [ Harvest catalog metadata, Map to DCAT + SKOS, Validate with SHACL, Load into Neptune, Serve SPARQL + search ]
+relations:
+  - { type: INTEGRATES_WITH, target: amazon-neptune }
+  - { type: IMPLEMENTS, target: dcat }
+  - { type: IMPLEMENTS, target: skos }
+  - { type: IMPLEMENTS, target: shacl }
+sources:
+  - { url: "https://www.w3.org/TR/vocab-dcat-3/" }

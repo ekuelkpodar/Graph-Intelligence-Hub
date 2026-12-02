@@ -1,0 +1,18 @@
+---
+id: neo4j-gds
+type: Library
+name: Neo4j Graph Data Science
+summary: Neo4j library of parallel graph algorithms, embeddings and ML pipelines run over in-memory graph projections and called from Cypher.
+topics: [ network-science, graph-ai ]
+attributes: { category: graph-analytics, languages: [ Java, Cypher, Python ], license: GPLv3 (Community) / commercial, license_type: open-core }
+relations:
+  - { type: IMPLEMENTS, target: pagerank }
+  - { type: IMPLEMENTS, target: louvain }
+  - { type: IMPLEMENTS, target: leiden }
+  - { type: IMPLEMENTS, target: node2vec }
+  - { type: IMPLEMENTS, target: graphsage }
+  - { type: IMPLEMENTS, target: dijkstra }
+  - { type: MAINTAINED_BY, target: neo4j-inc }
+links: { docs: "https://neo4j.com/docs/graph-data-science/current/" }
+sources:
+  - { url: "https://neo4j.com/docs/graph-data-science/current/" }

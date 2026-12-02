@@ -1,0 +1,24 @@
+---
+id: node2vec
+type: Algorithm
+name: node2vec
+summary: Learns node embeddings by running biased second-order random walks and training a skip-gram model on them, trading off local and global structure.
+topics: [ graph-ai ]
+relations:
+  - { type: BELONGS_TO, target: graph-representation-learning }
+  - { type: INTRODUCED_BY, target: grover-leskovec-2016 }
+  - { type: APPLIED_TO, target: drug-repurposing }
+  - { type: PREREQUISITE_OF, target: graphsage }
+attributes:
+  intuition: Treat random walks as sentences and nodes as words, then use word2vec; parameters p and q make walks more BFS-like or DFS-like.
+  time_complexity: O(r · l · V) walk generation plus skip-gram training
+  space_complexity: O(V · d)
+  python: |
+    from torch_geometric.nn import Node2Vec
+    model = Node2Vec(data.edge_index, embedding_dim=128, walk_length=20,
+                     context_size=10, walks_per_node=10, p=1.0, q=1.0)
+  cypher: |
+    CALL gds.node2vec.stream('myGraph', {embeddingDimension: 128})
+    YIELD nodeId, embedding RETURN nodeId, embedding
+sources:
+  - { url: "https://arxiv.org/abs/1607.00653" }

@@ -1,0 +1,11 @@
+---
+id: elk
+type: OntologyTool
+name: ELK
+summary: Fast reasoner for the OWL 2 EL profile, able to classify very large biomedical ontologies such as SNOMED CT in seconds.
+relations:
+  - { type: IMPLEMENTS, target: owl-2, note: "EL profile" }
+attributes: { kind: reasoner, license: Apache 2.0, license_type: open-source }
+links: { repo: "https://github.com/liveontologies/elk-reasoner" }
+sources:
+  - { url: "https://github.com/liveontologies/elk-reasoner" }

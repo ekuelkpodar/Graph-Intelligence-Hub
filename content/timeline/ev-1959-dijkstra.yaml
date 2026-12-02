@@ -1,0 +1,11 @@
+---
+id: ev-1959-dijkstra
+type: TimelineEvent
+name: Dijkstra's shortest-path algorithm
+summary: Dijkstra publishes his shortest-path algorithm in Numerische Mathematik.
+topics: [ network-science ]
+attributes: { date: "1959" }
+relations:
+  - { type: RELATED_TO, target: dijkstra }
+sources:
+  - { url: "https://doi.org/10.1007/BF01386390" }

@@ -1,0 +1,15 @@
+---
+id: microsoft-graphrag
+type: Library
+name: Microsoft GraphRAG
+summary: Open-source pipeline from Microsoft Research that extracts an entity graph with an LLM, builds Leiden community summaries and answers local and global questions.
+topics: [ graph-ai ]
+attributes: { category: graphrag, languages: [ Python ], license: MIT, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: graphrag-global-local }
+  - { type: IMPLEMENTS, target: leiden }
+  - { type: INTRODUCED_BY, target: edge-2024-graphrag }
+  - { type: MAINTAINED_BY, target: microsoft }
+links: { repo: "https://github.com/microsoft/graphrag", docs: "https://microsoft.github.io/graphrag/" }
+sources:
+  - { url: "https://github.com/microsoft/graphrag" }

@@ -1,0 +1,13 @@
+---
+id: hybrid-vector-graph-retrieval
+type: Pattern
+name: Hybrid vector + graph retrieval
+summary: Find entry points with vector or keyword search, then expand along graph relationships to collect connected context before generation.
+topics: [ graph-ai ]
+attributes:
+  category: graphrag
+  problem: Vector similarity misses facts that are connected but not textually similar.
+  solution: Vector top-k → map chunks to entities → k-hop expansion or path queries → rerank → LLM.
+  tradeoffs: Requires an entity graph aligned with chunks; expansion can flood the context window without pruning.
+sources:
+  - { url: "https://neo4j.com/docs/neo4j-graphrag-python/current/" }

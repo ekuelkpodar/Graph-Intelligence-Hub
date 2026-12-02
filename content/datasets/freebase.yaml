@@ -1,0 +1,17 @@
+---
+id: freebase
+type: Dataset
+name: Freebase
+summary: Large collaborative knowledge base acquired by Google; shut down in 2016 with data offered to Wikidata. Final dumps remain available for research.
+lifecycle: archived
+lifecycle_note: Read-only since 2016; the API was retired.
+relations:
+  - { type: SUCCEEDED_BY, target: wikidata, note: "Google supported migrating Freebase content to Wikidata" }
+attributes:
+  domain: General knowledge
+  formats: [ RDF (N-Triples) ]
+  license: CC BY 2.5 (verify)
+  access: [ dump ]
+  update_frequency: None (archived)
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Freebase_(database)" }

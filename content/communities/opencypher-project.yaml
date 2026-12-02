@@ -1,0 +1,9 @@
+---
+id: opencypher-project
+type: Community
+name: openCypher project
+summary: Community effort that publishes the openCypher specification, grammar and technology compatibility kit.
+topics: [ standards ]
+links: { website: "https://opencypher.org/" }
+sources:
+  - { url: "https://opencypher.org/" }

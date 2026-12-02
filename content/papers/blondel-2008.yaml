@@ -1,0 +1,10 @@
+---
+id: blondel-2008
+type: Paper
+name: Fast unfolding of communities in large networks
+summary: Introduced the Louvain method for modularity-based community detection.
+topics: [ network-science ]
+attributes: { year: 2008, authors: [ Vincent D. Blondel, Jean-Loup Guillaume, Renaud Lambiotte, Etienne Lefebvre ], venue: Journal of Statistical Mechanics, doi: 10.1088/1742-5468/2008/10/P10008, arxiv: "0803.0476" }
+links: { paper: "https://arxiv.org/abs/0803.0476" }
+sources:
+  - { url: "https://arxiv.org/abs/0803.0476" }

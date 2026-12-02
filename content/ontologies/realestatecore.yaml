@@ -1,0 +1,11 @@
+---
+id: realestatecore
+type: Ontology
+name: RealEstateCore
+summary: Ontology for real estate and smart buildings, published in DTDL form for Azure Digital Twins and as OWL.
+relations:
+  - { type: DESCRIBES, target: smart-buildings }
+attributes: { domain: Real estate / buildings, license: MIT, formats: [ DTDL, OWL ] }
+links: { website: "https://www.realestatecore.io/", repo: "https://github.com/Azure/opendigitaltwins-building" }
+sources:
+  - { url: "https://learn.microsoft.com/en-us/azure/digital-twins/concepts-ontologies-adopt" }

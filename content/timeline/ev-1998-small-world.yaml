@@ -1,0 +1,11 @@
+---
+id: ev-1998-small-world
+type: TimelineEvent
+name: Small-world networks
+summary: Watts and Strogatz publish the small-world network model in Nature.
+topics: [ network-science ]
+attributes: { date: "1998" }
+relations:
+  - { type: RELATED_TO, target: small-world-network }
+sources:
+  - { url: "https://doi.org/10.1038/30918" }

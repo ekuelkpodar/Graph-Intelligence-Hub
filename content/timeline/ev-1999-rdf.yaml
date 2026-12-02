@@ -1,0 +1,11 @@
+---
+id: ev-1999-rdf
+type: TimelineEvent
+name: RDF becomes a W3C Recommendation
+summary: The first RDF Model and Syntax specification becomes a W3C Recommendation.
+topics: [ standards, knowledge-graphs ]
+attributes: { date: "1999-02" }
+relations:
+  - { type: RELATED_TO, target: rdf }
+sources:
+  - { url: "https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/" }

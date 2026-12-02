@@ -1,0 +1,13 @@
+---
+id: shacl
+type: Standard
+name: SHACL
+summary: Shapes Constraint Language, a W3C standard for validating RDF graphs against shapes that define required properties, cardinalities, datatypes and value ranges.
+topics: [ knowledge-graphs, ontologies ]
+attributes: { year: 2017, status: W3C Recommendation, kind: validation }
+relations:
+  - { type: PUBLISHED_BY, target: w3c }
+  - { type: ALTERNATIVE_TO, target: shex }
+links: { website: "https://www.w3.org/TR/shacl/" }
+sources:
+  - { url: "https://www.w3.org/TR/shacl/" }

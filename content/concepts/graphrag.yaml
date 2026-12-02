@@ -1,0 +1,11 @@
+---
+id: graphrag
+type: Concept
+name: GraphRAG
+summary: Retrieval-augmented generation that uses a graph — extracted from documents or an existing knowledge graph — to retrieve connected context for an LLM.
+topics: [ graph-ai ]
+relations:
+  - { type: PREREQUISITE_OF, target: graphrag-global-local }
+  - { type: PREREQUISITE_OF, target: hybrid-vector-graph-retrieval }
+sources:
+  - { url: "https://arxiv.org/abs/2404.16130" }

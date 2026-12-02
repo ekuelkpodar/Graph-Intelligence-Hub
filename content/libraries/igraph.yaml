@@ -1,0 +1,14 @@
+---
+id: igraph
+type: Library
+name: igraph
+summary: Fast network-analysis library with a C core and Python, R and Mathematica interfaces; includes Leiden and many community methods.
+topics: [ network-science ]
+attributes: { category: graph-analytics, languages: [ C, Python, R ], license: GPL-2.0, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: leiden }
+  - { type: IMPLEMENTS, target: louvain }
+  - { type: IMPLEMENTS, target: betweenness-centrality }
+links: { website: "https://igraph.org/" }
+sources:
+  - { url: "https://igraph.org/" }

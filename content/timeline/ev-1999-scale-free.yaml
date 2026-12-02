@@ -1,0 +1,11 @@
+---
+id: ev-1999-scale-free
+type: TimelineEvent
+name: Scale-free networks
+summary: Barabási and Albert propose preferential attachment to explain power-law degree distributions.
+topics: [ network-science ]
+attributes: { date: "1999" }
+relations:
+  - { type: RELATED_TO, target: scale-free-network }
+sources:
+  - { url: "https://doi.org/10.1126/science.286.5439.509" }

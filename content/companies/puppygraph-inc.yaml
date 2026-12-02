@@ -1,0 +1,8 @@
+---
+id: puppygraph-inc
+type: Company
+name: PuppyGraph
+summary: Company developing the PuppyGraph zero-ETL graph query engine.
+links: { website: "https://www.puppygraph.com/" }
+sources:
+  - { url: "https://www.puppygraph.com/" }

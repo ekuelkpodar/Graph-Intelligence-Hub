@@ -1,0 +1,17 @@
+---
+id: path-network-scientist
+type: LearningPath
+name: Network scientist
+summary: Graph theory, random-graph null models, centrality and community detection, applied to real network data.
+attributes:
+  audience: Analysts and researchers
+  outcome: Characterise a real network and test whether its structure differs from a null model.
+  steps:
+    - { entity: graph, exercise: "Load a SNAP dataset into NetworkX and report basic statistics." }
+    - { entity: random-graph, exercise: "Compare clustering with an Erdős–Rényi graph of the same density." }
+    - { entity: small-world-network, exercise: "Compute average path length and clustering." }
+    - { entity: centrality, exercise: "Rank nodes by degree, betweenness and PageRank; compare." }
+    - { entity: louvain, exercise: "Detect communities and compute modularity." }
+    - { entity: leiden, exercise: "Re-run with Leiden and check community connectivity." }
+sources:
+  - { url: "https://networkx.org/documentation/stable/" }

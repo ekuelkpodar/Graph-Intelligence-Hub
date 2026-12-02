@@ -1,0 +1,25 @@
+---
+id: falkordb
+type: GraphDatabase
+name: FalkorDB
+summary: Low-latency property-graph database built on sparse adjacency matrices (GraphBLAS), continuing the RedisGraph lineage, with a focus on GraphRAG workloads.
+topics: [ graph-ai ]
+attributes:
+  license: Server Side Public License v1
+  license_type: source-available
+  deployment: [ server, managed ]
+  reasoning: no
+  vector_search: yes
+  full_text: yes
+  acid: unknown
+  horizontal_scaling: unknown
+  mcp_server: yes
+  implementation_language: C
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: opencypher }
+  - { type: FORK_OF, target: redisgraph }
+  - { type: MAINTAINED_BY, target: falkordb-ltd }
+links: { website: "https://www.falkordb.com/", repo: "https://github.com/FalkorDB/FalkorDB" }
+sources:
+  - { url: "https://github.com/FalkorDB/FalkorDB" }

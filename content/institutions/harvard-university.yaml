@@ -1,0 +1,8 @@
+---
+id: harvard-university
+type: Institution
+name: Harvard University
+summary: University where several network-medicine and biomedical knowledge-graph research groups are based.
+links: { website: "https://www.harvard.edu/" }
+sources:
+  - { url: "https://www.harvard.edu/" }

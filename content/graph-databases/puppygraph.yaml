@@ -1,0 +1,25 @@
+---
+id: puppygraph
+type: GraphDatabase
+name: PuppyGraph
+summary: Graph query engine that queries existing SQL databases and lakehouse tables as a graph without ETL, using openCypher and Gremlin.
+topics: [ engineering ]
+attributes:
+  license: Proprietary (free developer edition)
+  license_type: free-proprietary
+  deployment: [ server, managed ]
+  reasoning: no
+  vector_search: unknown
+  horizontal_scaling: yes
+  mcp_server: unknown
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_MODEL, target: relational-model }
+  - { type: SUPPORTS_QUERY, target: opencypher }
+  - { type: SUPPORTS_QUERY, target: gremlin }
+  - { type: INTEGRATES_WITH, target: databricks }
+  - { type: INTEGRATES_WITH, target: snowflake }
+  - { type: MAINTAINED_BY, target: puppygraph-inc }
+links: { website: "https://www.puppygraph.com/", docs: "https://docs.puppygraph.com/" }
+sources:
+  - { url: "https://docs.puppygraph.com/" }

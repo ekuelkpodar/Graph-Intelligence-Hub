@@ -1,0 +1,10 @@
+---
+id: neo4j-bloom
+type: VisualizationTool
+name: Neo4j Bloom
+summary: Neo4j's database-native, near-natural-language graph exploration tool for business users.
+attributes: { kind: db-native, license: Proprietary, license_type: proprietary }
+relations:
+  - { type: INTEGRATES_WITH, target: neo4j }
+sources:
+  - { url: "https://neo4j.com/docs/bloom-user-guide/current/" }

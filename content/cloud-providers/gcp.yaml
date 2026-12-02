@@ -1,0 +1,13 @@
+---
+id: gcp
+type: CloudProvider
+name: Google Cloud
+summary: Google's cloud. Graph capabilities include Spanner Graph and graph querying in BigQuery, both using ISO GQL-style syntax, plus the read-only Knowledge Graph Search API.
+attributes: { category: hyperscaler, short: GCP }
+relations:
+  - { type: PROVIDES, target: spanner-graph }
+  - { type: PROVIDES, target: bigquery-graph }
+  - { type: PROVIDES, target: google-knowledge-graph-search-api }
+links: { website: "https://cloud.google.com/" }
+sources:
+  - { url: "https://cloud.google.com/spanner/docs/graph/overview" }

@@ -1,0 +1,25 @@
+---
+import { LIFECYCLE_STYLE } from '../lib/format';
+import type { Entity } from '../lib/model';
+
+interface Props {
+  entity: Entity;
+}
+const { entity } = Astro.props;
+const verified = entity.verification === 'verified';
+---
+
+<span class:list={['chip', LIFECYCLE_STYLE[entity.lifecycle]]} title="Lifecycle status — see Methodology">
+  {entity.lifecycle}
+</span>
+<span
+  class:list={[
+    'chip',
+    verified
+      ? 'border-emerald-300 text-emerald-800 dark:border-emerald-700 dark:text-emerald-300'
+      : 'border-dashed border-amber-400 text-amber-800 dark:border-amber-600 dark:text-amber-300',
+  ]}
+  title={verified ? `Sources checked on ${entity.last_verified}` : 'Drafted from cited sources but not yet re-checked by a reviewer'}
+>
+  {verified ? `✓ Last verified ${entity.last_verified}` : 'Needs verification'}
+</span>

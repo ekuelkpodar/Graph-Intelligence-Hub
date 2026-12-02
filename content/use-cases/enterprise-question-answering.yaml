@@ -1,0 +1,7 @@
+---
+id: enterprise-question-answering
+type: UseCase
+name: Enterprise question answering
+summary: Answering employee or customer questions over internal documents and data, with graphs used to connect entities and improve multi-hop answers.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Question_answering" }

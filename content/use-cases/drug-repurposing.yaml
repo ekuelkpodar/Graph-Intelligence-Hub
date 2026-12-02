@@ -1,0 +1,10 @@
+---
+id: drug-repurposing
+type: UseCase
+name: Drug repurposing
+summary: Finding new therapeutic uses for existing drugs, often by link prediction or network proximity over biomedical knowledge graphs.
+topics: [ knowledge-graphs, graph-ai ]
+relations:
+  - { type: APPLIED_TO, target: healthcare-life-sciences }
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Drug_repositioning" }

@@ -1,0 +1,8 @@
+---
+id: smart-buildings
+type: Industry
+name: Smart buildings & real estate
+summary: Building-system metadata (HVAC, lighting, spaces) modelled with Brick, RealEstateCore or SAREF for analytics and twins.
+attributes: { sector: industrial }
+sources:
+  - { url: "https://brickschema.org/" }

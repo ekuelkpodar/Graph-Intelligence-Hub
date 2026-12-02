@@ -1,0 +1,28 @@
+---
+id: graphdb
+type: GraphDatabase
+name: GraphDB
+summary: Enterprise RDF triple store with SPARQL, rule-based reasoning (RDFS, OWL-Horst, OWL 2 RL/QL), SHACL validation and connectors for search and LLM retrieval. Free and commercial editions.
+topics: [ knowledge-graphs ]
+attributes:
+  license: Proprietary (Free edition available)
+  license_type: free-proprietary
+  deployment: [ server, distributed, managed ]
+  cloud_availability: [ aws, azure ]
+  reasoning: yes
+  vector_search: partial
+  full_text: yes
+  acid: yes
+  horizontal_scaling: partial
+  mcp_server: unknown
+  visualization: [ Workbench graph view ]
+relations:
+  - { type: SUPPORTS_MODEL, target: rdf }
+  - { type: SUPPORTS_QUERY, target: sparql }
+  - { type: CONFORMS_TO, target: sparql }
+  - { type: CONFORMS_TO, target: shacl }
+  - { type: IMPLEMENTS, target: owl-2, note: "OWL 2 RL/QL rule-based profiles" }
+  - { type: MAINTAINED_BY, target: graphwise }
+links: { website: "https://graphdb.ontotext.com/", docs: "https://graphdb.ontotext.com/documentation/" }
+sources:
+  - { url: "https://graphdb.ontotext.com/documentation/" }

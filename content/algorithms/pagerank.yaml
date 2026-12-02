@@ -1,0 +1,28 @@
+---
+id: pagerank
+type: Algorithm
+name: PageRank
+summary: Scores nodes by the stationary probability that a random surfer — following links, occasionally teleporting — is on them. Originally used to rank web pages.
+relations:
+  - { type: BELONGS_TO, target: centrality-algorithms }
+  - { type: INTRODUCED_BY, target: brin-page-1998 }
+  - { type: PREREQUISITE_OF, target: personalized-pagerank }
+attributes:
+  definition_tex: 'PR(v)=\frac{1-d}{N}+d\sum_{u\to v}\frac{PR(u)}{\mathrm{outdeg}(u)}'
+  intuition: A page is important if important pages link to it; the damping factor d (often 0.85) models a surfer who sometimes jumps to a random page.
+  pseudocode: |
+    PR[v] = 1/N for all v
+    repeat until converged:
+      for v: new[v] = (1-d)/N + d * Σ_{u→v} PR[u] / outdeg(u)
+      PR = new     # dangling nodes redistribute mass uniformly
+  time_complexity: O(k (V + E)) for k iterations
+  space_complexity: O(V)
+  python: |
+    import networkx as nx
+    pr = nx.pagerank(G, alpha=0.85)
+  cypher: |
+    CALL gds.pageRank.stream('myGraph', {dampingFactor: 0.85})
+    YIELD nodeId, score
+    RETURN gds.util.asNode(nodeId).name AS name, score ORDER BY score DESC
+sources:
+  - { url: "https://en.wikipedia.org/wiki/PageRank" }

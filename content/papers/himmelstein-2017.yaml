@@ -1,0 +1,12 @@
+---
+id: himmelstein-2017
+type: Paper
+name: Systematic integration of biomedical knowledge prioritizes drugs for repurposing
+summary: Introduced Hetionet and used metapath-based learning over it to predict drug–disease treatment relationships.
+topics: [ knowledge-graphs ]
+relations:
+  - { type: APPLIED_TO, target: drug-repurposing }
+attributes: { year: 2017, authors: [ Daniel Scott Himmelstein, et al. ], venue: eLife, doi: 10.7554/eLife.26726 }
+links: { paper: "https://doi.org/10.7554/eLife.26726" }
+sources:
+  - { url: "https://doi.org/10.7554/eLife.26726" }

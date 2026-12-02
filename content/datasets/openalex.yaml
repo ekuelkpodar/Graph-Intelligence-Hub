@@ -1,0 +1,14 @@
+---
+id: openalex
+type: Dataset
+name: OpenAlex
+summary: Open catalogue of scholarly works, authors, institutions, venues and concepts with a free API and snapshot; the hub's planned source for papers and researchers.
+attributes:
+  domain: Scholarly metadata
+  formats: [ JSON ]
+  license: CC0
+  access: [ dump, api ]
+  update_frequency: Continuous API; periodic snapshots
+links: { website: "https://openalex.org/", api: "https://api.openalex.org/" }
+sources:
+  - { url: "https://docs.openalex.org/" }

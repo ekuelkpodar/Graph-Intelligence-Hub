@@ -1,0 +1,8 @@
+---
+id: dql
+type: QueryLanguage
+name: DQL (Dgraph Query Language)
+summary: Dgraph's GraphQL-derived query language with graph traversal, filtering and recursion features.
+attributes: { status: Vendor language (Dgraph), paradigm: api-query }
+sources:
+  - { url: "https://github.com/dgraph-io/dgraph" }

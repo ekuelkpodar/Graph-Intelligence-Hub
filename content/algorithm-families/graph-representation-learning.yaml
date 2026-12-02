@@ -1,0 +1,8 @@
+---
+id: graph-representation-learning
+type: AlgorithmFamily
+name: Graph representation learning
+summary: Methods that learn vector representations of nodes, edges or graphs — random-walk embeddings and graph neural networks.
+topics: [ graph-ai ]
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Graph_neural_network" }

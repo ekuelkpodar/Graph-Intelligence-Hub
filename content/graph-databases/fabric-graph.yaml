@@ -1,0 +1,24 @@
+---
+id: fabric-graph
+type: GraphDatabase
+name: Microsoft Fabric Graph
+summary: Graph capability in Microsoft Fabric for modelling OneLake data as a property graph and querying it with GQL. Treat details as preview until confirmed.
+topics: [ clouds ]
+lifecycle: preview
+attributes:
+  license: Proprietary managed service
+  license_type: proprietary
+  deployment: [ managed ]
+  cloud_availability: [ azure ]
+  reasoning: unknown
+  vector_search: unknown
+  horizontal_scaling: unknown
+  mcp_server: unknown
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: iso-gql, note: "verify" }
+  - { type: CONFORMS_TO, target: iso-gql, note: "partial; vendor-stated GQL support — verify" }
+  - { type: MAINTAINED_BY, target: microsoft }
+links: { docs: "https://learn.microsoft.com/en-us/fabric/" }
+sources:
+  - { url: "https://learn.microsoft.com/en-us/fabric/" }

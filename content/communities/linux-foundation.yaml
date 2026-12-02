@@ -1,0 +1,8 @@
+---
+id: linux-foundation
+type: Community
+name: Linux Foundation
+summary: Non-profit hosting open-source projects including JanusGraph and the GraphQL Foundation.
+links: { website: "https://www.linuxfoundation.org/" }
+sources:
+  - { url: "https://www.linuxfoundation.org/" }

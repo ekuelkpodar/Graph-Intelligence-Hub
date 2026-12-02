@@ -1,0 +1,23 @@
+---
+id: redisgraph
+type: GraphDatabase
+name: RedisGraph
+summary: Former Redis module providing a property graph with Cypher queries over sparse matrices. Redis announced its end of life; FalkorDB continues the codebase.
+lifecycle: archived
+lifecycle_note: Redis announced RedisGraph end-of-life in 2023; check Redis notices for exact dates.
+attributes:
+  license: Redis Source Available License
+  license_type: source-available
+  deployment: [ extension ]
+  reasoning: no
+  vector_search: no
+  acid: unknown
+  horizontal_scaling: no
+  mcp_server: no
+relations:
+  - { type: SUPPORTS_MODEL, target: lpg }
+  - { type: SUPPORTS_QUERY, target: opencypher }
+  - { type: MAINTAINED_BY, target: redis-ltd }
+links: { repo: "https://github.com/RedisGraph/RedisGraph" }
+sources:
+  - { url: "https://github.com/RedisGraph/RedisGraph" }

@@ -1,0 +1,13 @@
+---
+id: graphology
+type: Library
+name: Graphology
+summary: JavaScript/TypeScript graph data structure with a standard library of algorithms (communities, centrality, layouts); pairs with Sigma.js for rendering.
+topics: [ visualization ]
+attributes: { category: graph-analytics, languages: [ JavaScript, TypeScript ], license: MIT, license_type: open-source }
+relations:
+  - { type: IMPLEMENTS, target: louvain }
+  - { type: IMPLEMENTS, target: pagerank }
+links: { website: "https://graphology.github.io/" }
+sources:
+  - { url: "https://graphology.github.io/" }

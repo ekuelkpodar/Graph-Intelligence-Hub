@@ -1,0 +1,11 @@
+---
+id: ldbc-finbench
+type: Benchmark
+name: LDBC Financial Benchmark (FinBench)
+summary: Benchmark for graph databases on financial workloads such as transfer tracing and risk checks.
+relations:
+  - { type: PUBLISHED_BY, target: ldbc }
+  - { type: APPLIED_TO, target: financial-services }
+attributes: { kind: database, results_url: "https://ldbcouncil.org/benchmarks/finbench/" }
+sources:
+  - { url: "https://ldbcouncil.org/benchmarks/finbench/" }

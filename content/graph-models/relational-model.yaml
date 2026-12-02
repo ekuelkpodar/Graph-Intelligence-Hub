@@ -1,0 +1,7 @@
+---
+id: relational-model
+type: GraphModel
+name: Relational model
+summary: Tables and SQL. Relevant because SQL/PGQ and graph-over-SQL engines expose relational tables as property graphs without copying data.
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Relational_model" }

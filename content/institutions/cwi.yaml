@@ -1,0 +1,8 @@
+---
+id: cwi
+type: Institution
+name: CWI (Centrum Wiskunde & Informatica)
+summary: Dutch national research institute for mathematics and computer science, origin of DuckDB and home of DuckPGQ research.
+links: { website: "https://www.cwi.nl/" }
+sources:
+  - { url: "https://www.cwi.nl/" }

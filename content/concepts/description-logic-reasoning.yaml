@@ -1,0 +1,8 @@
+---
+id: description-logic-reasoning
+type: Concept
+name: Description-logic reasoning
+summary: Deriving implicit facts and checking consistency from an ontology's axioms, e.g. classification of classes and instance checking, as done by OWL reasoners.
+topics: [ ontologies ]
+sources:
+  - { url: "https://en.wikipedia.org/wiki/Description_logic" }

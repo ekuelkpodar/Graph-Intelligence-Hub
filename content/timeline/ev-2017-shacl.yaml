@@ -1,0 +1,11 @@
+---
+id: ev-2017-shacl
+type: TimelineEvent
+name: SHACL Recommendation
+summary: SHACL becomes the W3C standard for validating RDF graphs.
+topics: [ standards, knowledge-graphs ]
+attributes: { date: "2017-07" }
+relations:
+  - { type: RELATED_TO, target: shacl }
+sources:
+  - { url: "https://www.w3.org/TR/shacl/" }

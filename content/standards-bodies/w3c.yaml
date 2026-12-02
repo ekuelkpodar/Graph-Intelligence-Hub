@@ -1,0 +1,8 @@
+---
+id: w3c
+type: StandardsBody
+name: W3C
+summary: World Wide Web Consortium, the standards body behind RDF, OWL, SPARQL, SHACL, SKOS, JSON-LD, PROV and DCAT.
+links: { website: "https://www.w3.org/" }
+sources:
+  - { url: "https://www.w3.org/" }
